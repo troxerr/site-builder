@@ -86,6 +86,7 @@ ${c.founding.hero}
         </section>
       </div>
       <p class="textback-next">Need customers to book directly into your calendar? <a class="link" href="/demos/missed-call-booking-agent/">See the booking agent demo</a>.</p>
+      <p class="textback-next">Prefer the website version? <a class="link" href="https://demo.bartlettwebsitedesign.online/" target="_blank" rel="noopener">Try the AI receptionist demo</a>.</p>
     </div>
   </section>
 
