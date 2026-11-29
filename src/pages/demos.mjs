@@ -15,6 +15,21 @@ export default (c) => c.shell(`
     </div>
   </section>
 
+  <section class="px-4 pb-10 sm:px-6 lg:px-8" aria-label="New AI receptionist demo">
+    <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-blue-900/60 bg-gradient-to-br from-blue-950/60 via-slate-900 to-slate-900">
+      <div class="grid items-stretch gap-0 lg:grid-cols-2">
+        <div class="flex flex-col justify-center p-6 sm:p-9">
+          <p class="kicker">New &middot; Website AI receptionist</p>
+          <h2 class="mt-3 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">Answers the website questions your office misses.</h2>
+          <p class="mt-3 text-slate-300">A live chat front desk for home-service websites. It answers services, hours and service-area questions, then books an open slot and alerts the office. Website chat only &mdash; it does not answer the phone or replace a dispatcher.</p>
+          <ul class="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300"><li class="rounded-full border border-slate-700 px-2.5 py-1">Home services sample</li><li class="rounded-full border border-slate-700 px-2.5 py-1">Live booking</li><li class="rounded-full border border-slate-700 px-2.5 py-1">Owner dashboard</li></ul>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a class="btn btn-primary" href="https://demo.bartlettwebsitedesign.online/" target="_blank" rel="noopener">Try the live AI receptionist<svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-dark" href="/#contact">Ask about it</a></div>
+        </div>
+        <a class="group block border-t border-blue-900/50 lg:border-l lg:border-t-0" href="https://demo.bartlettwebsitedesign.online/" target="_blank" rel="noopener" aria-label="Open the AI receptionist demo"><img class="h-full min-h-[260px] w-full object-cover object-top" src="/assets/work/demo-ai-receptionist.webp" alt="Northstar Plumbing AI receptionist demo with chat, service information and booking" loading="lazy" width="1120" height="700"></a>
+      </div>
+    </div>
+  </section>
+
   <section class="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8" aria-label="All demos">
     <div class="mx-auto max-w-6xl">
       <div id="demo-filter" hidden><div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter demos by industry">
