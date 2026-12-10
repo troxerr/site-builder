@@ -61,7 +61,7 @@ export const intake = {
 };
 export const planOptions = () => [
   "Not sure yet", founding.plan("starter"), founding.plan("business"), founding.plan("businessPro"),
-  `Care plan (${careRange()}/mo)`, `Missed-call text-back (${money(P.textback)}/mo)`,
+  `Care plan (${careRange()}/mo)`, `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`,
   `Website + text-back (${money(P.suite.monthly)}/mo + ${money(P.suite.setup)} setup)`,
   `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`,
 ].map((o) => `<option>${o}</option>`).join("");

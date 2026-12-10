@@ -50,7 +50,7 @@ ${cards}      </ul>
         ${price("Business", founding.cityPrice("business"), "one time", "A 5-page website with custom logo, booking link or price list, and Google Business Profile setup.")}
         ${price("Care plan", careRange(), "/ month", "Optional. Text me changes any time. Cancel any time.")}
       </ul>
-      <p class="mt-6 rounded-2xl border border-blue-900/50 bg-blue-950/30 p-5 text-sm text-slate-300"><b class="text-white">Contractors and shops:</b> missed-call text-back is ${money(P.textback)}/month, or get a website with text-back built in for ${money(P.suite.monthly)}/month + ${money(P.suite.setup)} setup. Month to month, no long-term contract.</p>
+      <p class="mt-6 rounded-2xl border border-blue-900/50 bg-blue-950/30 p-5 text-sm text-slate-300"><b class="text-white">Contractors and shops:</b> missed-call text-back is a ${money(P.textbackSetup)} one-time setup, due before I start, then ${money(P.textback)}/month, or get a website with text-back built in for ${money(P.suite.monthly)}/month + ${money(P.suite.setup)} setup. Month to month, no long-term contract.</p>
       <p class="mt-6"><a class="link font-semibold" href="/#pricing">See everything included &rarr;</a></p>
     </div>
   </section>

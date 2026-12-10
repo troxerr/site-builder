@@ -24,7 +24,8 @@
     "starter": 795,
     "business": 1495,
     "care": 59,
-    "textback": 297,
+    "textback": 97,
+    "textbackSetup": 497,
     "suite": {
       "monthly": 497,
       "setup": 497

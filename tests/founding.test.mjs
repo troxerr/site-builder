@@ -50,7 +50,7 @@ test("bail-bond assistant offer has its own counter: 3 and 1 show $147, 0 shows 
 test("every dollar amount on a page matches src/data/site.json", () => {
   const { site } = { site: JSON.parse(execFileSync("cat", ["src/data/site.json"], { cwd: ROOT, encoding: "utf8" })) };
   const P = site.pricing, F = site.founding;
-  const allowed = new Set([P.starter, P.business, P.businessPro, P.care, P.careMax, P.textback, P.suite.monthly, P.suite.setup, P.agent.setup, P.agent.monthly, F.discount, P.starter - F.discount, P.business - F.discount, P.businessPro - F.discount, P.textback * 12, P.intake.monthly, P.intake.founding, 10, 12, 2600, 0] // 10-12 = yearly domain fee paid to the registrar; 2600 = the dental calculator's starting output (dental.js recalculates it)
+  const allowed = new Set([P.starter, P.business, P.businessPro, P.care, P.careMax, P.textback, P.textbackSetup, P.suite.monthly, P.suite.setup, P.agent.setup, P.agent.monthly, F.discount, P.starter - F.discount, P.business - F.discount, P.businessPro - F.discount, P.textback * 12, P.intake.monthly, P.intake.founding, 10, 12, 2600, 0] // 10-12 = yearly domain fee paid to the registrar; 2600 = the dental calculator's starting output (dental.js recalculates it)
     .map((n) => "$" + n.toLocaleString("en-US")));
   const pages = render(site.founding.spotsLeft);
   for (const path of ["/", "/dental/", "/bail-bonds/", ...CITY, "/demos/"]) {

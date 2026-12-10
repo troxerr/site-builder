@@ -22,7 +22,7 @@ export const structuredData = {
       address,
       makesOffer: [
         offer("Starter website", P.starter), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro), offer("Care plan", P.care, `Optional, ${careRange()} per month depending on site and update needs`),
-        offer("Missed-call text-back", P.textback, "Per month. No long-term contract."),
+        offer("Missed-call text-back", P.textback, `Per month, plus ${money(P.textbackSetup)} one-time setup due before work starts. No long-term contract.`),
         offer("Website + text-back", P.suite.monthly, `Per month, plus ${money(P.suite.setup)} one-time setup. No long-term contract.`),
         offer("Missed-call booking agent", P.agent.setup, `One-time setup, then ${money(P.agent.monthly)} per month. No long-term contract.`),
       ],

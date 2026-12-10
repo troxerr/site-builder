@@ -60,7 +60,7 @@ const mkPage = (p) => ({ ...p, html: (p.render)(context(p)) });
 const defs = [
   { path: "/", out: "index.html", js: "home", indexable: true, render: home,
     title: "Bartlett Website Design | Websites & Missed-Call Text-Back",
-    description: `Websites for Bartlett and Memphis small businesses from ${money(site.pricing.starter)}, plus missed-call text-back from ${money(site.pricing.textback)}/month. See a free draft before you pay.`,
+    description: `Websites for Bartlett and Memphis small businesses from ${money(site.pricing.starter)}, plus missed-call text-back: ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month. See a free draft before you pay.`,
     ogTitle: "Bartlett Website Design · Websites and missed-call text-back",
     ogDescription: "Fast websites and instant text-back for Bartlett and Memphis businesses. See a free working draft before you pay.",
     ld: structuredData.home() },

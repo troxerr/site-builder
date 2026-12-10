@@ -1,6 +1,7 @@
 import { site, careRange, attr, money } from "../lib/ui.mjs";
 
-const textBackPlan = `Missed-call text-back (${money(site.pricing.textback)}/mo)`;
+const textBackPlan = `Missed-call text-back (${money(site.pricing.textback)}/mo + ${money(site.pricing.textbackSetup)} setup)`;
+const textBackTerms = "Setup is due before I start, and refunded if carrier registration can't be approved. First 7 days free once texting is live.";
 
 const smsDisclosure = "I agree to receive one automated missed-call follow-up text from Bartlett Website Design about my website-design inquiry at the mobile number I provide. Further service replies are only in response to my messages. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is optional and is not a condition of purchase.";
 
@@ -55,10 +56,10 @@ ${c.founding.hero}
             <li>Setup, testing and ongoing monitoring</li>
           </ul>
           <div class="textback-offer">
-            <p><strong>${money(site.pricing.textback)}</strong> / month</p>
+            <p><strong>${money(site.pricing.textback)}</strong> / month + ${money(site.pricing.textbackSetup)} one-time setup</p>
             <a class="btn btn-primary" href="#contact" data-plan="${attr(textBackPlan)}">Request a text-back demo</a>
           </div>
-          <p class="textback-note">Month to month. I'll check your phone setup and confirm usage costs before you commit.</p>
+          <p class="textback-note">Month to month. ${textBackTerms} I'll check your phone setup and confirm usage costs before you commit.</p>
         </div>
         <section class="textback-preview" aria-labelledby="textback-preview-title">
           <div class="textback-preview-header">
@@ -301,7 +302,7 @@ ${c.founding.banner}
       <ul class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
         <li class="relative flex flex-col rounded-3xl border border-slate-800 bg-slate-900/90 p-7">
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Missed-call text-back</p>
-          <p class="mt-2 font-display text-4xl font-extrabold text-white">$297<span class="ml-1 font-sans text-base font-normal text-slate-400">/ month</span></p>
+          <p class="mt-2 font-display text-4xl font-extrabold text-white">${money(site.pricing.textback)}<span class="ml-1 font-sans text-base font-normal text-slate-400">/ month</span></p><p class="mt-1 text-sm font-semibold text-blue-300">+ ${money(site.pricing.textbackSetup)} one-time setup</p><p class="mt-2 text-xs text-slate-400">${textBackTerms}</p>
           <p class="mt-3 text-sm text-slate-400">For shops and crews that want a way to follow up when they can’t answer the phone.</p>
           <ul class="mt-5 mb-7 space-y-2.5 text-sm text-slate-300"><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Follow-up texts for eligible missed calls</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Customer replies forwarded to your team</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Setup and ongoing monitoring</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>No long-term contract</span></li></ul>
           <a class="btn btn-dark mt-auto w-full" href="#contact" data-plan="${attr(textBackPlan)}">Request a text-back demo</a></li>
