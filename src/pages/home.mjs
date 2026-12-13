@@ -30,7 +30,7 @@ ${c.top}
       <div class="hero-aside">
       <div class="draft-panel mx-auto mt-10 flex max-w-2xl items-start gap-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-5 text-left">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600 font-display text-lg font-extrabold" aria-hidden="true">$0</span>
-        <div><p class="font-display font-extrabold text-white">See a free working draft of your site before you pay.</p><p class="mt-1 text-sm text-slate-300">Send me a few details and I'll build a real, clickable draft with your name, services and hours in 2&ndash;3 days. Love it, then we talk price. Don't, and you owe nothing. No deposit, no card.</p></div>
+        <div><p class="font-display font-extrabold text-white">See a free working draft of your site before you pay.</p><p class="mt-1 text-sm text-slate-300">Send me a few details and I'll build a real, clickable draft with your name, services and hours in 2&ndash;3 days. Love it, then we talk price. Don't, and you owe nothing. No card needed for the draft.</p></div>
       </div>
 ${c.founding.hero}
       </div>
@@ -249,7 +249,7 @@ ${c.demoPool}
       <div class="mx-auto max-w-3xl text-center">
         <p class="kicker">How it works</p>
         <h2 id="process-title" class="h2">From &ldquo;we need a website&rdquo; to live in four steps.</h2>
-        <p class="mt-4 text-lg text-slate-400">You see a real, clickable draft before you spend a dime. No deposit and no card on file.</p>
+        <p class="mt-4 text-lg text-slate-400">You see a real, clickable draft before you spend a dime. No card on file and nothing to pay for the draft.</p>
       </div>
       <ol class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">1&ndash;3 business days &middot; Free</p><h3 class="mt-1 font-display text-lg font-extrabold">Quick chat</h3><p class="mt-2 text-sm text-slate-400">I reply within 1–3 business days with a couple of quick questions. A 15-minute call or a few texts, your pick.</p></li>
@@ -266,17 +266,17 @@ ${c.demoPool}
       <div class="mx-auto max-w-3xl text-center">
         <p class="kicker">Pricing</p>
         <h2 id="pricing-title" class="h2">Clear prices. No long-term contracts.</h2>
-        <p class="mt-4 text-lg text-slate-400">Pay once for a website, or pick a monthly plan built for contractors. Either way, you see your free draft first.</p>
+        <p class="mt-4 text-lg text-slate-400">Buy a website, or pick a monthly plan built for contractors. Either way, you see your free draft first.</p>
       </div>
 
 ${c.founding.banner}
-      <h3 class="mt-12 font-display text-xl font-extrabold">Websites <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">Pay once, after you approve your draft</span></h3>
+      <h3 class="mt-12 font-display text-xl font-extrabold">Websites <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">Nothing to pay until you approve your draft</span></h3>
       <ul class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
         <li class="relative flex flex-col rounded-3xl border border-slate-800 bg-slate-900/90 p-7">
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Starter · 1-page website</p>
           ${c.card.starter}
           <p class="mt-3 text-sm text-slate-400">A polished one-page site to get you found.</p>
-          <ul class="mt-5 mb-7 space-y-2.5 text-sm text-slate-300"><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Custom one-page design</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Services, hours, map and tap to call</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Mobile-first and fast</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Domain and free hosting setup</span></li></ul>
+          <ul class="mt-5 mb-7 space-y-2.5 text-sm text-slate-300"><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Custom one-page design</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Services, hours, map and tap to call</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Mobile-first and fast</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Domain setup, hosting and small edits (first month free)</span></li></ul>
           <a class="btn btn-dark mt-auto w-full" href="#contact" ${c.attr.starter}>Start with a free draft</a></li>
         <li class="relative flex flex-col rounded-3xl border-2 border-blue-600 bg-gradient-to-b from-blue-950/50 via-slate-900 to-slate-900 shadow-2xl shadow-blue-600/10 p-7"><span class="absolute -top-3 right-6 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">Most popular</span>
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Business · 5-page website</p>
@@ -293,8 +293,8 @@ ${c.founding.banner}
       </ul>
 
       <div class="mt-6 rounded-3xl border border-slate-800 bg-slate-900/90 p-7">
-        <p class="font-display text-xl font-extrabold">Optional website maintenance · ${careRange()}/month</p>
-        <p class="mt-3 text-sm text-slate-400">Hours, prices and photo updates, plus domain renewal handling. Your monthly rate depends on your site and update needs. We agree on the scope before work starts. Cancel any time.</p>
+        <p class="font-display text-xl font-extrabold">Optional maintenance for Business sites · ${careRange()}/month</p>
+        <p class="mt-3 text-sm text-slate-400">Hours, prices and photo updates, plus domain renewal handling. Your monthly rate depends on your site and update needs. We agree on the scope before work starts. Cancel any time. The one-page plan already includes small edits.</p>
         <a class="btn btn-dark mt-5" href="#contact" data-plan="${attr(`Care plan (${careRange()}/mo)`)}">Ask about maintenance</a>
       </div>
 
@@ -319,7 +319,7 @@ ${c.founding.banner}
         <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold">$1,500 <span class="font-sans text-base font-normal text-slate-400">setup</span></p><p class="font-display text-xl font-extrabold text-slate-200">+ $1,000 <span class="font-sans text-base font-normal text-slate-400">/ month</span></p><a class="btn btn-dark mt-4" href="#contact" data-plan="Missed-call booking agent ($1,500 setup + $1,000/mo)">Ask about the agent</a></div>
       </div>
       ${c.intakeCard}
-      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300">For a one-time website, you pay <strong class="text-white">after</strong> you approve your draft, and your only running cost is the domain, <strong class="text-white">about $10 to $12 a year</strong>. Monthly plans are month to month, and I confirm the price in writing before anything starts. On Website + text-back, the $497 setup is due only once you approve your draft.</p>
+      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300">For a website, you pay <strong class="text-white">after</strong> you approve your draft. A one-page site is <strong class="text-white">$375 to start and $375 at launch, then $50 a month</strong> for hosting and small edits, with the first month free. Business sites are paid once, and their only running cost is the domain, <strong class="text-white">about $10 to $12 a year</strong>. Monthly plans are month to month, and I confirm the price in writing before anything starts. On Website + text-back, the $497 setup is due only once you approve your draft.</p>
     </div>
   </section>
 
@@ -332,9 +332,9 @@ ${c.founding.banner}
         <p class="mt-4 text-lg text-slate-400">Plenty of owners have been burned by a web company that held their site hostage. Here's how I make sure that never happens to you.</p>
       </div>
       <ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-eye"/></svg><h3 class="mt-3 font-display font-extrabold">Free draft first</h3><p class="mt-1 text-sm text-slate-400">See your actual site before paying anything. No deposit.</p></li>
+        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-eye"/></svg><h3 class="mt-3 font-display font-extrabold">Free draft first</h3><p class="mt-1 text-sm text-slate-400">See your actual site before paying anything.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-key"/></svg><h3 class="mt-3 font-display font-extrabold">Your domain, your name</h3><p class="mt-1 text-sm text-slate-400">Registered to you, at cost, not to me.</p></li>
-        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-cloud"/></svg><h3 class="mt-3 font-display font-extrabold">Free hosting</h3><p class="mt-1 text-sm text-slate-400">Fast, secure hosting with no hosting bill.</p></li>
+        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-cloud"/></svg><h3 class="mt-3 font-display font-extrabold">Hosting</h3><p class="mt-1 text-sm text-slate-400">Fast, secure hosting. In the one-page plan's $50 a month, free on Business sites.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-file"/></svg><h3 class="mt-3 font-display font-extrabold">Every file is yours</h3><p class="mt-1 text-sm text-slate-400">You get a full copy of the site to keep.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-5"><svg class="icon w-6 h-6 text-blue-400" aria-hidden="true"><use href="#i-unlock"/></svg><h3 class="mt-3 font-display font-extrabold">No long-term contracts</h3><p class="mt-1 text-sm text-slate-400">Websites are paid once. Monthly plans are month to month.</p></li>
       </ul>

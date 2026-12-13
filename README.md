@@ -36,7 +36,7 @@ Sandbox note: in a sandbox that needs a proxy, set `CHROMIUM_PATH` to a Chromium
 
 ## Founding-client deal
 
-The first 3 website clients get $100 off (Starter $695, Business $1,395, Business Pro $2,395). In return they're asked for honest feedback and permission to show their site. Never tie the discount to a review: Google doesn't allow it.
+The first 3 website clients get $100 off a Business site (Business $1,395, Business Pro $2,395). In return they're asked for honest feedback and permission to show their site. Never tie the discount to a review: Google doesn't allow it.
 
 - **When a spot is taken:** lower `founding.spotsLeft` in `src/data/site.json`, run `npm run build`, push. Every "N of 3 spots left", price, plan name and FAQ entry follows.
 - **At 0:** the deal, the founding prices, the plan labels and the FAQ entry (and its structured data) all disappear on the next build. `tests/founding.test.mjs` checks 3, 1 and 0.
@@ -59,4 +59,4 @@ It copies the site to `demos/<slug>/`, adds the "Demo site" bar and `noindex` to
 
 ## Website pricing
 
-Standard one-time prices: Starter (1 page) $795; Business (5 pages) $1,495; Business Pro (8–10 pages) $2,495. Optional maintenance is $59–$99/month depending on site and update needs. The $100 founding-client offer remains separate from the standard prices displayed on homepage cards.
+Standard one-time prices: Starter (1 page) $750 ($375 to start, $375 at launch, then $50/month for hosting and small edits); Business (5 pages) $1,495; Business Pro (8–10 pages) $2,495. Optional maintenance is $59–$99/month depending on site and update needs. The $100 founding-client offer applies to Business and Business Pro only, not the one-page site.

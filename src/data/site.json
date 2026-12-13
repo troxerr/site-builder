@@ -21,7 +21,9 @@
     }
   },
   "pricing": {
-    "starter": 795,
+    "starter": 750,
+    "starterDeposit": 375,
+    "starterMonthly": 50,
     "business": 1495,
     "care": 59,
     "textback": 97,

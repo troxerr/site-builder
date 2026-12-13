@@ -5,7 +5,7 @@ const P = site.pricing, TEL = `tel:${site.phone.tel}`, PHONE = site.phone.displa
 const price = (name, amt, unit, what) => `<li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">${name}</p><p class="mt-1 font-display text-3xl font-extrabold">${amt}<span class="ml-1 font-sans text-sm font-normal text-slate-400">${unit}</span></p><p class="mt-2 text-sm text-slate-400">${what}</p></li>`;
 
 /** The FAQ entries for a city page, with the founding deal mentioned wherever a price is quoted. */
-export const cityFaqs = (city) => city.faqs.map(([q, a]) => ({ q, a: foundingActive() ? a.replace("both one-time.", `both one-time. My first ${site.founding.of} clients get ${money(site.founding.discount)} off either one.`) : a }));
+export const cityFaqs = (city) => city.faqs.map(([q, a]) => ({ q, a: foundingActive() ? a.replace("$1,495 one-time, with free hosting.", `$1,495 one-time, with free hosting. My first ${site.founding.of} clients get ${money(site.founding.discount)} off the Business site.`) : a }));
 
 export default (c, slug, city) => {
   const h1 = city.h1.replace('<span class="hl">', HL);
@@ -46,9 +46,9 @@ ${cards}      </ul>
       <h2 id="price-title" class="h2">Clear prices. Paid only after you approve your draft.</h2>
       ${founding.cityNote("mt-6 max-w-3xl")}
       <ul class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-        ${price("Starter", founding.cityPrice("starter"), "one time", "A polished one-page site with services, hours, map and tap to call.")}
+        ${price("Starter", founding.cityPrice("starter"), "+ $50 / month", "A polished one-page site with services, hours, map and tap to call. $375 to start, $375 at launch.")}
         ${price("Business", founding.cityPrice("business"), "one time", "A 5-page website with custom logo, booking link or price list, and Google Business Profile setup.")}
-        ${price("Care plan", careRange(), "/ month", "Optional. Text me changes any time. Cancel any time.")}
+        ${price("Care plan", careRange(), "/ month", "Optional, for 5-page sites. Text me changes any time. Cancel any time.")}
       </ul>
       <p class="mt-6 rounded-2xl border border-blue-900/50 bg-blue-950/30 p-5 text-sm text-slate-300"><b class="text-white">Contractors and shops:</b> missed-call text-back is a ${money(P.textbackSetup)} one-time setup, due before I start, then ${money(P.textback)}/month, or get a website with text-back built in for ${money(P.suite.monthly)}/month + ${money(P.suite.setup)} setup. Month to month, no long-term contract.</p>
       <p class="mt-6"><a class="link font-semibold" href="/#pricing">See everything included &rarr;</a></p>
