@@ -276,7 +276,7 @@ ${c.founding.banner}
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Starter · 1-page website</p>
           ${c.card.starter}
           <p class="mt-3 text-sm text-slate-400">A polished one-page site to get you found.</p>
-          <ul class="mt-5 mb-7 space-y-2.5 text-sm text-slate-300"><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Custom one-page design</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Services, hours, map and tap to call</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Mobile-first and fast</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Domain setup, hosting and small edits (first month free)</span></li></ul>
+          <ul class="mt-5 mb-7 space-y-2.5 text-sm text-slate-300"><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Custom one-page design</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Services, hours, map and tap to call</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Mobile-first and fast</span></li><li class="flex gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg><span>Domain setup, hosting and up to 2 small edits a month (first month free)</span></li></ul>
           <a class="btn btn-dark mt-auto w-full" href="#contact" ${c.attr.starter}>Start with a free draft</a></li>
         <li class="relative flex flex-col rounded-3xl border-2 border-blue-600 bg-gradient-to-b from-blue-950/50 via-slate-900 to-slate-900 shadow-2xl shadow-blue-600/10 p-7"><span class="absolute -top-3 right-6 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">Most popular</span>
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Business · 5-page website</p>
@@ -294,7 +294,7 @@ ${c.founding.banner}
 
       <div class="mt-6 rounded-3xl border border-slate-800 bg-slate-900/90 p-7">
         <p class="font-display text-xl font-extrabold">Optional maintenance for Business sites · ${careRange()}/month</p>
-        <p class="mt-3 text-sm text-slate-400">Hours, prices and photo updates, plus domain renewal handling. Your monthly rate depends on your site and update needs. We agree on the scope before work starts. Cancel any time. The one-page plan already includes small edits.</p>
+        <p class="mt-3 text-sm text-slate-400">Hours, prices and photo updates, plus domain renewal handling. Your monthly rate depends on your site and update needs. We agree on the scope before work starts. Cancel any time. The one-page plan already includes up to 2 small edits a month.</p>
         <a class="btn btn-dark mt-5" href="#contact" data-plan="${attr(`Care plan (${careRange()}/mo)`)}">Ask about maintenance</a>
       </div>
 
@@ -319,7 +319,7 @@ ${c.founding.banner}
         <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold">$1,500 <span class="font-sans text-base font-normal text-slate-400">setup</span></p><p class="font-display text-xl font-extrabold text-slate-200">+ $1,000 <span class="font-sans text-base font-normal text-slate-400">/ month</span></p><a class="btn btn-dark mt-4" href="#contact" data-plan="Missed-call booking agent ($1,500 setup + $1,000/mo)">Ask about the agent</a></div>
       </div>
       ${c.intakeCard}
-      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300">For a website, you pay <strong class="text-white">after</strong> you approve your draft. A one-page site is <strong class="text-white">$375 to start and $375 at launch, then $50 a month</strong> for hosting and small edits, with the first month free. Business sites are paid once, and their only running cost is the domain, <strong class="text-white">about $10 to $12 a year</strong>. Monthly plans are month to month, and I confirm the price in writing before anything starts. On Website + text-back, the $497 setup is due only once you approve your draft.</p>
+      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300">For a website, you pay <strong class="text-white">after</strong> you approve your draft. A one-page site is <strong class="text-white">$375 to start and $375 at launch, then $50 a month</strong> for hosting and up to 2 small edits a month, with the first month free. Business sites are paid once, and their only running cost is the domain, <strong class="text-white">about $10 to $12 a year</strong>. Monthly plans are month to month, and I confirm the price in writing before anything starts. On Website + text-back, the $497 setup is due only once you approve your draft.</p>
     </div>
   </section>
 

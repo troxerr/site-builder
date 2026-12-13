@@ -59,4 +59,4 @@ It copies the site to `demos/<slug>/`, adds the "Demo site" bar and `noindex` to
 
 ## Website pricing
 
-Standard one-time prices: Starter (1 page) $750 ($375 to start, $375 at launch, then $50/month for hosting and small edits); Business (5 pages) $1,495; Business Pro (8–10 pages) $2,495. Optional maintenance is $59–$99/month depending on site and update needs. The $100 founding-client offer applies to Business and Business Pro only, not the one-page site.
+Standard one-time prices: Starter (1 page) $750 ($375 to start, $375 at launch, then $50/month for hosting and up to 2 small edits a month); Business (5 pages) $1,495; Business Pro (8–10 pages) $2,495. Optional maintenance is $59–$99/month depending on site and update needs. The $100 founding-client offer applies to Business and Business Pro only, not the one-page site.
