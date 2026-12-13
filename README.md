@@ -36,7 +36,7 @@ Sandbox note: in a sandbox that needs a proxy, set `CHROMIUM_PATH` to a Chromium
 
 ## Founding-client deal
 
-The first 3 website clients get $100 off (Starter $695, Business $1,395, Business Pro $2,395). In return, if they're happy, they're asked for a Google review, a short quote and permission to show their site.
+The first 3 website clients get $100 off (Starter $695, Business $1,395, Business Pro $2,395). In return they're asked for honest feedback and permission to show their site. Never tie the discount to a review: Google doesn't allow it.
 
 - **When a spot is taken:** lower `founding.spotsLeft` in `src/data/site.json`, run `npm run build`, push. Every "N of 3 spots left", price, plan name and FAQ entry follows.
 - **At 0:** the deal, the founding prices, the plan labels and the FAQ entry (and its structured data) all disappear on the next build. `tests/founding.test.mjs` checks 3, 1 and 0.

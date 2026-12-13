@@ -23,7 +23,7 @@ const foundingBox = () => intakeActive() ? `
       <div id="founding" class="mt-8 rounded-3xl border-2 border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 p-6 sm:p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Founding offices &middot; ${intake.spots()}</p>
         <p class="mt-1 font-display text-2xl font-extrabold">My first ${intake.of} bail bond offices pay ${intake.founding}/month, locked for ${intake.lockMonths} months.</p>
-        <p class="mt-2 text-sm leading-relaxed text-slate-300">That's ${intake.regular}/month for everyone after. You start with a ${intake.trialDays}-day free trial. In return, if you're happy, I'll ask for three things: an honest Google review, a sentence or two I can share, and permission to show how it's working for you.</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">That's ${intake.regular}/month for everyone after. You start with a ${intake.trialDays}-day free trial. In return I ask for two things: your honest feedback, and permission to show how it's working for you.</p>
       </div>` : "";
 
 export default (c) => c.shell(`
