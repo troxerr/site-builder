@@ -15,6 +15,7 @@
   "founding": {
     "spotsLeft": 3,
     "of": 3,
+    "showSpotsLeft": false,
     "discount": 100,
     "intake": {
       "spotsLeft": 3,

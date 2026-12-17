@@ -33,13 +33,16 @@ const P = site.pricing;
 // FOUNDING_SPOTS overrides site.json for one build (tests use it to check 3, 1 and 0 spots left)
 const F = { ...site.founding, ...(process.env.FOUNDING_SPOTS ? { spotsLeft: Number(process.env.FOUNDING_SPOTS) } : {}) };
 export const foundingActive = () => F.spotsLeft > 0;
+// The "N of 3 spots left" counter is hidden until a spot is taken (site.json founding.showSpotsLeft). The deal and its terms stay.
+const SHOW_SPOTS = process.env.SHOW_SPOTS ? process.env.SHOW_SPOTS === "1" : !!F.showSpotsLeft;
 const spotsText = () => `${F.spotsLeft} of ${F.of} spots left`;
+const spotsPart = () => (SHOW_SPOTS ? ` &middot; <b class="text-white">${spotsText()}</b>` : "");
 const fPrice = (reg) => reg - F.discount;
 export const founding = {
-  hero: () => foundingActive() ? `      <p class="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients &middot; <b class="text-white">${spotsText()}</b> &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
+  hero: () => foundingActive() ? `      <p class="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients${spotsPart()} &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
   banner: () => foundingActive() ? `      <div id="founding" class="mt-12 flex flex-col gap-5 rounded-3xl border-2 border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 p-7 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-3xl"><p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Founding-client deal</p><p class="mt-1 font-display text-2xl font-extrabold">${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients.</p><p class="mt-2 text-sm leading-relaxed text-slate-300">I'm just getting started, so I'm trading a lower price for feedback and examples. In return I ask for two things: your honest feedback, and permission to show your site as my work.</p></div>
-        <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold text-amber-200">${spotsText()}</p><p class="mt-1 text-sm text-slate-300">Business ${money(fPrice(P.business))} &middot; Business Pro ${money(fPrice(P.businessPro))}</p></div>
+        <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold text-amber-200">${SHOW_SPOTS ? spotsText() : `First ${F.of} clients`}</p><p class="mt-1 text-sm text-slate-300">Business ${money(fPrice(P.business))} &middot; Business Pro ${money(fPrice(P.businessPro))}</p></div>
       </div>` : "",
   /** Price line on a pricing card. */
   card: (key) => key === "starter" ? `<p class="mt-2 font-display text-4xl font-extrabold text-white">${money(P.starter)}</p><p class="mt-1 text-sm font-semibold text-blue-300">${money(P.starterDeposit)} to start, ${money(P.starter - P.starterDeposit)} at launch, then ${money(P.starterMonthly)}/month</p>` : `<p class="mt-2 font-display text-4xl font-extrabold text-white">${money(P[key])}<span class="ml-1 font-sans text-base font-normal text-slate-400">one time</span></p>${foundingActive() ? `<p class="mt-1 text-sm font-semibold text-amber-200">Eligible for the ${money(F.discount)} founding-client discount</p>` : ""}`,
@@ -47,7 +50,7 @@ export const founding = {
   plan: (key) => foundingActive() && key !== "starter" ? `${{ starter: "Starter", business: "Business", businessPro: "Business Pro" }[key]} (${money(fPrice(P[key]))} founding price)` : `${{ starter: "Starter", business: "Business", businessPro: "Business Pro" }[key]} (${money(P[key])})`,
   /** Starter/business price shown in the city pages' price cards. */
   cityPrice: (key) => foundingActive() && key !== "starter" ? `<s class="mr-2 text-xl font-bold text-slate-500">${money(P[key])}</s>${money(fPrice(P[key]))}` : money(P[key]),
-  cityNote: (cls = "") => foundingActive() ? `<p class="${cls} rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients &middot; <b class="text-white">${spotsText()}</b> &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
+  cityNote: (cls = "") => foundingActive() ? `<p class="${cls} rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients${spotsPart()} &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
 };
 // ---------- the founding offer for the bail-bond intake assistant (its own counter, separate from the website deal) ----------
 const PI = site.pricing.intake;
@@ -56,6 +59,8 @@ export const intakeActive = () => FI.spotsLeft > 0;
 export const intake = {
   regular: money(PI.monthly), founding: money(PI.founding), trialDays: PI.trialDays, lockMonths: PI.lockMonths, of: FI.of,
   spots: () => `${FI.spotsLeft} of ${FI.of} spots left`,
+  /** " · N of 3 spots left" while the counter is shown, otherwise nothing. */
+  spotsPart: () => (SHOW_SPOTS ? ` &middot; ${FI.spotsLeft} of ${FI.of} spots left` : ""),
   /** The monthly price that applies today. */
   price: () => (intakeActive() ? PI.founding : PI.monthly),
 };
