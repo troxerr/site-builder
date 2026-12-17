@@ -1,6 +1,6 @@
 # bartlettwebsitedesign.online
 
-The full static site for Bartlett Website Design: the homepage (`index.html`: dark design with a before/after slider), the 23 demo folders under `demos/` (only the invented-business ones are public, see below), the dental-office landing page under `dental/`, six city pages (`bartlett/`, `memphis/`, `germantown/`, `cordova/`, `arlington/`, `lakeland/`), `thanks/` and `thanks/booking-agent/` pages, a branded `404.html`, and their assets. Cloudflare Workers Builds deploys it to production automatically on every push to `homepage-conversion-pass` (the production branch set in the Worker's build settings); other branches get preview builds, using `wrangler.jsonc` to serve the folder as static assets (`.assetsignore` keeps the README and config private).
+The full static site for Bartlett Website Design: the homepage (`index.html`: dark design with a before/after slider), the 23 demo folders under `demos/` (only the invented-business ones are public, see below), the dental-office landing page under `dental/`, six city pages (`bartlett/`, `memphis/`, `germantown/`, `cordova/`, `arlington/`, `lakeland/`), `text-back/`, `about/`, `faq/`, `thanks/` and `thanks/booking-agent/` pages, a branded `404.html`, and their assets. Cloudflare Workers Builds deploys it to production automatically on every push to `homepage-conversion-pass` (the production branch set in the Worker's build settings); other branches get preview builds, using `wrangler.jsonc` to serve the folder as static assets (`.assetsignore` keeps the README and config private).
 
 - Cloudflare adds its email obfuscation and bot-check scripts when it serves pages, so they aren't in these files.
 - `_headers` sets security headers on every response and a one-week cache on `assets/` (images aren't hashed, so a replaced image can take up to a week to refresh for repeat visitors).
@@ -12,7 +12,8 @@ The full static site for Bartlett Website Design: the homepage (`index.html`: da
   - `src/css/`: Tailwind 3 config and component styles, compiled **once** for every page into `assets/css/site.<hash>.css`. `src/js/`: small scripts bundled with esbuild into `assets/js/<name>.<hash>.js`. The hash changes only when the content does, so browsers can cache them for a long time.
 - Demo pages under `demos/` are self-contained sites and are not generated (see "Adding a demo").
 - After a successful form send, the homepage goes to `/thanks/`, so each website lead shows up as a `/thanks/` page view in Cloudflare Web Analytics. Booking-agent leads (the `/dental/` form, or the homepage form with the booking-agent plan) go to `/thanks/booking-agent/` instead, so they count separately. Text-back leads go to `/thanks/` with a "Text-back inquiry" email subject.
-- The city pages link back to the homepage's `#showcase`, `#work`, `#booking-agent`, `#pricing`, `#about`, `#faq` and `#contact` sections, so keep those ids.
+- The homepage keeps `#work`, `#pricing`, `#about`, `#faq`, `#process`, `#more-services` and `#contact`. `#showcase`, `#booking-agent` and `#no-risk` moved to `/demos/`, `/text-back/` and `/about/`; `src/js/site.js` redirects the old anchors.
+- Contact details (`email`, `phone`) and `replyTime` live only in `src/data/site.json`; `security.txt` is generated from them.
 - Cloudflare Web Analytics (cookieless) is the one `static.cloudflareinsights.com/beacon.min.js` tag before `</body>`, on the homepage, city pages, dental page, demos page and 404.
 
 ## Development
@@ -38,6 +39,7 @@ Sandbox note: in a sandbox that needs a proxy, set `CHROMIUM_PATH` to a Chromium
 
 The first 3 website clients get $100 off a Business site (Business $1,395, Business Pro $2,395). In return they're asked for honest feedback and permission to show their site. Never tie the discount to a review: Google doesn't allow it.
 
+- The "N of 3 spots left" text is hidden while `founding.showSpotsLeft` is `false` in `site.json`; the deal and terms still show.
 - **When a spot is taken:** lower `founding.spotsLeft` in `src/data/site.json`, run `npm run build`, push. Every "N of 3 spots left", price, plan name and FAQ entry follows.
 - **At 0:** the deal, the founding prices, the plan labels and the FAQ entry (and its structured data) all disappear on the next build. `tests/founding.test.mjs` checks 3, 1 and 0.
 
