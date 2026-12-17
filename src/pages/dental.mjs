@@ -58,7 +58,7 @@ export default (c) => c.shell(`
         <p class="mt-4 text-lg text-slate-400">The starting numbers are only examples. Change them to match your phone log and your fees.</p>
       </div>
       <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <form class="space-y-7 rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8" id="calc" aria-label="Missed-call calculator" onsubmit="return false">
+        <form class="space-y-7 rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8" id="calc" aria-label="Missed-call calculator">
           <label class="block" for="c-calls"><span class="font-display font-extrabold text-white">Missed calls a week</span><small class="mt-0.5 block text-sm text-slate-400">Calls that went to voicemail or rang out.</small>
             <span class="mt-3 flex items-center gap-3"><input class="h-2 flex-1 cursor-pointer accent-blue-500" type="range" id="c-calls-r" min="0" max="100" value="10" aria-hidden="true" tabindex="-1"><input class="w-24 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-right text-white focus:border-blue-500 focus:outline-none" type="number" id="c-calls" min="0" max="500" value="10" inputmode="numeric"><span class="w-14 text-sm text-slate-400">calls</span></span></label>
           <label class="block" for="c-share"><span class="font-display font-extrabold text-white">How many of those wanted an appointment</span><small class="mt-0.5 block text-sm text-slate-400">The rest were questions, vendors or wrong numbers.</small>
@@ -144,7 +144,7 @@ export default (c) => c.shell(`
         <h2 id="contact-title" class="h2">See if it fits your office.</h2>
         <p class="mt-4 text-lg text-slate-400">Tell me a little about your practice. There's no cost and no obligation to ask.</p>
         <ol class="mt-8 space-y-4 text-sm text-slate-300">
-          <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">1</span><span><b class="block text-white">I reply within 1–3 business days</b>By text or email, to set up a short call.</span></li>
+          <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">1</span><span><b class="block text-white">I reply ${c.reply}</b>By text or email, to set up a short call.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">2</span><span><b class="block text-white">We check your phones and calendar</b>I confirm your scheduling software can connect before you pay anything.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">3</span><span><b class="block text-white">You decide</b>If it's a fit, you get the price in writing before setup starts.</span></li>
         </ol>

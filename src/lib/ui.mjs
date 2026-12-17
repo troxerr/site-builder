@@ -7,9 +7,10 @@ export const site = dataFile("site");
 export const demos = dataFile("demos");
 /** Demos shown on public pages: invented businesses only. The rest stay reachable by link (noindex) but are never linked from our pages. */
 export const publicDemos = demos.filter((d) => d.public);
-export const faq = dataFile("faq");
+export const faq = dataFile("faq").map((f) => ({ ...f, a: f.a.replaceAll("{{UPGRADE_MONTHS}}", String(site.pricing.upgradeCreditMonths)) }));
 export const { areas, cities } = dataFile("cities");
 export const testimonialData = dataFile("testimonials");
+export const clientExampleData = dataFile("client-examples");
 
 // ---------- text helpers ----------
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", middot: "·", hellip: "…", rarr: "→", larr: "←", times: "×", check: "✓" };
@@ -33,13 +34,16 @@ const P = site.pricing;
 // FOUNDING_SPOTS overrides site.json for one build (tests use it to check 3, 1 and 0 spots left)
 const F = { ...site.founding, ...(process.env.FOUNDING_SPOTS ? { spotsLeft: Number(process.env.FOUNDING_SPOTS) } : {}) };
 export const foundingActive = () => F.spotsLeft > 0;
+// The "N of 3 spots left" counter is hidden until a spot is taken (site.json founding.showSpotsLeft). The deal and its terms stay.
+const SHOW_SPOTS = process.env.SHOW_SPOTS ? process.env.SHOW_SPOTS === "1" : !!F.showSpotsLeft;
 const spotsText = () => `${F.spotsLeft} of ${F.of} spots left`;
+const spotsPart = () => (SHOW_SPOTS ? ` &middot; <b class="text-white">${spotsText()}</b>` : "");
 const fPrice = (reg) => reg - F.discount;
 export const founding = {
-  hero: () => foundingActive() ? `      <p class="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients &middot; <b class="text-white">${spotsText()}</b> &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
+  hero: () => foundingActive() ? `      <p class="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients${spotsPart()} &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
   banner: () => foundingActive() ? `      <div id="founding" class="mt-12 flex flex-col gap-5 rounded-3xl border-2 border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 p-7 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-3xl"><p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Founding-client deal</p><p class="mt-1 font-display text-2xl font-extrabold">${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients.</p><p class="mt-2 text-sm leading-relaxed text-slate-300">I'm just getting started, so I'm trading a lower price for feedback and examples. In return I ask for two things: your honest feedback, and permission to show your site as my work.</p></div>
-        <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold text-amber-200">${spotsText()}</p><p class="mt-1 text-sm text-slate-300">Business ${money(fPrice(P.business))} &middot; Business Pro ${money(fPrice(P.businessPro))}</p></div>
+        <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold text-amber-200">${SHOW_SPOTS ? spotsText() : `First ${F.of} clients`}</p><p class="mt-1 text-sm text-slate-300">Business ${money(fPrice(P.business))} &middot; Business Pro ${money(fPrice(P.businessPro))}</p></div>
       </div>` : "",
   /** Price line on a pricing card. */
   card: (key) => key === "starter" ? `<p class="mt-2 font-display text-4xl font-extrabold text-white">${money(P.starter)}</p><p class="mt-1 text-sm font-semibold text-blue-300">${money(P.starterDeposit)} to start, ${money(P.starter - P.starterDeposit)} at launch, then ${money(P.starterMonthly)}/month</p>` : `<p class="mt-2 font-display text-4xl font-extrabold text-white">${money(P[key])}<span class="ml-1 font-sans text-base font-normal text-slate-400">one time</span></p>${foundingActive() ? `<p class="mt-1 text-sm font-semibold text-amber-200">Eligible for the ${money(F.discount)} founding-client discount</p>` : ""}`,
@@ -47,7 +51,7 @@ export const founding = {
   plan: (key) => foundingActive() && key !== "starter" ? `${{ starter: "Starter", business: "Business", businessPro: "Business Pro" }[key]} (${money(fPrice(P[key]))} founding price)` : `${{ starter: "Starter", business: "Business", businessPro: "Business Pro" }[key]} (${money(P[key])})`,
   /** Starter/business price shown in the city pages' price cards. */
   cityPrice: (key) => foundingActive() && key !== "starter" ? `<s class="mr-2 text-xl font-bold text-slate-500">${money(P[key])}</s>${money(fPrice(P[key]))}` : money(P[key]),
-  cityNote: (cls = "") => foundingActive() ? `<p class="${cls} rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients &middot; <b class="text-white">${spotsText()}</b> &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
+  cityNote: (cls = "") => foundingActive() ? `<p class="${cls} rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding-client deal:</b> ${money(F.discount)} off a Business or Business Pro website for my first ${F.of} clients${spotsPart()} &middot; <a class="link font-semibold" href="/#founding">See the terms</a></p>` : "",
 };
 // ---------- the founding offer for the bail-bond intake assistant (its own counter, separate from the website deal) ----------
 const PI = site.pricing.intake;
@@ -56,18 +60,24 @@ export const intakeActive = () => FI.spotsLeft > 0;
 export const intake = {
   regular: money(PI.monthly), founding: money(PI.founding), trialDays: PI.trialDays, lockMonths: PI.lockMonths, of: FI.of,
   spots: () => `${FI.spotsLeft} of ${FI.of} spots left`,
+  /** " · N of 3 spots left" while the counter is shown, otherwise nothing. */
+  spotsPart: () => (SHOW_SPOTS ? ` &middot; ${FI.spotsLeft} of ${FI.of} spots left` : ""),
   /** The monthly price that applies today. */
   price: () => (intakeActive() ? PI.founding : PI.monthly),
 };
-export const planOptions = () => [
-  "Not sure yet", founding.plan("starter"), founding.plan("business"), founding.plan("businessPro"),
-  `Care plan (${careRange()}/mo)`, `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`,
-  `Website + text-back (${money(P.suite.monthly)}/mo + ${money(P.suite.setup)} setup)`,
-  `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`,
-].map((o) => `<option>${o}</option>`).join("");
+export const textBackPlan = `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`;
+export const agentPlan = `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`;
+/** The form's "interested in" list: three websites and the text-back add-on, then the secondary offers under "More services". */
+export const planOptions = () => {
+  const opt = (o) => `<option>${o}</option>`;
+  return ["Not sure yet", founding.plan("starter"), founding.plan("business"), founding.plan("businessPro"), textBackPlan].map(opt).join("")
+    + `<optgroup label="More services">${[`Care plan (${careRange()}/mo)`, agentPlan].map(opt).join("")}</optgroup>`;
+};
 
 // ---------- FAQ ----------
 export const faqEntries = () => faq.filter((f) => !f.founding || foundingActive());
+/** The short list on the homepage; /faq/ shows every entry. */
+export const homeFaqEntries = () => faqEntries().filter((f) => f.home);
 export const faqDetails = (entries, { indent = "        " } = {}) => entries.map((f, i) =>
   `${indent}<details class="group rounded-2xl border border-slate-800 bg-slate-900/80 open:border-blue-900/70"${i === 0 ? " open" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-extrabold text-white">${f.q}<span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-slate-700 text-blue-400 transition group-open:rotate-45">${ic("plus", "w-4 h-4")}</span></summary><p class="px-5 pb-5 text-[15px] leading-relaxed text-slate-400">${f.a}</p></details>`).join("\n");
 export const faqJsonLd = (entries) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entries.map((f) => ({ "@type": "Question", name: plain(f.q), acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) });
@@ -138,3 +148,15 @@ export const testimonials = () => testimonialData.length === 0 ? "" : `    <div 
       <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">${testimonialData.map((t) => `<li><figure class="h-full rounded-2xl border border-slate-800 bg-slate-900 p-5"><blockquote class="text-slate-200">&ldquo;${t.quote}&rdquo;</blockquote><figcaption class="mt-3 text-sm text-slate-400">${t.name} &middot; ${t.business}, ${t.town}</figcaption></figure></li>`).join("")}</ul>
     </div>
 `;
+
+// ---------- real client examples (src/data/client-examples.json: [{ business, town, what, url, image, imageAlt, width, height }]). Renders nothing until there is one. ----------
+// Only add a site here with the owner's OK to show it. `image` is a screenshot under /assets/, `url` the live site.
+export const clientExamples = () => clientExampleData.length === 0 ? "" : `    <div class="mx-auto mt-10 max-w-6xl">
+      <p class="kicker">Recent client work</p>
+      <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">${clientExampleData.map((e) => `<li class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">${e.image ? `<img src="${e.image}" alt="${attr(e.imageAlt)}" width="${e.width}" height="${e.height}" loading="lazy" decoding="async" class="w-full h-auto">` : ""}<div class="p-5"><p class="font-display font-extrabold">${e.business}</p><p class="mt-1 text-sm text-slate-400">${e.town}</p><p class="mt-2 text-sm text-slate-300">${e.what}</p>${e.url ? `<a class="link mt-3 inline-block text-sm" href="${e.url}" rel="noopener">Visit the site</a>` : ""}</div></li>`).join("")}</ul>
+    </div>
+`;
+
+// ---------- about-section photo (site.json aboutPhoto: { src, alt, width, height }). Renders nothing until Austin adds one. ----------
+// TODO(Austin): add a real photo of yourself under assets/, then set site.aboutPhoto. Alt text should say who is pictured and where.
+export const aboutPhoto = () => !site.aboutPhoto ? "" : `<img src="${site.aboutPhoto.src}" alt="${attr(site.aboutPhoto.alt)}" width="${site.aboutPhoto.width}" height="${site.aboutPhoto.height}" loading="lazy" decoding="async" class="mb-6 h-auto w-full max-w-xs rounded-2xl border border-slate-800">`;

@@ -3,11 +3,13 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import { FIRST_PARTY } from "../tools/lib/pages.mjs";
 import { startEnv } from "./helpers.mjs";
 import { watchErrors } from "../tools/lib/browser.mjs";
 
-const axePath = createRequire(import.meta.url).resolve("axe-core");
+// axe is evaluated through the debugger protocol: an injected <script> would (correctly) be refused by the page's CSP.
+const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core"), "utf8");
 let env;
 before(async () => { env = await startEnv(); });
 after(async () => { await env.close(); });
@@ -18,7 +20,7 @@ for (const page of FIRST_PARTY) {
       const p = await env.newPage({ width });
       const errors = watchErrors(p);
       await p.goto(env.site.url + page, { waitUntil: "networkidle" });
-      await p.addScriptTag({ path: axePath });
+      await p.evaluate(axeSource);
       const violations = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")}`));
       assert.deepEqual(violations, [], "accessibility");
       assert.deepEqual(errors.filter((e) => page !== "/404.html" || !/404/.test(e)), [], "console errors");

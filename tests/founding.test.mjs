@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { ROOT } from "../tools/serve.mjs";
 
-function render(spots, intake = spots) {
+function render(spots, intake = spots, showSpots = true) {
   const code = `const { renderPages } = await import("./tools/build.mjs"); console.log(JSON.stringify(Object.fromEntries(renderPages().map((p) => [p.path, p.html]))));`;
-  return JSON.parse(execFileSync("node", ["--input-type=module", "-e", code], { cwd: ROOT, env: { ...process.env, FOUNDING_SPOTS: String(spots), FOUNDING_INTAKE_SPOTS: String(intake) }, maxBuffer: 64 * 1024 * 1024 }));
+  return JSON.parse(execFileSync("node", ["--input-type=module", "-e", code], { cwd: ROOT, env: { ...process.env, FOUNDING_SPOTS: String(spots), SHOW_SPOTS: showSpots ? "1" : "0", FOUNDING_INTAKE_SPOTS: String(intake) }, maxBuffer: 64 * 1024 * 1024 }));
 }
 const count = (s, re) => (s.match(re) || []).length;
 const CITY = ["/bartlett/", "/memphis/", "/germantown/", "/cordova/", "/arlington/", "/lakeland/"];
@@ -50,7 +50,7 @@ test("bail-bond assistant offer has its own counter: 3 and 1 show $147, 0 shows 
 test("every dollar amount on a page matches src/data/site.json", () => {
   const { site } = { site: JSON.parse(execFileSync("cat", ["src/data/site.json"], { cwd: ROOT, encoding: "utf8" })) };
   const P = site.pricing, F = site.founding;
-  const allowed = new Set([P.starter, P.starterDeposit, P.starterMonthly, P.business, P.businessPro, P.care, P.careMax, P.textback, P.textbackSetup, P.suite.monthly, P.suite.setup, P.agent.setup, P.agent.monthly, F.discount, P.business - F.discount, P.businessPro - F.discount, P.textback * 12, P.intake.monthly, P.intake.founding, 10, 12, 2600, 0] // 10-12 = yearly domain fee paid to the registrar; 2600 = the dental calculator's starting output (dental.js recalculates it)
+  const allowed = new Set([P.starter, P.starterDeposit, P.starterMonthly, P.business, P.businessPro, P.care, P.careMax, P.textback, P.textbackSetup, P.starter + P.starterMonthly * 23, P.agent.setup, P.agent.monthly, F.discount, P.business - F.discount, P.businessPro - F.discount, P.textback * 12, P.intake.monthly, P.intake.founding, 10, 12, 2600, 0] // 10-12 = yearly domain fee paid to the registrar; 2600 = the dental calculator's starting output (dental.js recalculates it)
     .map((n) => "$" + n.toLocaleString("en-US")));
   const pages = render(site.founding.spotsLeft);
   for (const path of ["/", "/dental/", "/bail-bonds/", ...CITY, "/demos/"]) {
@@ -58,4 +58,13 @@ test("every dollar amount on a page matches src/data/site.json", () => {
     const strays = [...new Set((text.match(/\$\d[\d,]*\d|\$\d/g) || []).filter((m) => !allowed.has(m)))];
     assert.deepEqual(strays, [], `${path} shows amounts that aren't in site.json`);
   }
+});
+
+test("the spots-left counter is hidden by default, but the founding terms stay", () => {
+  const pages = render(3, 3, false);
+  for (const [path, html] of Object.entries(pages)) assert.ok(!/spots left/i.test(html), `${path} shows a spots-left counter`);
+  assert.ok(pages["/"].includes('id="founding"') && pages["/"].includes("Founding-client deal"), "home keeps the founding terms");
+  assert.ok(pages["/"].includes("$100 off") && pages["/bartlett/"].includes("Founding-client deal"));
+  assert.ok(pages["/bail-bonds/"].includes("$147"), "bail-bond founding price stays");
+  assert.ok(JSON.parse(execFileSync("cat", ["src/data/site.json"], { cwd: ROOT, encoding: "utf8" })).founding.showSpotsLeft === false, "site.json ships with the counter off");
 });

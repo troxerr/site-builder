@@ -1,0 +1,1 @@
+(()=>{var c=document.querySelector(".textback-switch"),a=c.querySelectorAll("button"),r=document.querySelectorAll("[data-textback-transcript]");c.hidden=!1;a.forEach(e=>e.addEventListener("click",()=>{a.forEach(t=>t.setAttribute("aria-pressed",String(t===e))),r.forEach(t=>{t.hidden=t.dataset.textbackTranscript!==e.dataset.textbackExample})}));})();

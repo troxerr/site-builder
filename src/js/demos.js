@@ -1,3 +1,7 @@
+import { initSlider } from "./slider.js";
+
+initSlider();
+
 const list = document.querySelector(".demo-list");
 if (list) {
   // The selected collection keeps its editorial order, including without JavaScript.

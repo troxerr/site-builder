@@ -16,12 +16,12 @@ const card = (t, d) => `<li class="rounded-2xl border border-slate-800 bg-slate-
 
 const priceBlock = () => intakeActive()
   ? `<p class="mt-2 font-display text-5xl font-extrabold text-white"><s class="mr-2 text-3xl font-bold text-slate-500">${intake.regular}</s>${intake.founding}<span class="ml-1 font-sans text-base font-normal text-slate-400">/ month</span></p>
-          <p class="mt-2 text-sm font-semibold text-amber-200">Founding price for my first ${intake.of} offices, locked for ${intake.lockMonths} months &middot; ${intake.spots()}</p>`
+          <p class="mt-2 text-sm font-semibold text-amber-200">Founding price for my first ${intake.of} offices, locked for ${intake.lockMonths} months${intake.spotsPart()}</p>`
   : `<p class="mt-2 font-display text-5xl font-extrabold text-white">${intake.regular}<span class="ml-1 font-sans text-base font-normal text-slate-400">/ month</span></p>`;
 
 const foundingBox = () => intakeActive() ? `
       <div id="founding" class="mt-8 rounded-3xl border-2 border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Founding offices &middot; ${intake.spots()}</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Founding offices${intake.spotsPart()}</p>
         <p class="mt-1 font-display text-2xl font-extrabold">My first ${intake.of} bail bond offices pay ${intake.founding}/month, locked for ${intake.lockMonths} months.</p>
         <p class="mt-2 text-sm leading-relaxed text-slate-300">That's ${intake.regular}/month for everyone after. You start with a ${intake.trialDays}-day free trial. In return I ask for two things: your honest feedback, and permission to show how it's working for you.</p>
       </div>` : "";
@@ -39,7 +39,7 @@ export default (c) => c.shell(`
         <a class="btn btn-dark btn-lg" href="tel:${DEMO.phone.tel}">${ic("phone")}Hear it live: ${DEMO.phone.display}</a>
       </div>
       <p class="mt-4 text-sm text-slate-400">${trial.charAt(0).toUpperCase() + trial.slice(1)}</p>
-${intakeActive() ? `      <p class="mt-5 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding offices:</b> ${intake.founding}/month instead of ${intake.regular} for my first ${intake.of}, locked for ${intake.lockMonths} months &middot; <b class="text-white">${intake.spots()}</b> &middot; <a class="link font-semibold" href="#pricing">See the terms</a></p>` : ""}
+${intakeActive() ? `      <p class="mt-5 max-w-2xl rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"><b class="text-white">Founding offices:</b> ${intake.founding}/month instead of ${intake.regular} for my first ${intake.of}, locked for ${intake.lockMonths} months${intake.spotsPart()} &middot; <a class="link font-semibold" href="#pricing">See the terms</a></p>` : ""}
     </div>
   </section>
 
@@ -136,6 +136,6 @@ ${faqDetails(intakeFaqs())}
 
 /** The card on the homepage's pricing section that points here. */
 export const homeCard = () => `<div class="mt-5 flex flex-col gap-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-7 lg:flex-row lg:items-center lg:justify-between">
-        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">For bail bond offices</p><p class="mt-1 font-display text-xl font-extrabold">After-hours call intake assistant</p><p class="mt-2 text-sm text-slate-400">An AI assistant answers calls you miss after hours, collects the caller, defendant, jail and charge, and texts you the lead. Speaks Spanish. Free for ${intake.trialDays} days, no contract.${intakeActive() ? ` <b class="text-amber-200">Founding offices: ${intake.founding}/month for my first ${intake.of} (${intake.spots()}).</b>` : ""}</p></div>
+        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">For bail bond offices</p><p class="mt-1 font-display text-xl font-extrabold">After-hours call intake assistant</p><p class="mt-2 text-sm text-slate-400">An AI assistant answers calls you miss after hours, collects the caller, defendant, jail and charge, and texts you the lead. Speaks Spanish. Free for ${intake.trialDays} days, no contract.${intakeActive() ? ` <b class="text-amber-200">Founding offices: ${intake.founding}/month for my first ${intake.of}.</b>` : ""}</p></div>
         <div class="shrink-0 lg:text-right"><p class="font-display text-3xl font-extrabold">${intakeActive() ? `<s class="mr-2 text-xl font-bold text-slate-500">${intake.regular}</s>${intake.founding}` : intake.regular} <span class="font-sans text-base font-normal text-slate-400">/ month</span></p><a class="btn btn-dark mt-3" href="/bail-bonds/">See how it works</a></div>
       </div>`;

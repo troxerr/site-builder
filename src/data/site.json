@@ -7,6 +7,10 @@
     "e164": "+1-901-321-0023"
   },
   "email": "bartlett.website.design@gmail.com",
+  "aboutPhoto": null,
+  "replyTime": "within 1 business day",
+  "replyTimeShort": "1 business day",
+  "securityTxtExpires": "2027-11-01T00:00:00.000Z",
   "googleReview": "https://g.page/r/Ccg9wZ9fRtUVEBM/review",
   "facebook": "https://www.facebook.com/profile.php?id=61596378479332",
   "formKey": "20844a35-5000-46b3-997a-be5114bb4edf",
@@ -14,6 +18,7 @@
   "founding": {
     "spotsLeft": 3,
     "of": 3,
+    "showSpotsLeft": false,
     "discount": 100,
     "intake": {
       "spotsLeft": 3,
@@ -28,10 +33,6 @@
     "care": 59,
     "textback": 97,
     "textbackSetup": 497,
-    "suite": {
-      "monthly": 497,
-      "setup": 497
-    },
     "agent": {
       "setup": 1500,
       "monthly": 1000
@@ -43,7 +44,8 @@
       "trialDays": 14
     },
     "businessPro": 2495,
-    "careMax": 99
+    "careMax": 99,
+    "upgradeCreditMonths": 12
   },
   "intakeDemo": {
     "phone": {

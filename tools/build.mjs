@@ -22,11 +22,16 @@ const { default: dental } = await import(pathToFileURL(src("pages/dental.mjs")))
 const { default: bailBonds, intakeFaqs, homeCard: intakeCard } = await import(pathToFileURL(src("pages/bail-bonds.mjs")));
 const { default: city, cityFaqs } = await import(pathToFileURL(src("pages/city.mjs")));
 const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")));
+const { default: textBack } = await import(pathToFileURL(src("pages/text-back.mjs")));
+const { default: about } = await import(pathToFileURL(src("pages/about.mjs")));
+const { default: faqPage } = await import(pathToFileURL(src("pages/faq.mjs")));
 const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/simple.mjs")));
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
-const { site, cities, areas, demos, publicDemos, testimonials, faqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
+const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, homeFaqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
 
-const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd();
+// Contact details come from src/data/site.json only: partials use {{EMAIL}}, {{PHONE}} and {{PHONE_TEL}}.
+const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd()
+  .replaceAll("{{EMAIL}}", site.email).replaceAll("{{PHONE_TEL}}", site.phone.tel).replaceAll("{{PHONE}}", site.phone.display);
 const sprite = partial("sprite.svg").replace("</svg>", `  ${partial("dental-sprite-extras.svg")}\n</svg>`);
 const spriteFor = (p) => (p.sprite === "dental" ? sprite : partial("sprite.svg"));
 const BEACON = `<!-- Cloudflare Web Analytics: cookieless page views -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.beaconToken}"}'></script>`;
@@ -42,13 +47,14 @@ function context(p) {
   const bar = p.bar === false ? "" : partial(p.barFile ?? (p.sprite === "dental" ? "dental-mobile-bar.html" : "mobile-bar.html"));
   const bottom = `${partial("footer.html")}\n\n${bar}`;
   const c = {
+    reply: site.replyTime,
     head: head(p), top, bottom, scripts,
     founding: { hero: founding.hero(), banner: founding.banner() },
     foundingNote: (cls) => founding.cityNote(cls),
     card: { starter: founding.card("starter"), business: founding.card("business"), businessPro: founding.card("businessPro") },
     attr: { starter: FOUNDING_ATTR("starter"), business: FOUNDING_ATTR("business"), businessPro: FOUNDING_ATTR("businessPro") },
-    planOptions: planOptions(), faqItems: faqDetails(faqEntries(), { indent: "        " }),
-    intakeCard: intakeCard(), testimonials: testimonials(),
+    planOptions: planOptions(), faqItems: faqDetails(homeFaqEntries(), { indent: "        " }), faqAllItems: faqDetails(faqEntries(), { indent: "        " }),
+    intakeCard: intakeCard(), testimonials: testimonials() + clientExamples(), aboutPhoto: aboutPhoto(),
     demoPool: publicDemos.filter((d) => d.home).sort((a, b) => a.home.order - b.home.order).map(demoHomeCard).join("\n"), demoCount: publicDemos.length,
   };
   c.shell = (body) => `${c.head}\n<body class="bg-slate-950 font-sans text-white antialiased selection:bg-blue-600 selection:text-white">\n${c.top}\n${body}\n${c.bottom}\n\n${c.scripts}\n</body>\n</html>\n`;
@@ -79,6 +85,16 @@ const defs = [
   { path: "/demos/", out: "demos/index.html", js: "demos", indexable: true, render: demosPage,
     title: "Website Demos for Memphis Businesses | Bartlett Website Design",
     description: "Click through live website demos for Memphis-area vets, contractors, salons, auto shops, roofers, groomers, property managers and dental offices." },
+  { path: "/text-back/", out: "text-back/index.html", js: "text-back", indexable: true, render: textBack,
+    title: "Missed-Call Text-Back | Bartlett Website Design",
+    description: `When you can't answer, your caller gets a text and their reply goes to your team. ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month, month to month.`,
+    ogTitle: "Missed-call text-back · Bartlett Website Design", ogDescription: "Missed callers get a text back and their replies reach your team. Month to month, no long-term contract." },
+  { path: "/about/", out: "about/index.html", indexable: true, render: about,
+    title: "About Austin | Bartlett Website Design",
+    description: "Austin builds custom websites for Bartlett and Memphis-area small businesses. Meet the designer and see how domain and file ownership works." },
+  { path: "/faq/", out: "faq/index.html", indexable: true, render: faqPage, ld: structuredData.faq(),
+    title: "Website Design FAQ | Bartlett Website Design",
+    description: "Answers to common questions about free drafts, pricing, domain ownership, hosting, changes after launch and missed-call text-back." },
   ...Object.entries(cities).map(([slug, ct]) => ({
     path: `/${slug}/`, out: `${slug}/index.html`, indexable: true, title: ct.title, description: ct.desc,
     render: (c) => city(c, slug, ct), ld: structuredData.city(slug, ct, cityFaqs(ct)),
@@ -117,9 +133,9 @@ function buildCss(pages) {
 async function buildJs() {
   const contact = { phone: site.phone.display, tel: site.phone.tel, email: site.email };
   const res = await esbuild.build({
-    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds"].map((n) => [n, src("js", `${n}.js`)])),
+    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds", "text-back"].map((n) => [n, src("js", `${n}.js`)])),
     bundle: true, minify: true, format: "iife", target: "es2019", write: false, outdir: "out", legalComments: "none",
-    define: { __CONTACT__: JSON.stringify(contact) },
+    define: { __CONTACT__: JSON.stringify(contact), __REPLY__: JSON.stringify(site.replyTime) },
   });
   return Object.fromEntries(res.outputFiles.map((f) => [f.path.split("/").pop().replace(/\.js$/, ""), Buffer.from(f.contents)]));
 }
@@ -153,6 +169,11 @@ function sitemap(pages) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
+/** security.txt is generated so the contact address is the one value in site.json. */
+function securityTxt() {
+  return `Contact: mailto:${site.email}\nExpires: ${site.securityTxtExpires}\nPreferred-Languages: en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`;
+}
+
 export async function build() {
   const pages = renderPages();
   const css = buildCss(pages), js = await buildJs();
@@ -165,6 +186,7 @@ export async function build() {
     write(p.out, p.html.replace("{{CSS}}", cssPath).replace(/\{\{JS:([\w-]+)\}\}/g, (_, n) => jsPaths[n]));
   }
   write("sitemap.xml", sitemapXml);
+  write(".well-known/security.txt", securityTxt());
   sweep("assets/css", /^site\..*\.css$/);
   sweep("assets/js", /\.js$/);
   console.log(`Built ${pages.length} pages, ${cssPath} (${(css.length / 1024).toFixed(1)} KB), ${Object.keys(js).length} scripts`);
