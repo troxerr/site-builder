@@ -38,19 +38,13 @@
           "I'm in Bartlett, so a coffee or a visit to your shop is easy to set up."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "You see it before you pay",
+          "A real draft of your site arrives first. If you don't love it, you owe nothing."
         ],
         [
           "Yours to keep",
           "Your domain and every file stay in your name. No long-term contract."
         ]
-      ],
-      "demos_title": "Demos for Bartlett businesses",
-      "demos": [
-        "summit",
-        "cedar",
-        "linen"
       ],
       "faqs": [
         [
@@ -69,33 +63,39 @@
           "What does a website cost?",
           "A one-page Starter site is $750 ($375 to start, $375 at launch) plus $50 a month for hosting and up to 2 small edits a month. The 5-page Business site is $1,495 one-time, with free hosting. The domain is about $10 to $12 a year."
         ]
-      ]
+      ],
+      "local": "Bartlett is where I live and work. If your shop or office is near Stage Road or anywhere else in town, I can stop by to photograph the storefront, check your sign and make sure the address on your site matches the one customers drive to.",
+      "neighbors": [
+        "cordova",
+        "lakeland",
+        "arlington"
+      ],
+      "example": {
+        "demo": "linen",
+        "kicker": "An example for Bartlett",
+        "title": "A salon or groomer that books by appointment",
+        "body": "Linen &amp; Lark is a made-up salon I designed as a demo. Services and prices are listed plainly, the Book online button goes to the booking tool a real salon already uses, and the photos open fast on a phone. A Bartlett salon, groomer or barber would get the same layout with your own services, prices and photos."
+      }
     },
     "memphis": {
       "name": "Memphis",
       "title": "Website Design in Memphis, TN | Bartlett Website Design",
-      "desc": "Fast, mobile-friendly websites for Memphis small businesses, from $750. Call or text a local designer, and see a free working draft before you pay.",
+      "desc": "Fast websites for Memphis small businesses from $750: name the neighborhoods you serve, tap-to-call pages, and a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Memphis</span> small businesses.",
-      "lede": "From Midtown shops to East Memphis clinics, customers check their phones before they call. I build fast websites that turn those searches into calls and bookings, from a one-person studio in Bartlett.",
+      "lede": "People searching for a Memphis business often add a neighborhood: Midtown, East Memphis, Raleigh, Whitehaven. I build fast websites that name the parts of the city you serve, so the right customers find you and call, from a one-person studio in Bartlett.",
       "points": [
         [
-          "Built for phone searches",
-          "Tap to call, live hours and directions, on pages that load fast on a weak signal."
+          "Name your neighborhoods",
+          "Service-area lists and a map, so a search for your part of Memphis can find you."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "Quick on a weak signal",
+          "Pages built to open fast on the go, with tap to call and directions."
         ],
         [
-          "One person, start to finish",
-          "The person you text is the person who builds and updates your site."
+          "One person, first draft to launch",
+          "The person you text is the person who designs and updates your site."
         ]
-      ],
-      "demos_title": "Demos for Memphis businesses",
-      "demos": [
-        "summit",
-        "cedar",
-        "linen"
       ],
       "faqs": [
         [
@@ -103,44 +103,50 @@
           "Yes. Midtown, East Memphis, Downtown, Whitehaven, Raleigh, Frayser and everywhere in between. Most of the work happens by phone, text and email."
         ],
         [
-          "Can you meet in person?",
-          "Yes. I'm in Bartlett, about 20 minutes from most of Memphis, and happy to stop by your business."
+          "Can my site list the neighborhoods I serve?",
+          "Yes. A service business can list the parts of Memphis it covers and show them on a map. Before I write the page, I ask which areas you actually want calls from."
         ],
         [
           "I already have a website. Can you replace it?",
           "Yes. I keep what's working, like your content, photos and web address, and build the free draft as a replacement. Your address doesn't change."
         ],
         [
-          "How long does it take?",
-          "Your free draft is usually ready in 2 to 3 days, and most sites go live in about a week."
+          "Can you meet in person?",
+          "Yes. I'm in Bartlett, about 20 minutes from most of Memphis, and happy to stop by your business."
         ]
-      ]
+      ],
+      "local": "Memphis covers a lot of ground, from Frayser in the north to Whitehaven in the south, and a roofer or plumber may work in ten neighborhoods in a single week. Summer Avenue, Poplar and the rest of the city's main roads are full of businesses that customers compare on a phone. I'm about 20 minutes from most of Memphis and happy to stop by.",
+      "neighbors": [
+        "cordova",
+        "germantown",
+        "bartlett"
+      ],
+      "example": {
+        "demo": "summit",
+        "kicker": "An example for Memphis",
+        "title": "A contractor who covers the whole city",
+        "body": "Summit Roofing is a made-up roofing company I built as a demo. Its site lists the neighborhoods it serves, keeps a call button on screen as you scroll, and has a short estimate request form. If you cover several parts of Memphis, your site would name each one and say which you want calls from."
+      }
     },
     "germantown": {
       "name": "Germantown",
       "title": "Website Design in Germantown, TN | Bartlett Website Design",
       "desc": "Polished, fast websites for Germantown small businesses, from $750. A local designer you can call or text, with a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Germantown</span> small businesses.",
-      "lede": "Germantown customers expect a polished first impression. I build clean, fast websites for Germantown clinics, salons, contractors and shops, and you see a working draft before you spend a dime.",
+      "lede": "A Germantown customer comparing two clinics or salons often decides on the website. I build clean, quick sites for Germantown businesses that look as careful as your work, and you see the draft before you spend a dime.",
       "points": [
         [
-          "A polished first impression",
-          "A custom design that matches the quality of your work, not a template."
+          "As polished as your work",
+          "A custom design that matches the quality of what you do, not a template."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "Booking that fits your tools",
+          "Book online buttons link to Square, Vagaro, MoeGo or whatever you already use."
         ],
         [
           "Easy to keep current",
           "Text me new prices, hours or photos and your site stays up to date."
         ]
-      ],
-      "demos_title": "Demos for Germantown-area businesses",
-      "demos": [
-        "linen",
-        "summit",
-        "bright"
       ],
       "faqs": [
         [
@@ -159,7 +165,22 @@
           "Are there monthly fees?",
           "A one-page Starter site has a $50 monthly fee for hosting and up to 2 small edits a month, which you can cancel with 30 days' notice. Business sites are paid once, and the $59–$99/month care plan is optional."
         ]
-      ]
+      ],
+      "local": "Germantown businesses sit along Poplar Avenue, Germantown Parkway and the streets between them, and customers weigh them against each other on a phone before they pick one. The site's first screen should answer hours, prices and how to book.",
+      "neighbors": [
+        "cordova",
+        "memphis"
+      ],
+      "example": {
+        "demo": "bright",
+        "kicker": "An example for Germantown",
+        "title": "An office that can't always answer the phone",
+        "body": "The Bright Smile demo shows a made-up dental office. When the front desk is busy and a call goes unanswered, the caller gets a text within a minute, is offered open times and can book, and the staff see a summary. It's built for any appointment-based office, including clinics, salons and studios.",
+        "link": [
+          "/dental/",
+          "See how the booking agent works"
+        ]
+      }
     },
     "cordova": {
       "name": "Cordova",
@@ -173,19 +194,13 @@
           "A real website, set up for local search, plus help with your Google Business Profile."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "Clear prices and live hours",
+          "Customers see what you charge and when you're open without calling to ask."
         ],
         [
           "Yours to keep",
           "Your domain and every file stay in your name. No long-term contract."
         ]
-      ],
-      "demos_title": "Demos for Cordova businesses",
-      "demos": [
-        "linen",
-        "cedar",
-        "bright"
       ],
       "faqs": [
         [
@@ -204,7 +219,19 @@
           "What happens if I need changes later?",
           "Text me. On the one-page plan (up to 2 a month) or the care plan, updates like hours, prices and photos are included. Without one, I tell you the price before I do any work."
         ]
-      ]
+      ],
+      "local": "Cordova stretches along Germantown Parkway, Houston Levee Road and Walnut Grove Road, right next to Bartlett and Germantown. Plenty of businesses share each of those corridors, so the details that set you apart, like hours, prices and reviews, need to be easy to find.",
+      "neighbors": [
+        "bartlett",
+        "germantown",
+        "memphis"
+      ],
+      "example": {
+        "demo": "cedar",
+        "kicker": "An example for Cordova",
+        "title": "A restaurant that wants to be found nearby",
+        "body": "Cedar &amp; Hickory BBQ is a made-up restaurant I designed as a demo. Today's hours sit at the top, the menu is plain text a phone can read, and there's a catering request form. A Cordova restaurant would also get a Google Business Profile set up to match, since that's where most nearby searches start."
+      }
     },
     "arlington": {
       "name": "Arlington",
@@ -218,38 +245,43 @@
           "I'm in Bartlett, so meeting at your business is easy."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "Your Facebook page still works",
+          "Your page can link to the site, and the site answers hours, prices and directions in one place."
         ],
         [
           "Yours to keep",
           "Your domain and every file stay in your name. No long-term contract."
         ]
       ],
-      "demos_title": "Demos for Arlington-area businesses",
-      "demos": [
-        "summit",
-        "cedar",
-        "linen"
-      ],
       "faqs": [
         [
           "Do you work with Arlington businesses?",
-          "Yes. Arlington is right next to Bartlett, where I'm based, and I'm glad to work with businesses all over town."
-        ],
-        [
-          "Can we meet in person?",
-          "Yes. I'm about 15 minutes away and happy to stop by. Calling or texting works just as well."
+          "Yes. Arlington is next door to Bartlett, where I'm based, and I'm glad to work with businesses all over town."
         ],
         [
           "My customers mostly find me on Facebook. Do I still need a website?",
           "A website shows up in Google searches where Facebook pages often don't, and it answers hours, prices and directions in one place. Your Facebook page can link right to it."
         ],
         [
-          "What does a website cost?",
-          "A one-page Starter site is $750 ($375 to start, $375 at launch) plus $50 a month for hosting and up to 2 small edits a month. The 5-page Business site is $1,495 one-time, with free hosting. The domain is about $10 to $12 a year."
+          "Do I pay anything before I see the draft?",
+          "No. I build the draft first and text you the link. You decide after you've clicked through it, and you pay only if you want to go ahead."
+        ],
+        [
+          "Can we meet in person?",
+          "Yes. It's about 15 minutes from my place in Bartlett, so I can stop by. Calling or texting works just as well."
         ]
-      ]
+      ],
+      "local": "Arlington is a short drive northeast of Bartlett along Highway 70. As the town grows, people who just moved in have no favorite shop or contractor yet, so they search. A fast site with a clear phone number gets you into that first search.",
+      "neighbors": [
+        "bartlett",
+        "lakeland"
+      ],
+      "example": {
+        "demo": "summit",
+        "kicker": "An example for Arlington",
+        "title": "A home-service business that new neighbors find by searching",
+        "body": "Summit Roofing is a made-up company I built as a demo. It keeps its phone number on screen, lists the areas it serves and makes asking for an estimate a short form. An Arlington contractor, landscaper or cleaner would get the same structure, with your services and your service area."
+      }
     },
     "lakeland": {
       "name": "Lakeland",
@@ -263,19 +295,13 @@
           "Set up for local search, with your service area spelled out clearly."
         ],
         [
-          "Free draft first",
-          "You see a working draft of your site before you pay anything."
+          "Your service area, spelled out",
+          "The towns you cover, listed where customers will see them first."
         ],
         [
           "One person, start to finish",
           "The person you text is the person who builds and updates your site."
         ]
-      ],
-      "demos_title": "Demos for Lakeland-area businesses",
-      "demos": [
-        "summit",
-        "linen",
-        "bright"
       ],
       "faqs": [
         [
@@ -284,7 +310,7 @@
         ],
         [
           "I serve customers at their homes. Can my site show where I go?",
-          "Yes. Service-area businesses get a clear list or map of where they travel, and even a ZIP code checker like the one in the Paws &rsquo;n Motion demo."
+          "Yes. Service-area businesses get a clear list or map of where they travel, and I can add a ZIP code checker so customers see right away whether you cover them."
         ],
         [
           "How long does it take?",
@@ -294,8 +320,18 @@
           "How fast will I hear back?",
           "{{REPLY}}. Call or text (901) 321-0023 and you reach me directly."
         ]
-      ]
+      ],
+      "local": "Lakeland sits along I-40 east of Bartlett. A business based here often serves customers in several towns along the interstate, so the site has to say clearly where you work and make it one tap to call.",
+      "neighbors": [
+        "bartlett",
+        "arlington"
+      ],
+      "example": {
+        "demo": "summit",
+        "kicker": "An example for Lakeland",
+        "title": "A service company that drives to the customer",
+        "body": "A service-area business has to answer one question fast: do you come to me? The Summit Roofing demo, a made-up company, lists its service area up front and keeps a call button on screen. For a Lakeland business I'd also add a ZIP code check, so a customer learns right away whether you cover their address."
+      }
     }
   }
 }
-
