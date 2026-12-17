@@ -129,3 +129,13 @@
 /* Lazy images never show as empty boxes: a tint behind the image while it loads (width/height attributes reserve the space). */
 img[loading="lazy"]{background-color:#0f1b2e}
 .hero-shot img{background-color:#dfe5e8}
+
+/* Phones: standalone links, pills and form controls are at least 44px tall. Links inside running text are exempt under WCAG 2.2 (2.5.8 inline exception). */
+@media (max-width:767px){
+  footer a,a.rounded-full,a.tap,#header a[href="/"]{display:inline-flex;align-items:center;min-height:44px}
+  .studio-site input:not([type=checkbox]):not([type=radio]):not([type=range]),.studio-site select,.studio-site textarea{min-height:44px}
+  .studio-site input[type=range]{height:44px;background:transparent}
+  .studio-site main button,.trade-tab{min-height:44px}
+}
+/* WCAG 2.4.11: a focused control scrolled into view never ends up behind the fixed mobile call bar. */
+@media (max-width:1023px){html{scroll-padding-bottom:88px}}

@@ -44,7 +44,7 @@ export default (c, slug, city) => {
         <p class="kicker">${city.example.kicker}</p>
         <h2 id="demos-title" class="h2">${city.example.title}</h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">${city.example.body}</p>
-        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="link font-semibold" href="${city.example.link ? city.example.link[0] : "/demos/"}">${city.example.link ? city.example.link[1] : "See all live demos"} &rarr;</a>${city.example.link ? `<a class="link font-semibold" href="/demos/">All live demos &rarr;</a>` : `<a class="link font-semibold" href="/text-back/">Add missed-call text-back &rarr;</a>`}</p>
+        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="tap link font-semibold" href="${city.example.link ? city.example.link[0] : "/demos/"}">${city.example.link ? city.example.link[1] : "See all live demos"} &rarr;</a>${city.example.link ? `<a class="tap link font-semibold" href="/demos/">All live demos &rarr;</a>` : `<a class="tap link font-semibold" href="/text-back/">Add missed-call text-back &rarr;</a>`}</p>
       </div>
       <ul class="grid grid-cols-1 gap-6">
 ${card}      </ul>

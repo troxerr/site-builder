@@ -56,7 +56,7 @@ ${c.founding.hero}
         <p class="kicker">About</p>
         <h2 id="about-title" class="h2">Hi, I'm Austin.</h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">I was born in Memphis and have lived in Bartlett for over 15 years. I build custom websites for local contractors, shops, groomers, clinics and salons. When you call or text, you get me: no sales team, no call center. I reply ${site.replyTime}.</p>
-        <p class="mt-4"><a class="link font-semibold" href="/about/">More about me and how I work</a></p>
+        <p class="mt-4"><a class="tap link font-semibold" href="/about/">More about me and how I work</a></p>
       </div>
         <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
           <h3 class="font-display text-lg font-extrabold">Check it yourself</h3>
@@ -201,7 +201,7 @@ ${c.faqItems}
           <li>You get the price and scope in writing before deciding.</li>
         </ol>
         <a class="mt-8 flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition hover:border-blue-600" href="tel:+19013210023"><span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-600"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small class="block text-sm text-slate-400">Rather talk? Call or text Austin</small><b class="font-display text-2xl font-extrabold">(901) 321-0023</b></span></a>
-        <p class="mt-4 flex items-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-mail"/></svg><a class="link" href="mailto:${site.email}">${site.email}</a></p>
+        <p class="mt-4 flex items-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-mail"/></svg><a class="tap link" href="mailto:${site.email}">${site.email}</a></p>
       </div>
       <form id="contact-form" class="grid grid-cols-1 gap-4 rounded-3xl border border-blue-900/50 bg-slate-900 p-6 shadow-2xl sm:grid-cols-2 sm:p-8" action="https://api.web3forms.com/submit" method="POST">
         <h3 id="contact-form-title" class="font-display text-xl font-extrabold sm:col-span-2">Request my free draft</h3>
@@ -224,10 +224,10 @@ ${c.faqItems}
           <label class="field" for="sms-mobile">Mobile number for SMS<input id="sms-mobile" name="sms_mobile" type="tel" autocomplete="tel" placeholder="e.g. (901) 555-0123" aria-describedby="sms-help"></label>
           <p id="sms-help">Enter a mobile number you own if you opt in. You can submit your inquiry without SMS.</p>
           <label class="flex items-start gap-3">
-            <input id="sms-consent" class="mt-1 h-5 w-5 shrink-0" type="checkbox" name="sms_consent" value="yes" disabled>
+            <input id="sms-consent" class="mt-1 h-6 w-6 shrink-0" type="checkbox" name="sms_consent" value="yes" disabled>
             <span>${smsDisclosure}</span>
           </label>
-          <p><a class="link" href="/privacy/">Privacy Policy</a> · <a class="link" href="/terms/">SMS Terms</a></p>
+          <p class="flex flex-wrap items-center gap-x-3"><a class="tap link" href="/privacy/">Privacy Policy</a> <span aria-hidden="true">·</span> <a class="tap link" href="/terms/">SMS Terms</a></p>
           <input type="hidden" name="sms_disclosure_version" value="bwd-website-care-2026-11-15">
           <input type="hidden" name="sms_disclosure" value="${attr(smsDisclosure)}">
           <input type="hidden" name="sms_source" value="${site.url}/#contact">
