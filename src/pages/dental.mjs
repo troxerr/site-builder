@@ -58,7 +58,7 @@ export default (c) => c.shell(`
         <p class="mt-4 text-lg text-slate-400">The starting numbers are only examples. Change them to match your phone log and your fees.</p>
       </div>
       <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <form class="space-y-7 rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8" id="calc" aria-label="Missed-call calculator" onsubmit="return false">
+        <form class="space-y-7 rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8" id="calc" aria-label="Missed-call calculator">
           <label class="block" for="c-calls"><span class="font-display font-extrabold text-white">Missed calls a week</span><small class="mt-0.5 block text-sm text-slate-400">Calls that went to voicemail or rang out.</small>
             <span class="mt-3 flex items-center gap-3"><input class="h-2 flex-1 cursor-pointer accent-blue-500" type="range" id="c-calls-r" min="0" max="100" value="10" aria-hidden="true" tabindex="-1"><input class="w-24 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-right text-white focus:border-blue-500 focus:outline-none" type="number" id="c-calls" min="0" max="500" value="10" inputmode="numeric"><span class="w-14 text-sm text-slate-400">calls</span></span></label>
           <label class="block" for="c-share"><span class="font-display font-extrabold text-white">How many of those wanted an appointment</span><small class="mt-0.5 block text-sm text-slate-400">The rest were questions, vendors or wrong numbers.</small>

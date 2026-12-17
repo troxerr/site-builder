@@ -31,3 +31,5 @@ leadForm({
   redirect: () => "/thanks/booking-agent/",
 });
 
+// The calculator form never submits (an inline onsubmit would break the script-src policy).
+document.getElementById("calc")?.addEventListener("submit", (e) => e.preventDefault());

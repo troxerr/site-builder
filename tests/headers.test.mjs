@@ -20,11 +20,12 @@ for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/demos/jim-fields
 }
 
 test("first-party pages get the strict CSP; demos (self-contained sites) do not", () => {
-  for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/thanks/", "/thanks/booking-agent/", "/404.html"]) {
+  for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/text-back/", "/about/", "/faq/", "/privacy/", "/terms/", "/bail-bonds/", "/thanks/", "/thanks/booking-agent/", "/404.html"]) {
     const csp = at(path)["content-security-policy"];
     assert.ok(csp, `${path} has a CSP`);
     for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"]) assert.ok(csp.includes(d), `${path}: ${d}`);
     assert.ok(!/unsafe-eval/.test(csp) && !/style-src[^;]*unsafe-inline/.test(csp), "no unsafe-eval, no inline styles");
+    assert.ok(!/script-src[^;]*unsafe-inline/.test(csp), `${path}: script-src must not allow 'unsafe-inline'`);
   }
   assert.equal(at("/demos/jim-fields-plumbing/")["content-security-policy"], undefined);
 });
