@@ -17,3 +17,6 @@ src
 .htmlvalidate.json
 .snapshots
 test-results
+
+# Drafts for the owner: never uploaded
+docs
