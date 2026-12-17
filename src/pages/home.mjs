@@ -404,7 +404,7 @@ ${c.faqItems}
           <li>You get the price and scope in writing before deciding.</li>
         </ol>
         <a class="mt-8 flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition hover:border-blue-600" href="tel:+19013210023"><span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-600"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small class="block text-sm text-slate-400">Rather talk? Call or text Austin</small><b class="font-display text-2xl font-extrabold">(901) 321-0023</b></span></a>
-        <p class="mt-4 flex items-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-mail"/></svg><a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a></p>
+        <p class="mt-4 flex items-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-mail"/></svg><a class="link" href="mailto:${site.email}">${site.email}</a></p>
       </div>
       <form id="contact-form" class="grid grid-cols-1 gap-4 rounded-3xl border border-blue-900/50 bg-slate-900 p-6 shadow-2xl sm:grid-cols-2 sm:p-8" action="https://api.web3forms.com/submit" method="POST">
         <h3 id="contact-form-title" class="font-display text-xl font-extrabold sm:col-span-2">Request my free draft</h3>

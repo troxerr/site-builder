@@ -26,7 +26,9 @@ const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
 const { site, cities, areas, demos, publicDemos, testimonials, faqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
 
-const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd();
+// Contact details come from src/data/site.json only: partials use {{EMAIL}}, {{PHONE}} and {{PHONE_TEL}}.
+const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd()
+  .replaceAll("{{EMAIL}}", site.email).replaceAll("{{PHONE_TEL}}", site.phone.tel).replaceAll("{{PHONE}}", site.phone.display);
 const sprite = partial("sprite.svg").replace("</svg>", `  ${partial("dental-sprite-extras.svg")}\n</svg>`);
 const spriteFor = (p) => (p.sprite === "dental" ? sprite : partial("sprite.svg"));
 const BEACON = `<!-- Cloudflare Web Analytics: cookieless page views -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.beaconToken}"}'></script>`;
@@ -153,6 +155,11 @@ function sitemap(pages) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
+/** security.txt is generated so the contact address is the one value in site.json. */
+function securityTxt() {
+  return `Contact: mailto:${site.email}\nExpires: ${site.securityTxtExpires}\nPreferred-Languages: en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`;
+}
+
 export async function build() {
   const pages = renderPages();
   const css = buildCss(pages), js = await buildJs();
@@ -165,6 +172,7 @@ export async function build() {
     write(p.out, p.html.replace("{{CSS}}", cssPath).replace(/\{\{JS:([\w-]+)\}\}/g, (_, n) => jsPaths[n]));
   }
   write("sitemap.xml", sitemapXml);
+  write(".well-known/security.txt", securityTxt());
   sweep("assets/css", /^site\..*\.css$/);
   sweep("assets/js", /\.js$/);
   console.log(`Built ${pages.length} pages, ${cssPath} (${(css.length / 1024).toFixed(1)} KB), ${Object.keys(js).length} scripts`);

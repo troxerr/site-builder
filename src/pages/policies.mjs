@@ -1,3 +1,5 @@
+import { site } from "../lib/ui.mjs";
+
 export const privacy = (c) => c.shell(`
 <main id="main">
   <section class="relative overflow-hidden bg-gradient-to-b from-brand/25 via-slate-950 to-slate-950 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
@@ -33,14 +35,14 @@ export const privacy = (c) => c.shell(`
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Your choices</h2>
-  <p class="mt-3">You can opt out of SMS at any time by replying STOP. You can ask us to access, correct, or delete your information by emailing <a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a>. We may need to retain certain records for legal or operational reasons.</p>
+  <p class="mt-3">You can opt out of SMS at any time by replying STOP. You can ask us to access, correct, or delete your information by emailing <a class="link" href="mailto:${site.email}">${site.email}</a>. We may need to retain certain records for legal or operational reasons.</p>
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Changes</h2>
   <p class="mt-3">We may update this policy from time to time. The effective date above shows the latest version. Material changes will be posted on this page.</p>
 </div>
 </div>
-      <p class="mt-10 text-sm text-slate-400">Questions? Email <a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a> or call or text <a class="link" href="tel:+19014037582">(901) 403-7582</a>.</p>
+      <p class="mt-10 text-sm text-slate-400">Questions? Email <a class="link" href="mailto:${site.email}">${site.email}</a> or call or text <a class="link" href="tel:${site.phone.tel}">${site.phone.display}</a>.</p>
     </div>
   </section>
 </main>
@@ -64,7 +66,7 @@ export const smsTerms = (c) => c.shell(`
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Opting out and help</h2>
-  <p class="mt-3">Reply <strong class="text-white">STOP</strong> to opt out at any time. Reply <strong class="text-white">HELP</strong> for help, or contact us at <a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a>. Opt-out requests are honored promptly.</p>
+  <p class="mt-3">Reply <strong class="text-white">STOP</strong> to opt out at any time. Reply <strong class="text-white">HELP</strong> for help, or contact us at <a class="link" href="mailto:${site.email}">${site.email}</a>. Opt-out requests are honored promptly.</p>
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Accuracy and availability</h2>
@@ -76,10 +78,10 @@ export const smsTerms = (c) => c.shell(`
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Contact</h2>
-  <p class="mt-3">Bartlett Website Design, Bartlett, TN. Call or text <a class="link" href="tel:+19014037582">(901) 403-7582</a> or email <a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a>.</p>
+  <p class="mt-3">Bartlett Website Design, Bartlett, TN. Call or text <a class="link" href="tel:${site.phone.tel}">${site.phone.display}</a> or email <a class="link" href="mailto:${site.email}">${site.email}</a>.</p>
 </div>
 </div>
-      <p class="mt-10 text-sm text-slate-400">Questions? Email <a class="link" href="mailto:bartlett.website.design@gmail.com">bartlett.website.design@gmail.com</a> or call or text <a class="link" href="tel:+19014037582">(901) 403-7582</a>.</p>
+      <p class="mt-10 text-sm text-slate-400">Questions? Email <a class="link" href="mailto:${site.email}">${site.email}</a> or call or text <a class="link" href="tel:${site.phone.tel}">${site.phone.display}</a>.</p>
     </div>
   </section>
 </main>
