@@ -24,7 +24,7 @@ const { default: city, cityFaqs } = await import(pathToFileURL(src("pages/city.m
 const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")));
 const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/simple.mjs")));
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
-const { site, cities, areas, demos, publicDemos, testimonials, faqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
+const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
 
 // Contact details come from src/data/site.json only: partials use {{EMAIL}}, {{PHONE}} and {{PHONE_TEL}}.
 const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd()
@@ -44,13 +44,14 @@ function context(p) {
   const bar = p.bar === false ? "" : partial(p.barFile ?? (p.sprite === "dental" ? "dental-mobile-bar.html" : "mobile-bar.html"));
   const bottom = `${partial("footer.html")}\n\n${bar}`;
   const c = {
+    reply: site.replyTime,
     head: head(p), top, bottom, scripts,
     founding: { hero: founding.hero(), banner: founding.banner() },
     foundingNote: (cls) => founding.cityNote(cls),
     card: { starter: founding.card("starter"), business: founding.card("business"), businessPro: founding.card("businessPro") },
     attr: { starter: FOUNDING_ATTR("starter"), business: FOUNDING_ATTR("business"), businessPro: FOUNDING_ATTR("businessPro") },
     planOptions: planOptions(), faqItems: faqDetails(faqEntries(), { indent: "        " }),
-    intakeCard: intakeCard(), testimonials: testimonials(),
+    intakeCard: intakeCard(), testimonials: testimonials() + clientExamples(), aboutPhoto: aboutPhoto(),
     demoPool: publicDemos.filter((d) => d.home).sort((a, b) => a.home.order - b.home.order).map(demoHomeCard).join("\n"), demoCount: publicDemos.length,
   };
   c.shell = (body) => `${c.head}\n<body class="bg-slate-950 font-sans text-white antialiased selection:bg-blue-600 selection:text-white">\n${c.top}\n${body}\n${c.bottom}\n\n${c.scripts}\n</body>\n</html>\n`;
@@ -121,7 +122,7 @@ async function buildJs() {
   const res = await esbuild.build({
     entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds"].map((n) => [n, src("js", `${n}.js`)])),
     bundle: true, minify: true, format: "iife", target: "es2019", write: false, outdir: "out", legalComments: "none",
-    define: { __CONTACT__: JSON.stringify(contact) },
+    define: { __CONTACT__: JSON.stringify(contact), __REPLY__: JSON.stringify(site.replyTime) },
   });
   return Object.fromEntries(res.outputFiles.map((f) => [f.path.split("/").pop().replace(/\.js$/, ""), Buffer.from(f.contents)]));
 }

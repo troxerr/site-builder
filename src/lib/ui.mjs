@@ -10,6 +10,7 @@ export const publicDemos = demos.filter((d) => d.public);
 export const faq = dataFile("faq");
 export const { areas, cities } = dataFile("cities");
 export const testimonialData = dataFile("testimonials");
+export const clientExampleData = dataFile("client-examples");
 
 // ---------- text helpers ----------
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", middot: "·", hellip: "…", rarr: "→", larr: "←", times: "×", check: "✓" };
@@ -143,3 +144,15 @@ export const testimonials = () => testimonialData.length === 0 ? "" : `    <div 
       <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">${testimonialData.map((t) => `<li><figure class="h-full rounded-2xl border border-slate-800 bg-slate-900 p-5"><blockquote class="text-slate-200">&ldquo;${t.quote}&rdquo;</blockquote><figcaption class="mt-3 text-sm text-slate-400">${t.name} &middot; ${t.business}, ${t.town}</figcaption></figure></li>`).join("")}</ul>
     </div>
 `;
+
+// ---------- real client examples (src/data/client-examples.json: [{ business, town, what, url, image, imageAlt, width, height }]). Renders nothing until there is one. ----------
+// Only add a site here with the owner's OK to show it. `image` is a screenshot under /assets/, `url` the live site.
+export const clientExamples = () => clientExampleData.length === 0 ? "" : `    <div class="mx-auto mt-10 max-w-6xl">
+      <p class="kicker">Recent client work</p>
+      <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">${clientExampleData.map((e) => `<li class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">${e.image ? `<img src="${e.image}" alt="${attr(e.imageAlt)}" width="${e.width}" height="${e.height}" loading="lazy" decoding="async" class="w-full h-auto">` : ""}<div class="p-5"><p class="font-display font-extrabold">${e.business}</p><p class="mt-1 text-sm text-slate-400">${e.town}</p><p class="mt-2 text-sm text-slate-300">${e.what}</p>${e.url ? `<a class="link mt-3 inline-block text-sm" href="${e.url}" rel="noopener">Visit the site</a>` : ""}</div></li>`).join("")}</ul>
+    </div>
+`;
+
+// ---------- about-section photo (site.json aboutPhoto: { src, alt, width, height }). Renders nothing until Austin adds one. ----------
+// TODO(Austin): add a real photo of yourself under assets/, then set site.aboutPhoto. Alt text should say who is pictured and where.
+export const aboutPhoto = () => !site.aboutPhoto ? "" : `<img src="${site.aboutPhoto.src}" alt="${attr(site.aboutPhoto.alt)}" width="${site.aboutPhoto.width}" height="${site.aboutPhoto.height}" loading="lazy" decoding="async" class="mb-6 h-auto w-full max-w-xs rounded-2xl border border-slate-800">`;

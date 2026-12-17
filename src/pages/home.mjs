@@ -25,7 +25,7 @@ ${c.top}
         <a class="btn btn-primary btn-lg w-full sm:w-auto" href="#contact">Get my free draft<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-dark btn-lg w-full sm:w-auto" href="#booking-agent">See how text-back works</a>
       </div>
-      <p class="mt-4 text-sm text-slate-400">Or call or text <a class="link font-semibold text-white" href="tel:+19013210023">(901) 321-0023</a>. It reaches me directly, and I reply within 1–3 business days.</p>
+      <p class="mt-4 text-sm text-slate-400">Or call or text <a class="link font-semibold text-white" href="tel:+19013210023">(901) 321-0023</a>. It reaches me directly, and I reply ${site.replyTime}.</p>
       </div>
       <div class="hero-aside">
       <div class="draft-panel mx-auto mt-10 flex max-w-2xl items-start gap-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-5 text-left">
@@ -252,7 +252,7 @@ ${c.demoPool}
         <p class="mt-4 text-lg text-slate-400">You see a real, clickable draft before you spend a dime. No card on file and nothing to pay for the draft.</p>
       </div>
       <ol class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">1&ndash;3 business days &middot; Free</p><h3 class="mt-1 font-display text-lg font-extrabold">Quick chat</h3><p class="mt-2 text-sm text-slate-400">I reply within 1–3 business days with a couple of quick questions. A 15-minute call or a few texts, your pick.</p></li>
+        <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">${site.replyTimeShort} &middot; Free</p><h3 class="mt-1 font-display text-lg font-extrabold">Quick chat</h3><p class="mt-2 text-sm text-slate-400">I reply ${site.replyTime} with a couple of quick questions. A 15-minute call or a few texts, your pick.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">After our chat &middot; Free</p><h3 class="mt-1 font-display text-lg font-extrabold">Your draft</h3><p class="mt-2 text-sm text-slate-400">I build a working draft with your name, services, hours and a custom look, and text you the link.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Once approved</p><h3 class="mt-1 font-display text-lg font-extrabold">Tweak and launch</h3><p class="mt-2 text-sm text-slate-400">Tell me what to change. Once you love it, you pay, I connect your domain in your name, and you're live.</p></li>
         <li class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">After launch</p><h3 class="mt-1 font-display text-lg font-extrabold">Stay current</h3><p class="mt-2 text-sm text-slate-400">New prices, hours or photos? Text them to me, the same person who built your site.</p></li>
@@ -345,11 +345,12 @@ ${c.founding.banner}
   <section id="about" class="border-t border-slate-900 px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="about-title">
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
+        ${c.aboutPhoto}
         <p class="kicker">About</p>
         <h2 id="about-title" class="h2">Hi, I'm Austin.</h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">I was born in Memphis and have lived in Bartlett for over 15 years. I build websites for the kinds of local businesses I grew up around: contractors, shops, groomers, clinics and salons.</p>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">I built my first fully working website at age 10, in fifth grade. Now, at 23, I build custom sites for local businesses, designed to load fast and do exactly what your customers need.</p>
-        <p class="mt-4 text-lg leading-relaxed text-slate-300">When you call or text, you get me. There's no sales team and no call center, and I reply within 1–3 business days.</p>
+        <p class="mt-4 text-lg leading-relaxed text-slate-300">When you call or text, you get me. There's no sales team and no call center, and I reply ${site.replyTime}.</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row"><a class="btn btn-primary" href="#contact">Get my free draft<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-dark" href="tel:+19013210023"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-phone"/></svg>Call or text me</a></div>
       </div>
       <div class="space-y-5">
@@ -394,12 +395,12 @@ ${c.faqItems}
         <p id="contact-intro" class="mt-4 text-lg text-slate-400">Tell me a little about your business and I'll build a free, clickable draft. No payment, no card and no obligation.</p>
         <h3 class="mt-8 font-display font-extrabold">What happens next</h3>
         <ol id="contact-website-steps" class="mt-4 space-y-4 text-sm text-slate-300">
-          <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">1</span><span><b class="block text-white">I reply within 1–3 business days</b>By text or email, with a couple of quick questions.</span></li>
+          <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">1</span><span><b class="block text-white">I reply ${site.replyTime}</b>By text or email, with a couple of quick questions.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">2</span><span><b class="block text-white">You get a link to your draft in 2&ndash;3 days</b>A real, working site you can open on your phone and share.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">3</span><span><b class="block text-white">You decide</b>Love it, and we agree on a price before you pay. If not, you owe nothing.</span></li>
         </ol>
         <ol id="contact-textback-steps" class="mt-4 list-decimal space-y-3 pl-5 text-sm text-slate-300" hidden>
-          <li>I reply within 1–3 business days to learn how your calls are handled.</li>
+          <li>I reply ${site.replyTime} to learn how your calls are handled.</li>
           <li>We walk through an example for your business and check whether your phone setup can connect.</li>
           <li>You get the price and scope in writing before deciding.</li>
         </ol>

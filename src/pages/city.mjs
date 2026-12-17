@@ -5,7 +5,7 @@ const P = site.pricing, TEL = `tel:${site.phone.tel}`, PHONE = site.phone.displa
 const price = (name, amt, unit, what) => `<li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">${name}</p><p class="mt-1 font-display text-3xl font-extrabold">${amt}<span class="ml-1 font-sans text-sm font-normal text-slate-400">${unit}</span></p><p class="mt-2 text-sm text-slate-400">${what}</p></li>`;
 
 /** The FAQ entries for a city page, with the founding deal mentioned wherever a price is quoted. */
-export const cityFaqs = (city) => city.faqs.map(([q, a]) => ({ q, a: foundingActive() ? a.replace("$1,495 one-time, with free hosting.", `$1,495 one-time, with free hosting. My first ${site.founding.of} clients get ${money(site.founding.discount)} off the Business site.`) : a }));
+export const cityFaqs = (city) => city.faqs.map(([q, a0]) => { const a = a0.replaceAll("{{REPLY}}", site.replyTime[0].toUpperCase() + site.replyTime.slice(1)); return { q, a: foundingActive() ? a.replace("$1,495 one-time, with free hosting.", `$1,495 one-time, with free hosting. My first ${site.founding.of} clients get ${money(site.founding.discount)} off the Business site.`) : a }; });
 
 export default (c, slug, city) => {
   const h1 = city.h1.replace('<span class="hl">', HL);
