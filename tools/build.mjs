@@ -22,9 +22,12 @@ const { default: dental } = await import(pathToFileURL(src("pages/dental.mjs")))
 const { default: bailBonds, intakeFaqs, homeCard: intakeCard } = await import(pathToFileURL(src("pages/bail-bonds.mjs")));
 const { default: city, cityFaqs } = await import(pathToFileURL(src("pages/city.mjs")));
 const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")));
+const { default: textBack } = await import(pathToFileURL(src("pages/text-back.mjs")));
+const { default: about } = await import(pathToFileURL(src("pages/about.mjs")));
+const { default: faqPage } = await import(pathToFileURL(src("pages/faq.mjs")));
 const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/simple.mjs")));
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
-const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
+const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, homeFaqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
 
 // Contact details come from src/data/site.json only: partials use {{EMAIL}}, {{PHONE}} and {{PHONE_TEL}}.
 const partial = (name) => readFileSync(src("partials", name), "utf8").trimEnd()
@@ -50,7 +53,7 @@ function context(p) {
     foundingNote: (cls) => founding.cityNote(cls),
     card: { starter: founding.card("starter"), business: founding.card("business"), businessPro: founding.card("businessPro") },
     attr: { starter: FOUNDING_ATTR("starter"), business: FOUNDING_ATTR("business"), businessPro: FOUNDING_ATTR("businessPro") },
-    planOptions: planOptions(), faqItems: faqDetails(faqEntries(), { indent: "        " }),
+    planOptions: planOptions(), faqItems: faqDetails(homeFaqEntries(), { indent: "        " }), faqAllItems: faqDetails(faqEntries(), { indent: "        " }),
     intakeCard: intakeCard(), testimonials: testimonials() + clientExamples(), aboutPhoto: aboutPhoto(),
     demoPool: publicDemos.filter((d) => d.home).sort((a, b) => a.home.order - b.home.order).map(demoHomeCard).join("\n"), demoCount: publicDemos.length,
   };
@@ -82,6 +85,16 @@ const defs = [
   { path: "/demos/", out: "demos/index.html", js: "demos", indexable: true, render: demosPage,
     title: "Website Demos for Memphis Businesses | Bartlett Website Design",
     description: "Click through live website demos for Memphis-area vets, contractors, salons, auto shops, roofers, groomers, property managers and dental offices." },
+  { path: "/text-back/", out: "text-back/index.html", js: "text-back", indexable: true, render: textBack,
+    title: "Missed-Call Text-Back | Bartlett Website Design",
+    description: `When you can't answer, your caller gets a text and their reply goes to your team. ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month, month to month.`,
+    ogTitle: "Missed-call text-back · Bartlett Website Design", ogDescription: "Missed callers get a text back and their replies reach your team. Month to month, no long-term contract." },
+  { path: "/about/", out: "about/index.html", indexable: true, render: about,
+    title: "About Austin | Bartlett Website Design",
+    description: "Austin builds custom websites for Bartlett and Memphis-area small businesses. Meet the designer and see how domain and file ownership works." },
+  { path: "/faq/", out: "faq/index.html", indexable: true, render: faqPage, ld: structuredData.faq(),
+    title: "Website Design FAQ | Bartlett Website Design",
+    description: "Answers to common questions about free drafts, pricing, domain ownership, hosting, changes after launch and missed-call text-back." },
   ...Object.entries(cities).map(([slug, ct]) => ({
     path: `/${slug}/`, out: `${slug}/index.html`, indexable: true, title: ct.title, description: ct.desc,
     render: (c) => city(c, slug, ct), ld: structuredData.city(slug, ct, cityFaqs(ct)),
@@ -120,7 +133,7 @@ function buildCss(pages) {
 async function buildJs() {
   const contact = { phone: site.phone.display, tel: site.phone.tel, email: site.email };
   const res = await esbuild.build({
-    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds"].map((n) => [n, src("js", `${n}.js`)])),
+    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds", "text-back"].map((n) => [n, src("js", `${n}.js`)])),
     bundle: true, minify: true, format: "iife", target: "es2019", write: false, outdir: "out", legalComments: "none",
     define: { __CONTACT__: JSON.stringify(contact), __REPLY__: JSON.stringify(site.replyTime) },
   });

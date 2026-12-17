@@ -98,7 +98,7 @@ test("homepage form: the text-back plan is labelled in the email subject", async
 
 test("homepage text-back preview switches industries on mobile", async () => {
   const { page, sent } = await pageWithForm({ width: 375 });
-  await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  await page.goto(env.site.url + "/text-back/", { waitUntil: "networkidle" });
   const auto = page.getByRole("button", { name: "Auto repair", exact: true });
   const contractor = page.getByRole("button", { name: "Contractor", exact: true });
   assert.equal(await auto.getAttribute("aria-pressed"), "true");
@@ -164,7 +164,7 @@ test("phone menu opens, closes on a link tap, and reports its state", async () =
 
 test("before/after slider: keyboard, buttons, drag and trade tabs", async () => {
   const { page } = await pageWithForm();
-  await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  await page.goto(env.site.url + "/demos/", { waitUntil: "networkidle" });
   const now = async () => Number(await page.getAttribute("#slider-handle", "aria-valuenow"));
   assert.equal(await now(), 50);
   await page.focus("#slider-handle");

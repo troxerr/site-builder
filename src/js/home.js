@@ -1,7 +1,5 @@
-import { initSlider } from "./slider.js";
 import { leadForm } from "./lead-form.js";
 
-initSlider();
 
 // Keep the curated five in the same order on every visit.
 document.querySelectorAll(".work-item:not(.wide)").forEach((li) => { li.hidden = false; });
@@ -37,18 +35,12 @@ document.querySelectorAll("[data-plan]").forEach((link) => link.addEventListener
   plan.value = link.dataset.plan;
   updateInquiry();
 }));
+// A link like /?plan=text-back#contact preselects the text-back plan
+if (new URLSearchParams(location.search).get("plan") === "text-back") {
+  const o = [...plan.options].find((x) => x.value.startsWith("Missed-call text-back"));
+  if (o) plan.value = o.value;
+}
 updateInquiry();
-
-const exampleControls = document.querySelector(".textback-switch");
-const examples = exampleControls.querySelectorAll("button");
-const transcripts = document.querySelectorAll("[data-textback-transcript]");
-exampleControls.hidden = false;
-examples.forEach((button) => button.addEventListener("click", () => {
-  examples.forEach((example) => example.setAttribute("aria-pressed", String(example === button)));
-  transcripts.forEach((transcript) => {
-    transcript.hidden = transcript.dataset.textbackTranscript !== button.dataset.textbackExample;
-  });
-}));
 
 const consent = document.getElementById("sms-consent");
 const mobile = document.getElementById("sms-mobile");

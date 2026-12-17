@@ -1,50 +1,62 @@
 {
   "/": {
-    "hash": "c0fdb32b41",
+    "hash": "dbaeed3bf8",
     "date": "2026-12-17"
   },
   "/dental/": {
-    "hash": "727daa09c9",
+    "hash": "72f7c4f1b2",
     "date": "2026-12-17"
   },
   "/bail-bonds/": {
-    "hash": "3329401a6b",
+    "hash": "6f70b6da3c",
     "date": "2026-12-17"
   },
   "/demos/": {
-    "hash": "b84a4baa0d",
+    "hash": "93bad2eb9c",
+    "date": "2026-12-17"
+  },
+  "/text-back/": {
+    "hash": "b764c02eac",
+    "date": "2026-12-17"
+  },
+  "/about/": {
+    "hash": "d91156cfe8",
+    "date": "2026-12-17"
+  },
+  "/faq/": {
+    "hash": "b2e9ff3f5e",
     "date": "2026-12-17"
   },
   "/bartlett/": {
-    "hash": "a78ae3053a",
+    "hash": "4eeb809502",
     "date": "2026-12-17"
   },
   "/memphis/": {
-    "hash": "6a3f9e6504",
+    "hash": "17b00b01c0",
     "date": "2026-12-17"
   },
   "/germantown/": {
-    "hash": "3f3d919aae",
+    "hash": "93364d1801",
     "date": "2026-12-17"
   },
   "/cordova/": {
-    "hash": "a5c13f7046",
+    "hash": "f2e3a3c20b",
     "date": "2026-12-17"
   },
   "/arlington/": {
-    "hash": "2cdab2ceb8",
+    "hash": "4611e657e6",
     "date": "2026-12-17"
   },
   "/lakeland/": {
-    "hash": "e479e70a98",
+    "hash": "4c181aed2b",
     "date": "2026-12-17"
   },
   "/privacy/": {
-    "hash": "bd01fc1824",
+    "hash": "046932a32c",
     "date": "2026-12-17"
   },
   "/terms/": {
-    "hash": "5d9c5857e5",
+    "hash": "93b77c7fec",
     "date": "2026-12-17"
   }
 }

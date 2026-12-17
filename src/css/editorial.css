@@ -125,3 +125,7 @@
   .textback-offer { align-items: flex-start; flex-direction: column; gap: .45rem; }
   .textback-preview-header, .textback-transcript { padding-right: 1rem; padding-left: 1rem; }
 }
+
+/* Lazy images never show as empty boxes: a tint behind the image while it loads (width/height attributes reserve the space). */
+img[loading="lazy"]{background-color:#0f1b2e}
+.hero-shot img{background-color:#dfe5e8}

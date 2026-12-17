@@ -7,7 +7,7 @@ export const site = dataFile("site");
 export const demos = dataFile("demos");
 /** Demos shown on public pages: invented businesses only. The rest stay reachable by link (noindex) but are never linked from our pages. */
 export const publicDemos = demos.filter((d) => d.public);
-export const faq = dataFile("faq");
+export const faq = dataFile("faq").map((f) => ({ ...f, a: f.a.replaceAll("{{UPGRADE_MONTHS}}", String(site.pricing.upgradeCreditMonths)) }));
 export const { areas, cities } = dataFile("cities");
 export const testimonialData = dataFile("testimonials");
 export const clientExampleData = dataFile("client-examples");
@@ -65,15 +65,19 @@ export const intake = {
   /** The monthly price that applies today. */
   price: () => (intakeActive() ? PI.founding : PI.monthly),
 };
-export const planOptions = () => [
-  "Not sure yet", founding.plan("starter"), founding.plan("business"), founding.plan("businessPro"),
-  `Care plan (${careRange()}/mo)`, `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`,
-  `Website + text-back (${money(P.suite.monthly)}/mo + ${money(P.suite.setup)} setup)`,
-  `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`,
-].map((o) => `<option>${o}</option>`).join("");
+export const textBackPlan = `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`;
+export const agentPlan = `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`;
+/** The form's "interested in" list: three websites and the text-back add-on, then the secondary offers under "More services". */
+export const planOptions = () => {
+  const opt = (o) => `<option>${o}</option>`;
+  return ["Not sure yet", founding.plan("starter"), founding.plan("business"), founding.plan("businessPro"), textBackPlan].map(opt).join("")
+    + `<optgroup label="More services">${[`Care plan (${careRange()}/mo)`, agentPlan].map(opt).join("")}</optgroup>`;
+};
 
 // ---------- FAQ ----------
 export const faqEntries = () => faq.filter((f) => !f.founding || foundingActive());
+/** The short list on the homepage; /faq/ shows every entry. */
+export const homeFaqEntries = () => faqEntries().filter((f) => f.home);
 export const faqDetails = (entries, { indent = "        " } = {}) => entries.map((f, i) =>
   `${indent}<details class="group rounded-2xl border border-slate-800 bg-slate-900/80 open:border-blue-900/70"${i === 0 ? " open" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-extrabold text-white">${f.q}<span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-slate-700 text-blue-400 transition group-open:rotate-45">${ic("plus", "w-4 h-4")}</span></summary><p class="px-5 pb-5 text-[15px] leading-relaxed text-slate-400">${f.a}</p></details>`).join("\n");
 export const faqJsonLd = (entries) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entries.map((f) => ({ "@type": "Question", name: plain(f.q), acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) });

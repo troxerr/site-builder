@@ -18,3 +18,7 @@ if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-
   const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   targets.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
+
+// Sections that moved off the homepage: keep old #anchor links working.
+const MOVED = { "#showcase": "/demos/#showcase", "#booking-agent": "/text-back/", "#no-risk": "/about/#no-risk" };
+if (MOVED[location.hash] && !document.querySelector(location.hash)) location.replace(MOVED[location.hash]);

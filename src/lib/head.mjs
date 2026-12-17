@@ -1,5 +1,5 @@
 // <head> and structured data (JSON-LD). Everything here is derived from src/data so it can't drift from the page text.
-import { site, areas, faqEntries, faqJsonLd, money, careRange, intake } from "./ui.mjs";
+import { site, areas, faqEntries, homeFaqEntries, faqJsonLd, money, careRange, intake } from "./ui.mjs";
 
 export const SITE_URL = site.url;
 const P = site.pricing;
@@ -23,13 +23,13 @@ export const structuredData = {
       makesOffer: [
         offer("Starter website", P.starter, `${money(P.starterDeposit)} to start and ${money(P.starter - P.starterDeposit)} at launch, then ${money(P.starterMonthly)} per month for hosting and up to 2 small edits a month.`), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro), offer("Care plan", P.care, `Optional, ${careRange()} per month depending on site and update needs`),
         offer("Missed-call text-back", P.textback, `Per month, plus ${money(P.textbackSetup)} one-time setup due before work starts. No long-term contract.`),
-        offer("Website + text-back", P.suite.monthly, `Per month, plus ${money(P.suite.setup)} one-time setup. No long-term contract.`),
         offer("Missed-call booking agent", P.agent.setup, `One-time setup, then ${money(P.agent.monthly)} per month. No long-term contract.`),
       ],
       sameAs: [site.facebook, site.googleReview],
     },
-    faqJsonLd(faqEntries()),
+    faqJsonLd(homeFaqEntries()),
   ],
+  faq: () => [faqJsonLd(faqEntries())],
   dental: () => [{
     "@context": "https://schema.org", "@type": "Service", name: "Missed-call booking agent for dental offices",
     serviceType: "Missed-call text-back and appointment booking", url: `${SITE_URL}/dental/`, provider,
