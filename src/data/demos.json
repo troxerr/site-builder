@@ -1,5 +1,95 @@
 [
   {
+    "id": "automax-collision-center",
+    "href": "automax-collision-center/",
+    "thumb": "demo-automax-collision-center",
+    "alt": "Automax Collision Center demo homepage",
+    "name": "Automax Collision Center",
+    "type": "Auto body · Cordova",
+    "what": "Tap the damaged panels on a car diagram to write an estimate request.",
+    "chips": [
+      "Live demo",
+      "Damage diagram"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "abc-repair-center",
+    "href": "abc-repair-center/",
+    "thumb": "demo-abc-repair-center",
+    "alt": "ABC Repair Center demo homepage",
+    "name": "ABC Repair Center",
+    "type": "Auto body and paint · Memphis",
+    "what": "Slide a car from wrecked to finished, then pick the paint color.",
+    "chips": [
+      "Live demo",
+      "Before and after"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "g-man-auto-repairs",
+    "href": "g-man-auto-repairs/",
+    "thumb": "demo-g-man-auto-repairs",
+    "alt": "G Man Auto Repairs demo homepage",
+    "name": "G Man Auto Repairs",
+    "type": "Toyota specialist · Memphis",
+    "what": "Puts honest advice first: what to fix now, what to watch and what to leave alone.",
+    "chips": [
+      "Live demo",
+      "Symptom guide"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "martinez-transmission",
+    "href": "martinez-transmission/",
+    "thumb": "demo-martinez-transmission",
+    "alt": "Martinez Transmission demo homepage",
+    "name": "Martinez Transmission",
+    "type": "Transmission repair · Memphis",
+    "what": "Move the shifter to the gear that's acting up and see what to watch for and what to tell the shop.",
+    "chips": [
+      "Live demo",
+      "Gear selector"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "unidos-auto-repair",
+    "href": "unidos-auto-repair/",
+    "thumb": "demo-unidos-auto-repair",
+    "alt": "Unidos Auto Repair demo homepage",
+    "name": "Unidos Auto Repair",
+    "type": "Auto repair · Memphis",
+    "what": "Tap what needs fixing on a wall of repairs, sized by how often reviewers mention each one.",
+    "chips": [
+      "Live demo",
+      "Tap to request"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "winchester-auto-center",
+    "href": "winchester-auto-center/",
+    "thumb": "demo-winchester-auto-center",
+    "alt": "Winchester Auto Center demo homepage",
+    "name": "Winchester Auto Center",
+    "type": "Tires, repair and used cars · Memphis",
+    "what": "Highway signs lead to tires, repairs and used cars, with a tire size picker that fills in the request.",
+    "chips": [
+      "Live demo",
+      "Tire size picker"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
     "id": "one-stop-roofing",
     "href": "one-stop-roofing/",
     "thumb": "demo-one-stop-roofing",

@@ -1,0 +1,58 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;line-height:1.55;font-size:1.0625rem}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{text-wrap:balance}p{max-width:62ch}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px 18px;z-index:99}.skip:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;text-decoration:none;font-weight:700;border:2px solid transparent;text-align:center}
+.tel{white-space:nowrap}.actions{display:flex;flex-wrap:wrap;gap:12px}
+.field{display:grid;gap:6px}.field label,legend{font-weight:700}
+.field input,.field textarea,.field select{width:100%;min-height:48px;padding:10px 12px;background:#fff;color:#16181c;border:2px solid #6b7078;border-radius:4px}
+.hours{width:100%;border-collapse:collapse}.hours th{text-align:left;font-weight:inherit}.hours td{text-align:right}.hours th,.hours td{padding:9px 0;border-bottom:1px solid currentColor}
+.result textarea{width:100%;min-height:170px;padding:14px;background:#fff;color:#16181c;border:2px solid #6b7078;border-radius:4px;resize:vertical}
+.result{display:grid;gap:14px}.result .ready{font-size:1.8rem}.note{font-size:.9375rem}
+.map{display:block;width:100%;height:380px;border:0;background:#dfe3e6}
+.status{font-weight:700;font-size:.9375rem}
+.callbar{display:none}
+footer .note{max-width:75ch}
+@media(max-width:1040px){.status{display:none}}
+@media(max-width:720px){
+ .map{height:300px}
+ .callbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20}
+ .callbar a{flex:1;padding:15px 8px calc(15px + env(safe-area-inset-bottom));text-align:center;text-decoration:none;font-weight:700}
+ body{padding-bottom:58px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+:root{--paint:#0067b1;--car:#0a8be0;--ink:#15202a}
+body{font-family:Figtree,sans-serif;background:var(--paint);color:#fff;transition:background-color .5s}
+h1,h2,.logo,.abc b{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.1rem,5.8vw,4.7rem);max-width:15ch}h2{font-size:clamp(1.6rem,3.3vw,2.6rem)}h3{font-size:1.3rem;line-height:1.25}
+.top{display:flex;align-items:center;gap:26px;min-height:88px}.logo{font-size:1.3rem;text-decoration:none;margin-right:auto}.top nav{display:flex;gap:22px}.top nav a{text-underline-offset:5px}
+.btn{border-radius:999px}.white{background:#fff;color:var(--ink)}.white:hover{background:#e4ebf0}.ghost{border-color:#fff}.ghost:hover{background:#fff;color:var(--ink)}.primary{background:var(--paint);color:#fff}.second{background:transparent;border-color:var(--ink)}
+.hero{padding:26px 0 70px}.paint{margin-top:22px}.paint>div{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:10px}.paint label{display:flex;align-items:center;gap:9px;cursor:pointer;position:relative;min-height:44px}.paint input{position:absolute;opacity:0}.paint span{width:38px;height:38px;border-radius:50%;background:var(--s);border:3px solid #fff}.paint input:checked+span{box-shadow:0 0 0 4px var(--ink),0 0 0 7px #fff}.paint input:focus-visible+span{outline:4px solid #fff;outline-offset:9px}
+.intro{display:grid;grid-template-columns:1.2fr auto;gap:36px;align-items:end;margin-top:38px;font-size:1.2rem}
+.sheet{background:#fff;color:var(--ink);border-radius:34px 34px 0 0;padding:clamp(56px,8vw,100px) 0}
+.abc{display:grid;gap:8px;margin-top:26px}.abc li{display:grid;grid-template-columns:clamp(74px,14vw,170px) 1fr;align-items:center;gap:26px}.abc b{font-size:clamp(4.4rem,12vw,9rem);color:var(--paint);line-height:1.12;transition:color .5s}.abc li:nth-child(2){margin-left:8vw}.abc li:nth-child(3){margin-left:16vw}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:90px;align-items:center}.work ul{display:grid;gap:22px;margin:26px 0}.work img{border-radius:22px;width:100%}
+.ask{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:90px;padding-top:56px;border-top:3px solid var(--paint)}.ask h2+p{margin-top:14px}.ask form{display:grid;gap:18px;justify-items:start}.ask .field{width:100%}
+.visit{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;padding:clamp(56px,8vw,96px) 0}.addr{font-size:1.3rem;margin:10px 0 16px}.visit .actions{margin-top:24px}.now{font-size:1.3rem;font-weight:700;margin-bottom:12px}.visit .note{margin-top:12px}
+footer{border-top:1px solid rgba(255,255,255,.6);padding:26px 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}.callbar{background:#fff;color:var(--ink)}.callbar a+a{background:var(--ink);color:#fff}
+@media(max-width:860px){.top nav{display:none}.intro,.work,.ask,.visit{grid-template-columns:1fr}.abc li:nth-child(n){margin-left:0}}
+@media(max-width:480px){.logo{font-size:1.05rem}.tel{padding:10px 14px}.top{gap:14px}}
+
+.stage{margin-top:28px;background:#eaf1f6;color:var(--ink);border-radius:30px;padding:clamp(18px,3vw,36px)}
+.cars{position:relative;--cut:50%}.cars svg{width:100%;height:auto}.cars path{transition:fill .5s}
+.before{position:absolute;inset:0;background:#d3dade;clip-path:inset(-36px calc(100% - var(--cut)) 0 0)}
+.edge{position:absolute;top:0;bottom:0;left:var(--cut);width:6px;margin-left:-3px;background:var(--ink)}
+.slide{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;font-weight:700;margin-top:16px}
+.slide input{width:100%;height:44px;accent-color:var(--ink);cursor:ew-resize}
+.paint span{border-color:#fff;box-shadow:0 0 0 1px #7d8a94}.paint input:checked+span{box-shadow:0 0 0 4px var(--ink)}.paint input:focus-visible+span{outline-color:var(--ink);outline-offset:7px}
+@media(max-width:860px){.cars{margin-inline:-6px}.hero{padding-bottom:50px}}
