@@ -1,5 +1,80 @@
 [
   {
+    "id": "one-stop-roofing",
+    "href": "one-stop-roofing/",
+    "thumb": "demo-one-stop-roofing",
+    "alt": "One Stop Roofing, Inc. demo homepage",
+    "name": "One Stop Roofing, Inc.",
+    "type": "Roofing contractor · Memphis",
+    "what": "Leads with local proof, explains roof repair vs. replacement and turns a request into a ready-to-send estimate email.",
+    "chips": [
+      "Live demo",
+      "Estimate request"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "neighborhood-pro-builders",
+    "href": "neighborhood-pro-builders/",
+    "thumb": "demo-neighborhood-pro-builders",
+    "alt": "Neighborhood Pro Builders demo homepage",
+    "name": "Neighborhood Pro Builders",
+    "type": "General contractor · Memphis",
+    "what": "Shows the full range of home projects, a simple process and a project brief form.",
+    "chips": [
+      "Live demo",
+      "Project brief"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "arbor-care",
+    "href": "arbor-care/",
+    "thumb": "demo-arbor-care",
+    "alt": "Arbor Care Tree Experts demo homepage",
+    "name": "Arbor Care Tree Experts",
+    "type": "Tree care & removal · Cordova",
+    "what": "A calm, credible tree-care site with a 24-hour emergency path, clear services and practical answers.",
+    "chips": [
+      "Live demo",
+      "5 care services"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "rescue-repair",
+    "href": "rescue-repair/",
+    "thumb": "demo-rescue-repair",
+    "alt": "Rescue Repair Services demo homepage",
+    "name": "Rescue Repair Services",
+    "type": "24-hour truck & trailer repair · Memphis",
+    "what": "Puts the 24/7 phone number first, then a quick call sheet that sends the shop the details.",
+    "chips": [
+      "Live demo",
+      "Call sheet"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "901-discount-tire",
+    "href": "901-discount-tire/",
+    "thumb": "demo-901-discount-tire",
+    "alt": "901 Discount Tire & Auto Tech demo homepage",
+    "name": "901 Discount Tire &amp; Auto Tech",
+    "type": "Tire shop & auto care · Memphis",
+    "what": "Turns a quiet online presence into a real storefront: bold service list, tire request form and a one-tap call button.",
+    "chips": [
+      "Live demo",
+      "Request form"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
     "id": "summit-roofing",
     "linkText": "Roofing website demo",
     "href": "summit-roofing/",
