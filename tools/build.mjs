@@ -20,6 +20,7 @@ const { head, structuredData, SITE_URL } = await import(pathToFileURL(src("lib/h
 const { default: home } = await import(pathToFileURL(src("pages/home.mjs")));
 const { default: dental } = await import(pathToFileURL(src("pages/dental.mjs")));
 const { default: bailBonds, intakeFaqs, homeCard: intakeCard } = await import(pathToFileURL(src("pages/bail-bonds.mjs")));
+const { default: roofing, roofingFaqs } = await import(pathToFileURL(src("pages/roofing.mjs")));
 const { default: city, cityFaqs } = await import(pathToFileURL(src("pages/city.mjs")));
 const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")));
 const { default: textBack } = await import(pathToFileURL(src("pages/text-back.mjs")));
@@ -86,6 +87,10 @@ const defs = [
     ogTitle: "Every after-hours call, answered in seconds · for bail bond offices",
     ogDescription: "An AI intake assistant that answers when you can't, collects the details and sends the lead to you. Try it free for 14 days.",
     ld: structuredData.intake(intakeFaqs()) },
+  { path: "/roofing/", out: "roofing/index.html", indexable: true, render: roofing,
+    title: "Roofing Company Websites in Memphis | Free Draft First",
+    description: `Websites for Memphis-area roofers: storm calls, ballpark prices and inspection requests. Free working draft in 2-3 days, then from ${money(ui.starterPrice())} one time.`,
+    ld: structuredData.roofing(roofingFaqs()) },
   { path: "/demos/", out: "demos/index.html", js: "demos", indexable: true, render: demosPage,
     title: "Live Website Demos to Try | Bartlett Website Design",
     description: "Try sample websites for a roofer, a salon, a restaurant and a dental office. Like what you see? Get a free working draft of yours before you pay." },

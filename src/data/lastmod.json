@@ -1,70 +1,74 @@
 {
   "/": {
-    "hash": "3af2f6eacf",
+    "hash": "d2e07aa5da",
     "date": "2026-12-28"
   },
   "/dental/": {
-    "hash": "99efaab95f",
+    "hash": "e0e0cd19d2",
     "date": "2026-12-28"
   },
   "/bail-bonds/": {
-    "hash": "fc47361dfb",
+    "hash": "519072944a",
+    "date": "2026-12-28"
+  },
+  "/roofing/": {
+    "hash": "b3bea22ca7",
     "date": "2026-12-28"
   },
   "/demos/": {
-    "hash": "8ebaf5c92a",
+    "hash": "e34d77d6ce",
     "date": "2026-12-28"
   },
   "/text-back/": {
-    "hash": "62a0d07073",
+    "hash": "71337b9da1",
     "date": "2026-12-28"
   },
   "/about/": {
-    "hash": "b16ef586c1",
+    "hash": "48702c9939",
     "date": "2026-12-28"
   },
   "/faq/": {
-    "hash": "4314da3a46",
+    "hash": "2f862aa0c9",
     "date": "2026-12-28"
   },
   "/missed-call-calculator/": {
-    "hash": "17f0dcde4f",
+    "hash": "006e6bfef4",
     "date": "2026-12-28"
   },
   "/website-grader/": {
-    "hash": "967be12f4a",
+    "hash": "2d1c81a9b0",
     "date": "2026-12-28"
   },
   "/quote-generator/": {
-    "hash": "f5836956b3",
+    "hash": "a27d4b3db3",
     "date": "2026-12-28"
   },
   "/memphis/": {
-    "hash": "40320de0f7",
+    "hash": "eafe3fdcba",
     "date": "2026-12-28"
   },
   "/germantown/": {
-    "hash": "7e5a511789",
+    "hash": "26ba1d7a21",
     "date": "2026-12-28"
   },
   "/cordova/": {
-    "hash": "86df0c7190",
+    "hash": "d36a0bc552",
     "date": "2026-12-28"
   },
   "/arlington/": {
-    "hash": "c94de0d6c5",
+    "hash": "bb6419e50b",
     "date": "2026-12-28"
   },
   "/lakeland/": {
-    "hash": "a3d8dbe48c",
+    "hash": "1b40951901",
     "date": "2026-12-28"
   },
   "/privacy/": {
-    "hash": "62f94a0724",
+    "hash": "e17f01f0ee",
     "date": "2026-12-28"
   },
   "/terms/": {
-    "hash": "b0dfdb17fb",
+    "hash": "08749494e5",
     "date": "2026-12-28"
   }
 }

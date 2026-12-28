@@ -56,7 +56,7 @@ test("every dollar amount on a page matches src/data/site.json", () => {
   const allowed = new Set([P.starter, P.business, P.businessPro, P.care, P.careMax, P.textback, P.textbackSetup, P.chatbot, P.chatbotMonthly, P.agent.setup, P.agent.monthly, F.discount, F.starterPrice, P.business - F.discount, P.businessPro - F.discount, P.textback * 12, P.intake.monthly, P.intake.founding, 10, 12, 2600, 0] // 10-12 = yearly domain fee paid to the registrar; 2600 = the dental calculator's starting output (dental.js recalculates it)
     .map((n) => "$" + n.toLocaleString("en-US")));
   const pages = render(site.founding.spotsLeft);
-  for (const path of ["/", "/dental/", "/bail-bonds/", ...CITY, "/demos/"]) {
+  for (const path of ["/", "/dental/", "/bail-bonds/", "/roofing/", ...CITY, "/demos/"]) {
     const text = pages[path].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
     const strays = [...new Set((text.match(/\$\d[\d,]*\d|\$\d/g) || []).filter((m) => !allowed.has(m)))];
     assert.deepEqual(strays, [], `${path} shows amounts that aren't in site.json`);
