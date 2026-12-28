@@ -12,7 +12,7 @@
       "Estimate request"
     ],
     "category": "building",
-    "public": false
+    "public": true
   },
   {
     "id": "neighborhood-pro-builders",
@@ -27,7 +27,7 @@
       "Project brief"
     ],
     "category": "building",
-    "public": false
+    "public": true
   },
   {
     "id": "arbor-care",
@@ -42,7 +42,7 @@
       "5 care services"
     ],
     "category": "services",
-    "public": false
+    "public": true
   },
   {
     "id": "rescue-repair",
@@ -57,7 +57,7 @@
       "Call sheet"
     ],
     "category": "services",
-    "public": false
+    "public": true
   },
   {
     "id": "901-discount-tire",
@@ -72,7 +72,7 @@
       "Request form"
     ],
     "category": "services",
-    "public": false
+    "public": true
   },
   {
     "id": "summit-roofing",

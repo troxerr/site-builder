@@ -93,7 +93,7 @@ const defs = [
     ld: structuredData.roofing(roofingFaqs()) },
   { path: "/demos/", out: "demos/index.html", js: "demos", indexable: true, render: demosPage,
     title: "Live Website Demos to Try | Bartlett Website Design",
-    description: "Try sample websites for a roofer, a salon, a restaurant and a dental office. Like what you see? Get a free working draft of yours before you pay." },
+    description: "Try ten live demos: roofing, home building, tree care, truck repair, tire service, a salon, a restaurant and more. Get a free working draft of yours first." },
   { path: "/text-back/", out: "text-back/index.html", js: "text-back", indexable: true, render: textBack, ld: structuredData.textBack(),
     title: "Missed-Call Text-Back | Bartlett Website Design",
     description: `When you can't answer, your caller gets a text and their reply goes to your team. ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month, month to month.`,

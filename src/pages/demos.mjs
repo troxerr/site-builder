@@ -1,4 +1,4 @@
-// The demos page. Data: src/data/demos.json. A curated set of five, shown in a fixed order.
+// The demos page. Data: src/data/demos.json. Public demos, shown in catalogue order.
 import { ic, HL, publicDemos as demos, demoPageCard, site, DEMO_CATEGORIES } from "../lib/ui.mjs";
 
 const TEL = `tel:${site.phone.tel}`, PHONE = site.phone.display;
@@ -10,8 +10,8 @@ export default (c) => c.shell(`
       <p class="text-sm text-slate-400"><a class="link" href="/">Home</a> &rsaquo; Website demos</p>
       <p class="kicker mt-6">Website demos</p>
       <h1 id="pg-title" class="mt-2 max-w-4xl font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Live website demos. ${HL}Try them on your phone.</span></h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">Three business websites, a booking workflow and an interactive 3D study. Selected for their visual identity, clear hierarchy and useful interactions. Open each one and try it for yourself.</p>
-      <p class="mt-6 flex max-w-3xl gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-sm text-slate-300">${ic("eye", "w-5 h-5 shrink-0 text-blue-400")}<span>Interactive concept builds and design studies, customizable for your business. The businesses and conversations are fictional; these are examples of the work, not client results.</span></p>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">Ten live demos, from two roofing sites and a neighborhood builder to a tree crew, truck repair shop and tire and auto shop &mdash; plus a salon, a barbecue joint, a booking workflow and an interactive 3D study. Open each one and try it for yourself.</p>
+      <p class="mt-6 flex max-w-3xl gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-sm text-slate-300">${ic("eye", "w-5 h-5 shrink-0 text-blue-400")}<span>Interactive concept builds and design studies, customizable for your business. Some feature invented businesses; others are concept drafts for real local companies. None is an official business website or a client result; confirm details, hours and prices with the business.</span></p>
     </div>
   </section>
 

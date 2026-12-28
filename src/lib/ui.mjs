@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const dataFile = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(`../data/${name}.json`, import.meta.url)), "utf8"));
 export const site = dataFile("site");
 export const demos = dataFile("demos");
-/** Demos shown on public pages: invented businesses only. The rest stay reachable by link (noindex) but are never linked from our pages. */
+/** Demos shown on public pages: explicitly public concept builds. The rest stay reachable by link (noindex) but are never linked from our pages. */
 export const publicDemos = demos.filter((d) => d.public);
 // Starter costs founding.starterPrice while founding spots are left, then pricing.starter. FAQ and city text use these tokens so it switches by itself.
 const starterDeal = () => Number(process.env.FOUNDING_SPOTS || site.founding.spotsLeft) > 0;

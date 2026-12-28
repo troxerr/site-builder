@@ -26,10 +26,10 @@ for (const d of local) {
   });
 }
 
-// Demos of real businesses are unlisted: their URLs keep working (links already sent to owners), but we never link to them.
-const PUBLIC = ["castle-above-clouds", "cedar-and-hickory-bbq", "linen-and-lark-salon", "missed-call-booking-agent", "summit-roofing"];
+// Real-business demos stay unlisted unless the site owner approves them for the public gallery.
+const PUBLIC = ["901-discount-tire", "arbor-care", "castle-above-clouds", "cedar-and-hickory-bbq", "linen-and-lark-salon", "missed-call-booking-agent", "neighborhood-pro-builders", "one-stop-roofing", "rescue-repair", "summit-roofing"];
 
-test("only invented businesses (and the castle showcase) are public", () => {
+test("public flags match the demos approved for the public gallery", () => {
   assert.deepEqual(demos.filter((d) => d.public).map((d) => d.id).sort(), PUBLIC);
   assert.ok(demos.every((d) => typeof d.public === "boolean"), "every demo has a public flag");
 });

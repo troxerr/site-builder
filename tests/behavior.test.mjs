@@ -233,14 +233,14 @@ test("homepage shows the curated five demos in a fixed order", async () => {
   await page.context().close();
 });
 
-test("demos page lists the curated five in a fixed order", async () => {
+test("demos page lists all ten public demos in a fixed order", async () => {
   const { page } = await pageWithForm();
   const orders = new Set();
   for (let i = 0; i < 5; i++) {
     await page.goto(env.site.url + "/demos/", { waitUntil: "networkidle" });
     const names = await page.$$eval(".demo-list > li h2", (hs) => hs.map((h) => h.textContent));
-    assert.equal(names.length, 5, "only the five public demos");
-    assert.equal(new Set(names).size, 5);
+    assert.equal(names.length, 10, "all ten public demos");
+    assert.equal(new Set(names).size, 10);
     orders.add(names.join("|"));
   }
   assert.equal(orders.size, 1, "curated order stays stable between visits");
@@ -263,18 +263,26 @@ test("demos page: industry chips filter the list, and without JavaScript every d
   const page = await env.newPage({ width: 1280 });
   await page.goto(env.site.url + "/demos/", { waitUntil: "networkidle" });
   const visible = () => page.locator(".demo-list > li:visible").count();
-  assert.equal(await visible(), 5);
+  assert.equal(await visible(), 10);
   assert.equal(await page.locator('[data-filter="pets"]').count(), 0, "no chip for a category without a public demo");
+  await page.click('[data-filter="building"]');
+  assert.equal(await visible(), 3);
+  assert.equal(await page.getAttribute('[data-filter="building"]', "aria-pressed"), "true");
+  assert.match(await page.textContent("#demo-count"), /Showing 3 demos/);
   await page.click('[data-filter="food"]');
   assert.equal(await visible(), 2);
   assert.equal(await page.getAttribute('[data-filter="food"]', "aria-pressed"), "true");
   assert.match(await page.textContent("#demo-count"), /Showing 2 demos/);
+  await page.click('[data-filter="services"]');
+  assert.equal(await visible(), 3);
+  assert.equal(await page.getAttribute('[data-filter="services"]', "aria-pressed"), "true");
+  assert.match(await page.textContent("#demo-count"), /Showing 3 demos/);
   await page.click('[data-filter="all"]');
-  assert.equal(await visible(), 5);
+  assert.equal(await visible(), 10);
   await page.context().close();
   const noJs = await (await env.browser.newContext({ javaScriptEnabled: false })).newPage();
   await noJs.goto(env.site.url + "/demos/");
-  assert.equal(await noJs.locator(".demo-list > li:visible").count(), 5);
+  assert.equal(await noJs.locator(".demo-list > li:visible").count(), 10);
   assert.equal(await noJs.locator("#demo-filter").isVisible(), false, "chips stay hidden without JS");
   await noJs.context().close();
 });
