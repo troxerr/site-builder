@@ -30,8 +30,12 @@
   },
   {
     "q": "Are there monthly fees or contracts?",
-    "a": "No long-term contracts on anything. A one-page website is $750 plus $50 a month for hosting and up to 2 small edits a month, first month free, and you can cancel that with 30 days' notice. Business and Business Pro websites are paid once: hosting is free, and the domain is about $10 to $12 a year, paid straight to the registrar. Maintenance for those is optional at $59–$99/month, depending on your site and update needs. The monthly services are month to month and you can cancel any time: missed-call text-back is $97/month after a $497 setup, and the booking agent is $1,500 to set up and $1,000 a month. I confirm any monthly price in writing before work starts.",
+    "a": "No long-term contracts on anything. A one-page website is $750 plus $50 a month for hosting and up to 2 small edits a month, first month free, and you can cancel that with 30 days' notice. Business and Business Pro websites are paid once: hosting is free, and the domain is about $10 to $12 a year, paid straight to the registrar. Maintenance for those is optional at $59–$99/month, depending on your site and update needs. The monthly services are month to month and you can cancel any time: missed-call text-back is $97/month after a $497 setup, the website chatbot is $29/month after a $229 installation, and the booking agent is $1,500 to set up and $1,000 a month. I confirm any monthly price in writing before work starts.",
     "home": true
+  },
+  {
+    "q": "What does the website chatbot do?",
+    "a": "It answers common questions on your website, like your hours, services and prices, using only the details you approve. If it doesn't know something, it gives the visitor your phone number. It costs $229 to set up and install, then $29 a month for hosting, chat use up to a monthly limit and up to 2 answer updates a month. It's month to month, and you can cancel any time."
   },
   {
     "q": "What if I already have a website I don't like?",

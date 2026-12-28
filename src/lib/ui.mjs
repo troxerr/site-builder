@@ -66,7 +66,7 @@ export const intake = {
   price: () => (intakeActive() ? PI.founding : PI.monthly),
 };
 export const textBackPlan = `Missed-call text-back (${money(P.textback)}/mo + ${money(P.textbackSetup)} setup)`;
-export const chatbotPlan = `Installed chatbot package (${money(P.chatbot)})`;
+export const chatbotPlan = `Installed chatbot package (${money(P.chatbot)} + ${money(P.chatbotMonthly)}/mo)`;
 export const agentPlan = `Missed-call booking agent (${money(P.agent.setup)} setup + ${money(P.agent.monthly)}/mo)`;
 /** The form's "interested in" list: three websites and the two add-ons, then the secondary offers under "More services". */
 export const planOptions = () => {

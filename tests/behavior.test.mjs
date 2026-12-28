@@ -111,7 +111,7 @@ test("homepage form: the chatbot plan gets its own wording and email subject", a
   await fillAndSend(page);
   await page.waitForURL(/\/thanks\/$/);
   assert.match(sent[0].subject, /^Chatbot inquiry: Test Shop/);
-  assert.match(sent[0].plan, /\$229/);
+  assert.match(sent[0].plan, /\$229 \+ \$29\/mo/);
   await page.context().close();
 });
 
