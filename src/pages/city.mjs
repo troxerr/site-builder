@@ -28,7 +28,7 @@ export default (c, slug, city) => {
     </div>` : "";
   const also = city.example.also ? `<p class="mt-4"><a class="tap link font-semibold" href="/demos/${city.example.also[0]}/">${city.example.also[1]} &rarr;</a></p>` : "";
   const nearby = city.neighbors.map((k) => areas.find(([s]) => s === k)).map(([sl, n]) => `<a class="link font-semibold" href="${areaPath(sl)}">${n}</a>`).join(", ");
-  const areaLinks = areas.map(([s, n]) => `<li><a class="inline-block rounded-full border px-4 py-2 text-sm font-semibold transition ${s === slug ? "border-blue-500 bg-blue-600 text-white" : "border-slate-700 text-slate-200 hover:border-blue-500 hover:text-white"}" href="${areaPath(s)}"${s === slug ? ' aria-current="page"' : ""}>${n}</a></li>`).join("");
+  const areaLinks = areas.map(([s, n]) => !areaPath(s) ? `<li><span class="inline-block rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200">${n}</span></li>` : `<li><a class="inline-block rounded-full border px-4 py-2 text-sm font-semibold transition ${s === slug ? "border-blue-500 bg-blue-600 text-white" : "border-slate-700 text-slate-200 hover:border-blue-500 hover:text-white"}" href="${areaPath(s)}"${s === slug ? ' aria-current="page"' : ""}>${n}</a></li>`).join("");
   return c.shell(`
 <main id="main">
   <section class="relative overflow-hidden bg-gradient-to-b from-brand/25 via-slate-950 to-slate-950 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20" aria-labelledby="hero-title">
@@ -61,7 +61,7 @@ export default (c, slug, city) => {
         <p class="kicker">${city.example.kicker}</p>
         <h2 id="demos-title" class="h2">${city.example.title}</h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">${city.example.body}</p>
-        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="tap link font-semibold" href="${city.example.link ? city.example.link[0] : "/demos/"}">${city.example.link ? city.example.link[1] : "See all live demos"} &rarr;</a>${city.example.link ? `<a class="tap link font-semibold" href="/demos/">All live demos &rarr;</a>` : `<a class="tap link font-semibold" href="/text-back/">Add missed-call text-back &rarr;</a>`}</p>
+        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="tap link font-semibold" href="${city.example.link ? city.example.link[0] : "/demos/"}">${city.example.link ? city.example.link[1] : "See all website demos"} &rarr;</a>${city.example.link ? `<a class="tap link font-semibold" href="/demos/">See all website demos &rarr;</a>` : `<a class="tap link font-semibold" href="/text-back/">Add missed-call text-back &rarr;</a>`}</p>
         ${also}
       </div>
       <ul class="grid grid-cols-1 gap-6">

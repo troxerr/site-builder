@@ -34,7 +34,7 @@ ${c.top}
       <div class="hero-aside">
       <figure class="hero-shot mx-auto mt-10 max-w-md">
         <a class="block overflow-hidden rounded-2xl border border-slate-300 bg-slate-200" href="/demos/summit-roofing/"><img src="/assets/work/demo-summit-roofing-sm.webp" width="560" height="350" fetchpriority="high" decoding="async" alt="Home page of the Summit Roofing sample website: a roofing company with a hero photo, a call button and a free-estimate form"></a>
-        <figcaption class="mt-2 text-center text-xs text-slate-700">A sample site I designed for a made-up roofing company. <a class="font-semibold text-slate-900 underline" href="/demos/">See more demos</a></figcaption>
+        <figcaption class="mt-2 text-center text-xs text-slate-700">A sample site I designed for a made-up roofing company. <a class="font-semibold text-slate-900 underline" href="/demos/">See more website demos</a></figcaption>
       </figure>
       <div class="draft-panel mx-auto mt-10 flex max-w-2xl items-start gap-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-5 text-left">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600 font-display text-lg font-extrabold" aria-hidden="true">$0</span>
@@ -48,7 +48,7 @@ ${c.founding.hero}
         <li class="flex items-center justify-center gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg>Fast on any phone</li>
         <li class="flex items-center justify-center gap-2"><svg class="icon w-4 h-4 shrink-0 mt-1 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg>Text me directly</li>
       </ul>
-      <p class="mt-6 flex items-center justify-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-pin"/></svg><span>Serving Bartlett, <a class="link" href="/memphis/">Memphis</a>, <a class="link" href="/cordova/">Cordova</a>, <a class="link" href="/germantown/">Germantown</a>, <a class="link" href="/arlington/">Arlington</a> &amp; <a class="link" href="/lakeland/">Lakeland</a></span></p>
+      <p class="mt-6 flex items-center justify-center gap-2 text-sm text-slate-400"><svg class="icon w-4 h-4 text-blue-400" aria-hidden="true"><use href="#i-pin"/></svg><span>Serving Bartlett, <a class="link" href="/memphis/">Memphis</a>, <a class="link" href="/cordova/">Cordova</a>, <a class="link" href="/germantown/">Germantown</a>, <a class="link" href="/arlington/">Arlington</a>, <a class="link" href="/lakeland/">Lakeland</a> &amp; Collierville</span></p>
     </div>
   </section>
 
@@ -91,7 +91,7 @@ ${c.demoPool}
           <p class="mt-2 text-slate-400">Tell me about your business and I'll build a free working draft in 2&ndash;3 days. Contractors, shops, clinics, salons and restaurants all welcome.</p>
           <span class="mt-5 inline-flex items-center gap-1.5 font-semibold text-blue-400">Get my free draft<svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
       </ul>
-      <p class="mt-10 text-center"><a class="btn btn-primary" href="/demos/">See all ${c.demoCount} live demos<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="mt-10 text-center"><a class="btn btn-primary" href="/demos/">See all ${c.demoCount} website demos<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <p class="mx-auto mt-4 max-w-3xl text-center text-sm text-slate-400">Five selected concepts, each showing a different approach to design and interaction. Sample businesses and design studies; customizable for your brand.</p>
     </div>
   </section>
@@ -154,8 +154,8 @@ ${c.founding.banner}
       <h3 id="more-services" class="mt-14 font-display text-xl font-extrabold">More services <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">For specific kinds of business</span></h3>
       <ul class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
         <li class="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Appointment-based offices</p><p class="mt-1 font-display text-lg font-extrabold">Missed-call booking agent</p><p class="mt-2 text-sm text-slate-400">Text-back plus real booking: it offers open times and books into your calendar, with a front-desk summary for every booking.</p><p class="mt-3 text-sm font-semibold text-slate-200">${money(site.pricing.agent.setup)} setup + ${money(site.pricing.agent.monthly)}/month</p><a class="btn btn-dark mt-auto w-full" href="#contact" data-plan="${attr(agentPlan)}">Request a booking-agent demo</a></li>
-        <li class="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Dental offices</p><p class="mt-1 font-display text-lg font-extrabold">Booking agent for dental</p><p class="mt-2 text-sm text-slate-400">The booking agent set up for dental front desks, with a live demo line you can call.</p><a class="btn btn-dark mt-auto w-full" href="/dental/">See the dental page</a></li>
-        <li class="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Bail bond offices</p><p class="mt-1 font-display text-lg font-extrabold">After-hours call intake</p><p class="mt-2 text-sm text-slate-400">An assistant that answers after-hours calls, collects the details and texts you the lead. 14-day free trial.</p><p class="mt-3 text-sm font-semibold text-slate-200">${intakeActive() ? `<s class="mr-1 text-slate-400">${intake.regular}</s>${intake.founding}` : intake.regular}/month</p><a class="btn btn-dark mt-auto w-full" href="/bail-bonds/">See the bail bond page</a></li>
+        <li class="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Dental offices</p><p class="mt-1 font-display text-lg font-extrabold">Booking agent for dental</p><p class="mt-2 text-sm text-slate-400">The booking agent set up for dental front desks, with a live demo line you can call.</p><a class="btn btn-dark mt-auto w-full" href="/dental/">Missed-call text-back for dental offices</a></li>
+        <li class="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Bail bond offices</p><p class="mt-1 font-display text-lg font-extrabold">After-hours call intake</p><p class="mt-2 text-sm text-slate-400">An assistant that answers after-hours calls, collects the details and texts you the lead. 14-day free trial.</p><p class="mt-3 text-sm font-semibold text-slate-200">${intakeActive() ? `<s class="mr-1 text-slate-400">${intake.regular}</s>${intake.founding}` : intake.regular}/month</p><a class="btn btn-dark mt-auto w-full" href="/bail-bonds/">Answering service for bail bond offices</a></li>
       </ul>
     </div>
   </section>

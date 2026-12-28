@@ -16,8 +16,8 @@ const fillStarter = (data) => JSON.parse(JSON.stringify(data)
   .replaceAll("{{STARTER_TEXT}}", starterDeal() ? `${usd(site.founding.starterPrice)} for my first ${site.founding.of} clients (regularly ${usd(site.pricing.starter)})` : usd(site.pricing.starter)));
 export const faq = fillStarter(dataFile("faq")).map((f) => ({ ...f, a: f.a.replaceAll("{{UPGRADE_MONTHS}}", String(site.pricing.upgradeCreditMonths)) }));
 export const { areas, cities } = fillStarter(dataFile("cities"));
-/** Where a service area links to: its own page, or the homepage for Bartlett (see _redirects). */
-export const areaPath = (slug) => (cities[slug] ? `/${slug}/` : "/");
+/** Where a service area links to: its own page, the homepage for Bartlett (see _redirects), or null for an area without a page (Collierville). */
+export const areaPath = (slug) => (cities[slug] ? `/${slug}/` : slug === "bartlett" ? "/" : null);
 export const testimonialData = dataFile("testimonials");
 export const clientExampleData = dataFile("client-examples");
 
@@ -108,7 +108,7 @@ export function demoPageCard(d) {
   const link = ext ? d.href : `/demos/${d.href}`;
   const url = ext ? d.href.replace("https://", "").replace(/\/$/, "") : `bartlettwebsitedesign.online/demos/${d.href}`;
   const target = ext ? ' target="_blank" rel="noopener"' : "";
-  const label = ext ? `Open site${ic("out", "w-4 h-4")}<span class="sr-only"> (opens in a new tab)</span>` : `Open demo${ic("arrow", "w-4 h-4")}`;
+  const label = ext ? `Open site${ic("out", "w-4 h-4")}<span class="sr-only"> (opens in a new tab)</span>` : `${d.linkText ?? "Open demo"}${ic("arrow", "w-4 h-4")}`;
   const chips = d.chips.map((c, i) => `<span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${i === 0 ? "border-blue-500/50 bg-blue-500/10 text-blue-200" : "border-slate-700 text-slate-300"}">${c}</span>`).join("");
   return `      <li data-category="${d.category}"><a class="${CARD}" href="${link}"${target}>
         ${browserBar(url)}
@@ -130,7 +130,7 @@ export function demoCityCard(d) {
           <div class="flex flex-1 flex-col p-5">
             <h3 class="font-display text-lg font-extrabold text-white">${c.name}</h3><p class="text-sm text-slate-400">${c.type}</p>
             <p class="mt-3 text-[15px] text-slate-300">${c.what}</p>
-            <div class="mt-auto flex items-center justify-between pt-5"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 group-hover:text-blue-300">Try the live demo${ic("arrow", "w-4 h-4")}</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">${c.chip}</span></div>
+            <div class="mt-auto flex items-center justify-between pt-5"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 group-hover:text-blue-300">${d.linkText ?? "Try the live demo"}${ic("arrow", "w-4 h-4")}</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">${c.chip}</span></div>
           </div></a></li>
 `;
 }
@@ -145,7 +145,7 @@ export function demoHomeCard(d) {
             <h3 class="font-display text-lg font-extrabold text-white">${h.name}</h3><p class="text-sm text-slate-400">${h.type}</p>
             <p class="mt-3 text-[15px] text-slate-300">${h.outcome}</p>
             ${h.built ? `<p class="mt-3 flex gap-2 text-sm text-slate-400">${CHECK}<span>${h.built}</span></p>` : ""}
-            <div class="mt-auto flex items-center justify-between pt-5"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 group-hover:text-blue-300">Try the live demo${ic("arrow", "w-4 h-4")}</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">${h.chip}</span></div>
+            <div class="mt-auto flex items-center justify-between pt-5"><span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 group-hover:text-blue-300">${d.linkText ?? "Try the live demo"}${ic("arrow", "w-4 h-4")}</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">${h.chip}</span></div>
           </div></a></li>`;
 }
 

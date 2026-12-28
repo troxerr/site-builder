@@ -23,6 +23,10 @@
     [
       "lakeland",
       "Lakeland"
+    ],
+    [
+      "collierville",
+      "Collierville"
     ]
   ],
   "cities": {
@@ -142,7 +146,7 @@
         "body": "The Bright Smile demo shows a made-up dental office. When the front desk is busy and a call goes unanswered, the caller gets a text within a minute, is offered open times and can book, and the staff see a summary. It's built for any appointment-based office, including clinics, salons and studios.",
         "link": [
           "/dental/",
-          "See how the booking agent works"
+          "See missed-call text-back for dental offices"
         ],
         "also": [
           "linen-and-lark-salon",
