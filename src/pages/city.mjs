@@ -32,7 +32,7 @@ export default (c, slug, city) => {
 
   <section class="border-t border-slate-900 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="local-title">
     <div class="mx-auto max-w-3xl">
-      <h2 id="local-title" class="font-display text-2xl font-extrabold sm:text-3xl">Around ${city.name}</h2>
+      <h2 id="local-title" class="font-display text-2xl font-extrabold sm:text-3xl">${city.localTitle ?? `Around ${city.name}`}</h2>
       <p class="mt-4 text-lg leading-relaxed text-slate-300">${city.local}</p>
       <p class="mt-4 text-slate-300">I also build sites for businesses in ${nearby}.</p>
     </div>
@@ -53,7 +53,7 @@ ${card}      </ul>
 
   <section class="border-t border-slate-900 px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="price-title">
     <div class="mx-auto max-w-3xl">
-      <h2 id="price-title" class="h2">What it costs</h2>
+      <h2 id="price-title" class="h2">${city.priceTitle ?? "What it costs"}</h2>
       ${founding.cityNote("mt-6")}
       <p class="mt-4 text-lg leading-relaxed text-slate-300">${founding.cityPrice("starter")} for a one-page site, ${founding.cityPrice("business")} for five pages, paid after you approve your draft. Missed-call text-back is an optional add-on. <a class="link font-semibold" href="/#pricing">See every plan</a> or <a class="link font-semibold" href="/faq/">read the FAQ</a>.</p>
     </div>

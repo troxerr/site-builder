@@ -79,9 +79,11 @@
     },
     "memphis": {
       "name": "Memphis",
-      "title": "Website Design in Memphis, TN | Bartlett Website Design",
-      "desc": "Fast websites for Memphis small businesses from {{STARTER_NOW}}: name the neighborhoods you serve, tap-to-call pages, and a free working draft before you pay.",
-      "h1": "Website design for <span class=\"hl\">Memphis</span> small businesses.",
+      "title": "Memphis Web Design | Free Working Draft Before You Pay",
+      "desc": "See a free working draft before you pay. Website design for Memphis contractors, plumbers, HVAC and other small businesses, from {{STARTER_NOW}}.",
+      "localTitle": "A local web designer for all of Memphis",
+      "priceTitle": "What a Memphis website costs",
+      "h1": "Memphis web design, with a free draft <span class=\"hl\">before you pay.</span>",
       "lede": "People searching for a Memphis business often add a neighborhood: Midtown, East Memphis, Raleigh, Whitehaven. I build fast websites that name the parts of the city you serve, so the right customers find you and call, from a one-person studio in Bartlett.",
       "points": [
         [
@@ -124,15 +126,17 @@
       "example": {
         "demo": "summit",
         "kicker": "An example for Memphis",
-        "title": "A contractor who covers the whole city",
+        "title": "Websites for Memphis contractors, plumbers and HVAC",
         "body": "Summit Roofing is a made-up roofing company I built as a demo. Its site lists the neighborhoods it serves, keeps a call button on screen as you scroll, and has a short estimate request form. If you cover several parts of Memphis, your site would name each one and say which you want calls from."
       }
     },
     "germantown": {
       "name": "Germantown",
-      "title": "Website Design in Germantown, TN | Bartlett Website Design",
-      "desc": "Polished, fast websites for Germantown small businesses, from {{STARTER_NOW}}. A local designer you can call or text, with a free working draft before you pay.",
-      "h1": "Website design for <span class=\"hl\">Germantown</span> small businesses.",
+      "title": "Germantown, TN Web Design | Free Draft Before You Pay",
+      "desc": "See a free working draft before you pay. Website design for Germantown, TN clinics, salons and shops, set up for local search. From {{STARTER_NOW}}.",
+      "localTitle": "Web design for Germantown, TN businesses",
+      "priceTitle": "What a Germantown website costs",
+      "h1": "Germantown web design, with a free draft <span class=\"hl\">before you pay.</span>",
       "lede": "A Germantown customer comparing two clinics or salons often decides on the website. I build clean, quick sites for Germantown businesses that look as careful as your work, and you see the draft before you spend a dime.",
       "points": [
         [
@@ -184,9 +188,11 @@
     },
     "cordova": {
       "name": "Cordova",
-      "title": "Website Design in Cordova, TN | Bartlett Website Design",
-      "desc": "Websites that bring in calls and bookings for Cordova small businesses, from {{STARTER_NOW}}. Call or text a local designer, and see a free draft before you pay.",
-      "h1": "Website design for <span class=\"hl\">Cordova</span> small businesses.",
+      "title": "Cordova, TN Web Design | Free Working Draft Before You Pay",
+      "desc": "See a free working draft before you pay. Website design for Cordova, TN restaurants, shops and services, from {{STARTER_NOW}}. I'm just up the road in Bartlett.",
+      "localTitle": "A local web designer for Cordova businesses",
+      "priceTitle": "What a Cordova website costs",
+      "h1": "Cordova web design, with a free draft <span class=\"hl\">before you pay.</span>",
       "lede": "Cordova businesses compete with all of east Memphis for the same searches. I build fast, mobile-friendly websites that make it easy to pick you: clear prices, live hours, and one tap to call or book.",
       "points": [
         [
@@ -285,9 +291,11 @@
     },
     "lakeland": {
       "name": "Lakeland",
-      "title": "Website Design in Lakeland, TN | Bartlett Website Design",
-      "desc": "Fast, mobile-friendly websites for Lakeland, TN small businesses, from {{STARTER_NOW}}. A local designer you can call or text, with a free working draft before you pay.",
-      "h1": "Website design for <span class=\"hl\">Lakeland</span> small businesses.",
+      "title": "Lakeland, TN Web Design | Free Working Draft Before You Pay",
+      "desc": "See a free working draft before you pay. Website design for Lakeland, TN small businesses, from {{STARTER_NOW}}. I'm right next door in Bartlett.",
+      "localTitle": "Web design for Lakeland, TN businesses",
+      "priceTitle": "What a Lakeland website costs",
+      "h1": "Lakeland web design, with a free draft <span class=\"hl\">before you pay.</span>",
       "lede": "Lakeland customers search for services from home, often on their phones. I build fast websites that show up for those searches and make it easy to call, book or request a quote, from a one-person studio in nearby Bartlett.",
       "points": [
         [
@@ -329,7 +337,7 @@
       "example": {
         "demo": "summit",
         "kicker": "An example for Lakeland",
-        "title": "A service company that drives to the customer",
+        "title": "Websites for companies that drive to the customer",
         "body": "A service-area business has to answer one question fast: do you come to me? The Summit Roofing demo, a made-up company, lists its service area up front and keeps a call button on screen. For a Lakeland business I'd also add a ZIP code check, so a customer learns right away whether you cover their address."
       }
     }

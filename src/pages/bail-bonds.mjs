@@ -32,7 +32,7 @@ export default (c) => c.shell(`
     <div class="mx-auto max-w-6xl">
       <p class="text-sm text-slate-400"><a class="link" href="/">Home</a> &rsaquo; Bail bond offices</p>
       <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">${ic("phone", "w-3.5 h-3.5")}For bail bond offices &middot; Memphis, TN</p>
-      <h1 id="hero-title" class="mt-5 max-w-4xl font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Every after-hours call, ${HL}answered in seconds.</span></h1>
+      <h1 id="hero-title" class="mt-5 max-w-4xl font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl">After-hours calls to your bail bond office, ${HL}answered in seconds.</span></h1>
       <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">An AI intake assistant for bail bond offices. It picks up when you can't, collects the details, and sends the lead straight to you.</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a class="btn btn-primary btn-lg" href="#contact">Start my free trial${ic("arrow")}</a>
@@ -46,7 +46,7 @@ ${intakeActive() ? `      <p class="mt-5 max-w-2xl rounded-xl border border-ambe
   <section class="border-t border-slate-900 bg-slate-900/40 px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="how-title">
     <div class="mx-auto max-w-6xl">
       <p class="kicker">How it works</p>
-      <h2 id="how-title" class="h2">Three steps, and you call back first.</h2>
+      <h2 id="how-title" class="h2">How your after-hours calls get answered.</h2>
       <ol class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
         ${step(1, "Call is forwarded", "Unanswered after-hours calls go to the assistant.")}
         ${step(2, "Details collected", "Caller, defendant, jail, charge, bail and court date.")}
@@ -85,7 +85,7 @@ ${intakeActive() ? `      <p class="mt-5 max-w-2xl rounded-xl border border-ambe
   <section id="pricing" class="border-t border-slate-900 bg-slate-900/40 px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="price-title">
     <div class="mx-auto max-w-6xl">
       <p class="kicker">Pricing</p>
-      <h2 id="price-title" class="h2">One price. Free for ${intake.trialDays} days.</h2>
+      <h2 id="price-title" class="h2">What it costs: free for ${intake.trialDays} days, then one price.</h2>
       <div class="mt-8 max-w-xl rounded-2xl border border-slate-800 bg-slate-900/90 p-6">
         <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">After-hours intake assistant</p>
         ${priceBlock()}

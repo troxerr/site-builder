@@ -9,7 +9,7 @@ export default (c) => c.shell(`
     <div class="mx-auto max-w-6xl">
       <p class="text-sm text-slate-400"><a class="link" href="/">Home</a> &rsaquo; Website demos</p>
       <p class="kicker mt-6">Website demos</p>
-      <h1 id="pg-title" class="mt-2 max-w-4xl font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Five selected demos. ${HL}Five distinct approaches.</span></h1>
+      <h1 id="pg-title" class="mt-2 max-w-4xl font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Live website demos. ${HL}Try them on your phone.</span></h1>
       <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">Three business websites, a booking workflow and an interactive 3D study. Selected for their visual identity, clear hierarchy and useful interactions. Open each one and try it for yourself.</p>
       <p class="mt-6 flex max-w-3xl gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-sm text-slate-300">${ic("eye", "w-5 h-5 shrink-0 text-blue-400")}<span>Interactive concept builds and design studies, customizable for your business. The businesses and conversations are fictional; these are examples of the work, not client results.</span></p>
     </div>
@@ -20,7 +20,7 @@ export default (c) => c.shell(`
     <div class="mx-auto max-w-6xl">
       <div class="mx-auto mb-10 max-w-3xl text-center">
         <p class="kicker">Before &amp; after</p>
-        <h2 id="showcase-title" class="h2">Stop losing big jobs to a <span class="bg-gradient-to-r from-blue-400 to-sky-200 bg-clip-text text-transparent">2012 website.</span></h2>
+        <h2 id="showcase-title" class="h2">An old website next to <span class="bg-gradient-to-r from-blue-400 to-sky-200 bg-clip-text text-transparent">a new one.</span></h2>
         <p class="mt-4 text-lg text-slate-400">Drag the slider to compare a typical outdated site with the kind of site I build: one tap to call, quick quote buttons and a text-back for the calls you can't take.</p>
       </div>
 
@@ -160,7 +160,7 @@ ${DEMO_CATEGORIES.filter(([k]) => demos.some((d) => d.category === k)).map(([k, 
       <ul class="demo-list grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 ${demos.map(demoPageCard).join("")}      </ul>
       <div class="mt-14 flex flex-col gap-6 rounded-3xl border border-blue-900/50 bg-gradient-to-r from-blue-950/50 via-slate-900 to-slate-900 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-        <div><h2 class="font-display text-2xl font-extrabold sm:text-3xl">Want to see yours next?</h2><p class="mt-2 text-slate-300">Tell me about your business and I'll build a free working draft. You only pay if you love it.</p>${c.foundingNote("mt-4")}</div>
+        <div><h2 class="font-display text-2xl font-extrabold sm:text-3xl">Want a free working draft of yours?</h2><p class="mt-2 text-slate-300">Tell me about your business and I'll build a free working draft. You only pay if you love it.</p>${c.foundingNote("mt-4")}</div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row"><a class="btn btn-primary" href="/#contact">Get my free draft</a><a class="btn btn-dark" href="${TEL}">${ic("phone")}${PHONE}</a></div>
       </div>
     </div>
