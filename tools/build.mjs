@@ -36,13 +36,16 @@ const sprite = partial("sprite.svg").replace("</svg>", `  ${partial("dental-spri
 const spriteFor = (p) => (p.sprite === "dental" ? sprite : partial("sprite.svg"));
 const BEACON = `<!-- Cloudflare Web Analytics: cookieless page views -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.beaconToken}"}'></script>`;
 
+// The chat assistant (a separate Worker). A page that loads it needs its address in that page's policy in _headers.
+const CHAT = `<script defer src="${site.chat.origin}/widget.js" data-client="${site.chat.client}" data-bottom-bar=".mobile-bar"></script>`;
+
 // ---------- the pages ----------
 const FOUNDING_ATTR = (key) => `data-plan="${attr(founding.plan(key))}"`;
 const money = ui.money;
 
 /** What every page template can use. */
 function context(p) {
-  const scripts = [`<script defer src="{{JS:site}}"></script>`, p.js && `<script defer src="{{JS:${p.js}}}"></script>`, BEACON].filter(Boolean).join("\n");
+  const scripts = [`<script defer src="{{JS:site}}"></script>`, p.js && `<script defer src="{{JS:${p.js}}}"></script>`, p.chat && CHAT, BEACON].filter(Boolean).join("\n");
   const top = `${spriteFor(p)}\n<a class="skip" href="#main">Skip to content</a>\n${partial(p.sprite === "dental" ? "dental-header.html" : "header.html")}`;
   const bar = p.bar === false ? "" : partial(p.barFile ?? (p.sprite === "dental" ? "dental-mobile-bar.html" : "mobile-bar.html"));
   const bottom = `${partial("footer.html")}\n\n${bar}`;
@@ -64,7 +67,7 @@ function context(p) {
 const mkPage = (p) => ({ ...p, html: (p.render)(context(p)) });
 
 const defs = [
-  { path: "/", out: "index.html", js: "home", indexable: true, render: home,
+  { path: "/", out: "index.html", js: "home", chat: true, indexable: true, render: home,
     title: "Bartlett Website Design | Websites & Missed-Call Text-Back",
     description: `Websites for Bartlett and Memphis small businesses from ${money(site.pricing.starter)}, plus missed-call text-back: ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month. See a free draft before you pay.`,
     ogTitle: "Bartlett Website Design · Websites and missed-call text-back",

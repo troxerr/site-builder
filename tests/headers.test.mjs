@@ -64,3 +64,14 @@ test("every first-party page has the CSP, and nothing under /demos/ (each demo i
   }
   assert.ok(!at("/*")["content-security-policy"], "the CSP is never set on /*");
 });
+
+test("only the homepage may load the chat assistant, as a script and a connection and nothing else", async () => {
+  const { FIRST_PARTY } = await import("../tools/lib/pages.mjs");
+  const { origin } = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8")).chat;
+  const allowing = (path) => at(path)["content-security-policy"].split(";").map((d) => d.trim()).filter((d) => d.split(" ").includes(origin)).map((d) => d.split(" ")[0]);
+  assert.deepEqual(allowing("/"), ["script-src", "connect-src"]);
+  for (const path of FIRST_PARTY.filter((p) => p !== "/")) {
+    assert.deepEqual(allowing(path), [], path);
+    assert.ok(!readFileSync(join(ROOT, path.endsWith("/") ? `${path}index.html` : path), "utf8").includes(origin), `${path} must not load the chat`);
+  }
+});

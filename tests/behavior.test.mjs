@@ -115,6 +115,21 @@ test("homepage form: the chatbot plan gets its own wording and email subject", a
   await page.context().close();
 });
 
+test("homepage: the chat button appears only once the chat assistant has loaded", async () => {
+  const page = await env.newPage();
+  await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  const button = page.locator("a[data-chat-open]");
+  assert.equal(await button.count(), 1);
+  assert.equal(await button.isVisible(), false, "hidden while the chat is unavailable");
+  assert.equal(await page.locator('a[data-plan^="Installed chatbot"]').isVisible(), true);
+  await page.evaluate(() => { document.documentElement.dataset.chatReady = ""; });
+  assert.equal(await button.isVisible(), true, "shown when the chat is ready");
+  const tag = page.locator('script[src$="/widget.js"]');
+  assert.equal(await tag.getAttribute("data-client"), "bartlett");
+  assert.equal(await page.locator(await tag.getAttribute("data-bottom-bar")).count(), 1);
+  await page.context().close();
+});
+
 test("homepage text-back preview switches industries on mobile", async () => {
   const { page, sent } = await pageWithForm({ width: 375 });
   await page.goto(env.site.url + "/text-back/", { waitUntil: "networkidle" });

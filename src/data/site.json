@@ -25,6 +25,7 @@
       "of": 3
     }
   },
+  "chat": { "origin": "https://chat.bartlettwebsitedesign.online", "client": "bartlett" },
   "pricing": {
     "starter": 750,
     "starterDeposit": 375,
