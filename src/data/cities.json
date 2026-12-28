@@ -59,8 +59,8 @@
           "Yes. The site lists the parts of Memphis you work in and can show them on a map. I ask which ones you want calls from first, and leave out the ones you don't serve."
         ],
         [
-          "How much does a website cost for a Memphis small business?",
-          "A one-page site is {{STARTER_TEXT}}. A five-page site is $1,495 one-time, with free hosting. You pay after you approve the draft."
+          "Can you meet in person?",
+          "Yes. I'm in Bartlett and happy to stop by your business. Calling or texting works just as well."
         ],
         [
           "I already have a website. Can you replace it?",
@@ -146,7 +146,7 @@
         "body": "The Bright Smile demo shows a made-up dental office. When the front desk is busy and a call goes unanswered, the caller gets a text within a minute, is offered open times and can book, and the staff see a summary. It's built for any appointment-based office, including clinics, salons and studios.",
         "link": [
           "/dental/",
-          "See missed-call text-back for dental offices"
+          "See the booking agent for dental offices"
         ],
         "also": [
           "linen-and-lark-salon",
@@ -299,8 +299,8 @@
           "Set up for local search, with your service area spelled out clearly."
         ],
         [
-          "Your service area, spelled out",
-          "The towns you cover, listed where customers will see them first."
+          "One tap to call",
+          "Your phone number stays easy to reach, so a customer can call without hunting for it."
         ],
         [
           "One person, start to finish",
@@ -347,7 +347,7 @@
         ],
         [
           "Highway 64",
-          "Crews that run between Lakeland, Arlington and Bartlett get a list of the towns they cover, with a call button beside it."
+          "Crews that run between Lakeland and Bartlett get a list of the towns they cover, with a call button beside it."
         ]
       ]
     }

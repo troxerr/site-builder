@@ -7,7 +7,7 @@
     "alt": "Summit Roofing demo homepage with an orange Get Free Estimate button beside a house photo",
     "name": "Summit Roofing Co.",
     "type": "Roofing · Bartlett (sample business)",
-    "what": "Shows a ballpark roof price with a live slider, then books a free inspection.",
+    "what": "Shows a ballpark roof price with a live slider, then takes inspection requests.",
     "chips": [
       "Sample",
       "Price estimator"
@@ -27,7 +27,7 @@
       "key": "summit",
       "name": "Summit Roofing Co.",
       "type": "Roofing &middot; Bartlett (sample business)",
-      "what": "Shows a ballpark roof price with a live slider, then books a free inspection.",
+      "what": "Shows a ballpark roof price with a live slider, then takes inspection requests.",
       "chip": "Sample"
     }
   },
@@ -48,14 +48,14 @@
       "key": "linen",
       "name": "Linen &amp; Lark Salon",
       "type": "Hair salon · Sample business",
-      "what": "Shows every price and stylist up front, then books appointments without phone tag.",
+      "what": "Shows every price and stylist up front, then takes appointment requests without phone tag.",
       "chip": "Sample"
     },
     "home": {
       "name": "Linen &amp; Lark Salon",
       "type": "Hair salon · Sample business",
       "alt": "Linen &amp; Lark sample salon homepage with an open or closed badge, Request an appointment button and a price callout",
-      "outcome": "Shows every price and stylist up front, then books appointments without phone tag.",
+      "outcome": "Shows every price and stylist up front, then takes appointment requests without phone tag.",
       "built": "Live open or closed status and &ldquo;book with this stylist&rdquo; buttons",
       "chip": "Sample",
       "order": 2
