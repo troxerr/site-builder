@@ -38,6 +38,8 @@
 .studio-site .hero-offer:hover{background:#e3e8e8}
 .studio-site .hero-offer b{display:block;color:#142536;font-size:15px;font-weight:600}
 .studio-site .hero-offer u{color:#20384c;font-weight:600;white-space:nowrap}
+/* Shown once the chat has loaded, so it never leads nowhere */
+html:not([data-chat-ready]) .chat-try{display:none}
 .studio-site .hero-offer-price{color:#2451b1;font-size:28px;font-weight:600;letter-spacing:-.04em}
 .studio-site .hero-aside{border-top:3px solid #234d9e;align-self:center}
 .studio-site .draft-panel{margin-top:0;border:none;border-radius:0;padding:24px 0;background:none;display:block}

@@ -1,12 +1,13 @@
 // What actually ships: development files stay out, nothing exceeds the host's limits, and pages stay light.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { deployFilter, ROOT } from "../tools/serve.mjs";
 import { FIRST_PARTY } from "../tools/lib/pages.mjs";
 import { read, count } from "./helpers.mjs";
 
+const CHAT = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8")).chat.origin;
 const shipped = [];
 const keep = deployFilter();
 (function walk(dir) {
@@ -44,7 +45,7 @@ for (const page of FIRST_PARTY) {
     const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]);
     for (const attrs of scripts) {
       const src = attrs.match(/src="([^"]+)"/)?.[1];
-      if (src) assert.ok(!/^https?:/.test(src) || src.startsWith("https://static.cloudflareinsights.com/"), `external script ${src}`);
+      if (src) assert.ok(!/^https?:/.test(src) || src.startsWith("https://static.cloudflareinsights.com/") || (page === "/" && src === `${CHAT}/widget.js`), `external script ${src}`);
     }
     assert.equal(count(html, /<script(?![^>]*(?:src=|ld\+json))[^>]*>/g), 0, "inline script (move it to src/js)");
     assert.equal(count(html, /<style\b/g), 0, "inline <style> (CSS lives in assets/css)");

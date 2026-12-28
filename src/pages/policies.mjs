@@ -6,7 +6,7 @@ export const privacy = (c) => c.shell(`
     <div class="mx-auto max-w-3xl">
       <p class="kicker">Legal</p>
       <h1 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Privacy Policy</h1>
-      <p class="mt-3 text-sm text-slate-400">Effective November 15, 2026</p>
+      <p class="mt-3 text-sm text-slate-400">Effective December 27, 2026</p>
       <div class="mt-9 space-y-7 text-sm leading-relaxed text-slate-300">
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Who we are</h2>
@@ -26,8 +26,12 @@ export const privacy = (c) => c.shell(`
   <p class="mt-3">We do not share, sell, rent, or provide your mobile phone number, SMS opt-in data, or messaging consent data to third parties or affiliates for marketing or promotional purposes. Mobile information is used only to deliver the messaging program you requested and to support that conversation.</p>
 </div>
 <div>
+  <h2 class="font-display text-xl font-extrabold text-white">Website chat</h2>
+  <p class="mt-3">The chat on our homepage is an automated assistant, not a person. What you type is sent to our AI provider, Anthropic, which writes the answers and may keep messages for a limited time under its own policies. We do not save chat messages. We keep usage counts, and a scrambled form of your IP address for about a day to limit misuse. Please do not enter sensitive information in the chat.</p>
+</div>
+<div>
   <h2 class="font-display text-xl font-extrabold text-white">Sharing and service providers</h2>
-  <p class="mt-3">We may share information with service providers that help us operate our business, such as our website host, form processor, and SMS provider (Twilio), solely to deliver the services you request. We do not sell personal information. We may disclose information when required by law.</p>
+  <p class="mt-3">We may share information with service providers that help us operate our business, such as our website host, form processor, SMS provider (Twilio), and AI provider for website chat (Anthropic), solely to deliver the services you request. We do not sell personal information. We may disclose information when required by law.</p>
 </div>
 <div>
   <h2 class="font-display text-xl font-extrabold text-white">Retention and security</h2>

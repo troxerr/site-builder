@@ -27,7 +27,7 @@ ${c.top}
       </div>
       <a class="hero-offer" href="#chatbot">
         <span class="hero-offer-price">${money(site.pricing.chatbot)}</span>
-        <span><b>Installed chatbot package</b>A chatbot that answers common questions on your website, set up for you. <u>See the offer</u></span>
+        <span><b>Installed chatbot package</b>A chatbot that answers common questions on your website, set up for you. Then ${money(site.pricing.chatbotMonthly)} a month. <u>See the offer</u></span>
       </a>
       <p class="mt-4 text-sm text-slate-400">Or call or text <a class="link font-semibold text-white" href="tel:+19013210023">(901) 321-0023</a>. It reaches me directly, and I reply ${site.replyTime}.</p>
       </div>
@@ -144,8 +144,8 @@ ${c.founding.banner}
       </div>
 
       <div id="chatbot" class="mt-6 flex flex-col gap-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-7 lg:flex-row lg:items-center lg:justify-between">
-        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Installed chatbot package</p><p class="mt-1 font-display text-xl font-extrabold">Answer common questions on your website.</p><p class="mt-2 text-sm text-slate-400">A chatbot that answers common questions using your business details. I set it up and install it for you. We agree on the scope and any running costs in writing before work starts.</p></div>
-        <div class="shrink-0 lg:text-right"><p class="font-display text-4xl font-extrabold text-white">${money(site.pricing.chatbot)}<span class="ml-1 font-sans text-base font-normal text-slate-400">installed</span></p><a class="btn btn-dark mt-4" href="#contact" data-plan="${attr(chatbotPlan)}">Ask about the chatbot</a></div>
+        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Installed chatbot package</p><p class="mt-1 font-display text-xl font-extrabold">Answer common questions on your website.</p><p class="mt-2 text-sm text-slate-400">A chatbot that answers common questions using your business details. I set it up and install it for you. The monthly price covers hosting, chat use up to a monthly limit and up to 2 answer updates a month. Month to month, cancel any time.</p></div>
+        <div class="shrink-0 lg:text-right"><p class="font-display text-4xl font-extrabold text-white">${money(site.pricing.chatbot)}<span class="ml-1 font-sans text-base font-normal text-slate-400">installed</span></p><p class="mt-1 text-sm font-semibold text-blue-300">+ ${money(site.pricing.chatbotMonthly)} / month</p><div class="mt-4 flex flex-wrap gap-3 lg:justify-end"><a class="btn btn-primary chat-try" href="#contact" data-chat-open>Try the chatbot</a><a class="btn btn-dark" href="#contact" data-plan="${attr(chatbotPlan)}">Ask about the chatbot</a></div></div>
       </div>
 
       <p class="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-slate-400">You pay a website <strong class="text-white">after</strong> you approve your draft. I confirm every price in writing before anything starts.</p>
@@ -206,7 +206,7 @@ ${c.faqItems}
         </ol>
         <ol id="contact-chatbot-steps" class="mt-4 list-decimal space-y-3 pl-5 text-sm text-slate-300" hidden>
           <li>I reply ${site.replyTime} to learn about your website and what customers ask.</li>
-          <li>You get the scope and any running costs in writing before deciding.</li>
+          <li>You get the scope and price in writing before deciding.</li>
           <li>I set up the chatbot and install it on your website.</li>
         </ol>
         <ol id="contact-textback-steps" class="mt-4 list-decimal space-y-3 pl-5 text-sm text-slate-300" hidden>
