@@ -50,20 +50,16 @@
       ],
       "faqs": [
         [
-          "Do you work with businesses all over Memphis?",
-          "Yes. Midtown, East Memphis, Downtown, Whitehaven, Raleigh, Frayser and everywhere in between. Most of the work happens by phone, text and email."
+          "Can one website cover several Memphis neighborhoods?",
+          "Yes. The site lists the parts of Memphis you work in and can show them on a map. I ask which ones you want calls from first, and leave out the ones you don't serve."
         ],
         [
-          "Can my site list the neighborhoods I serve?",
-          "Yes. A service business can list the parts of Memphis it covers and show them on a map. Before I write the page, I ask which areas you actually want calls from."
+          "How much does a website cost for a Memphis small business?",
+          "A one-page site is {{STARTER_TEXT}}. A five-page site is $1,495 one-time, with free hosting. You pay after you approve the draft."
         ],
         [
           "I already have a website. Can you replace it?",
           "Yes. I keep what's working, like your content, photos and web address, and build the free draft as a replacement. Your address doesn't change."
-        ],
-        [
-          "Can you meet in person?",
-          "Yes. I'm in Bartlett, about 20 minutes from most of Memphis, and happy to stop by your business."
         ]
       ],
       "local": "Memphis covers a lot of ground, from Frayser in the north to Whitehaven in the south, and a roofer or plumber may work in ten neighborhoods in a single week. Summer Avenue, Poplar and the rest of the city's main roads are full of businesses that customers compare on a phone. I'm about 20 minutes from most of Memphis and happy to stop by.",
@@ -76,8 +72,26 @@
         "demo": "summit",
         "kicker": "An example for Memphis",
         "title": "Websites for Memphis contractors, plumbers and HVAC",
-        "body": "Summit Roofing is a made-up roofing company I built as a demo. Its site lists the neighborhoods it serves, keeps a call button on screen as you scroll, and has a short estimate request form. If you cover several parts of Memphis, your site would name each one and say which you want calls from."
-      }
+        "body": "Summit Roofing is a made-up roofing company I built as a demo. A slider gives homeowners a ballpark price, a call button stays on screen on a phone, and the estimate form is short. If you cover several parts of Memphis, your site would also name each one you want calls from.",
+        "also": [
+          "cedar-and-hickory-bbq",
+          "Run a restaurant? Try the Cedar &amp; Hickory BBQ demo"
+        ]
+      },
+      "areas": [
+        [
+          "Midtown and Downtown",
+          "Walk-in customers want today's hours, parking and a menu or price list before they leave the house."
+        ],
+        [
+          "East Memphis",
+          "Offices and shops along Poplar get compared side by side, so reviews and booking go near the top."
+        ],
+        [
+          "Raleigh, Frayser and Whitehaven",
+          "If you work in all three, each one gets its own line, so a customer can see that you come to them."
+        ]
+      ]
     },
     "germantown": {
       "name": "Germantown",
@@ -103,23 +117,19 @@
       ],
       "faqs": [
         [
-          "Do you work with Germantown businesses?",
-          "Yes. I'm based in nearby Bartlett and work with businesses across Germantown and the rest of Shelby County."
+          "Can clients book online through Square or Vagaro?",
+          "Yes. If you already use Square, Vagaro, MoeGo or a similar tool, your Book online buttons go straight to it. If you don't, I can add a simple request form."
         ],
         [
-          "Can I take bookings online?",
-          "Yes. If you already use Square, Vagaro, MoeGo or a similar tool, your Book online buttons go straight to it. If not, I can add a simple request form."
+          "How soon can I see a draft for my Germantown business?",
+          "Usually 2 to 3 days after we first talk. Send your business name, services, hours and any photos or logo you have. You see the working draft before you pay anything."
         ],
         [
-          "Will my site work well on phones?",
-          "Every site is built phone-first, with big tap-to-call and booking buttons that stay within reach."
-        ],
-        [
-          "Are there monthly fees?",
-          "No website has a required monthly fee. Starter and Business sites are paid once, with free hosting. The $59–$99/month care plan for Business sites is optional."
+          "Is there a monthly fee?",
+          "No. Every website is paid once and hosting is free. The $59–$99/month care plan for Business sites is optional."
         ]
       ],
-      "local": "Germantown businesses sit along Poplar Avenue, Germantown Parkway and the streets between them, and customers weigh them against each other on a phone before they pick one. The site's first screen should answer hours, prices and how to book.",
+      "local": "Germantown customers weigh local businesses against each other on a phone before they pick one, whether you're on Poplar Avenue, Germantown Road or Wolf River Boulevard. The first screen of your site should answer hours, prices and how to book.",
       "neighbors": [
         "cordova",
         "memphis"
@@ -132,8 +142,26 @@
         "link": [
           "/dental/",
           "See how the booking agent works"
+        ],
+        "also": [
+          "linen-and-lark-salon",
+          "Run a salon or studio? Try the Linen &amp; Lark demo"
         ]
-      }
+      },
+      "areas": [
+        [
+          "Saddle Creek and Poplar Avenue",
+          "You share the street with national chains, so the page leads with what they can't copy: your people, your photos and your prices."
+        ],
+        [
+          "Old Germantown",
+          "Shops and studios near the depot get a map, parking notes and one-tap directions."
+        ],
+        [
+          "Wolf River Boulevard",
+          "Medical offices need new-patient details, insurance notes and a phone number that's easy to find."
+        ]
+      ]
     },
     "cordova": {
       "name": "Cordova",
@@ -159,20 +187,16 @@
       ],
       "faqs": [
         [
-          "Do you work with Cordova businesses?",
-          "Yes. I'm based in Bartlett, just up the road, and work with businesses all over Cordova and east Memphis."
+          "Should my website say Cordova or Memphis?",
+          "It can say both. Most of Cordova is inside Memphis city limits, so I put Cordova in the headline and Memphis in the areas you serve. The address itself should match your Google listing word for word."
         ],
         [
           "Can you set up my Google Business Profile?",
-          "Yes. It's included in the Business plan, and it's one of the biggest things that helps local customers find you."
+          "Yes. It's included in the five-page Business plan, and the account stays in your name. I match the hours, phone number and address to your website."
         ],
         [
           "What do you need from me to start?",
-          "Your business name, services, hours and any photos or logo you have. A Facebook page or Google listing is often enough to start."
-        ],
-        [
-          "What happens if I need changes later?",
-          "Text me. On the care plan, updates like hours, prices and photos are included. Without one, I tell you the price before I do any work."
+          "Your business name, services, hours and any photos or logo you have. A Facebook page or Google listing is often enough. Your free draft is usually ready 2 to 3 days after we talk."
         ]
       ],
       "local": "Cordova stretches along Germantown Parkway, Houston Levee Road and Walnut Grove Road, right next to Bartlett and Germantown. Plenty of businesses share each of those corridors, so the details that set you apart, like hours, prices and reviews, need to be easy to find.",
@@ -182,11 +206,29 @@
         "memphis"
       ],
       "example": {
-        "demo": "cedar",
+        "demo": "linen",
         "kicker": "An example for Cordova",
-        "title": "A restaurant that wants to be found nearby",
-        "body": "Cedar &amp; Hickory BBQ is a made-up restaurant I designed as a demo. Today's hours sit at the top, the menu is plain text a phone can read, and there's a catering request form. A Cordova restaurant would also get a Google Business Profile set up to match, since that's where most nearby searches start."
-      }
+        "title": "A salon that shows its prices first",
+        "body": "Linen &amp; Lark is a made-up hair studio, set just off Germantown Parkway. Every service has a price and a time, each stylist has a booking button, and the top of the page shows whether it's open. The same layout suits a Cordova spa, groomer or clinic.",
+        "also": [
+          "cedar-and-hickory-bbq",
+          "Run a restaurant? Try the Cedar &amp; Hickory BBQ demo"
+        ]
+      },
+      "areas": [
+        [
+          "Germantown Parkway",
+          "Shoppers pass a lot of choices in one drive, so prices, hours and a map go on the first screen."
+        ],
+        [
+          "Macon Road and Houston Levee Road",
+          "If you serve homes off these roads, the site names them, so people know you'll come out."
+        ],
+        [
+          "Walnut Grove Road",
+          "Customers driving in from East Memphis get one-tap directions and your closing time before they set out."
+        ]
+      ]
     },
     "arlington": {
       "name": "Arlington",
@@ -245,7 +287,7 @@
       "localTitle": "Web design for Lakeland, TN businesses",
       "priceTitle": "What a Lakeland website costs",
       "h1": "Lakeland web design, with a free draft <span class=\"hl\">before you pay.</span>",
-      "lede": "Lakeland customers search for services from home, often on their phones. I build fast websites that show up for those searches and make it easy to call, book or request a quote, from a one-person studio in nearby Bartlett.",
+      "lede": "Lakeland customers search for services from home, often on their phones. I build fast websites that are set up for those searches and make it easy to call, book or request a quote, from a one-person studio in nearby Bartlett.",
       "points": [
         [
           "Built for &ldquo;near me&rdquo; searches",
@@ -262,20 +304,16 @@
       ],
       "faqs": [
         [
-          "Do you work with Lakeland businesses?",
-          "Yes. I'm based in nearby Bartlett and work with businesses across Lakeland, Arlington and the rest of the area."
+          "My mailing address says Arlington. Can my website say Lakeland?",
+          "Yes. Lakeland and Arlington share ZIP code 38002, so the two names are easy to mix up. The page can say you're in Lakeland, while the address matches your Google listing exactly."
         ],
         [
           "I serve customers at their homes. Can my site show where I go?",
-          "Yes. Service-area businesses get a clear list or map of where they travel, and I can add a ZIP code checker so customers see right away whether you cover them."
+          "Yes. Your site gets a clear list or map of where you travel. I can also add a ZIP code checker, so customers see right away whether you cover them."
         ],
         [
           "How long does it take?",
-          "Your free draft is usually ready in 2 to 3 days, and most sites go live in about a week."
-        ],
-        [
-          "How fast will I hear back?",
-          "{{REPLY}}. Call or text (901) 321-0023 and you reach me directly."
+          "Your free draft is usually ready 2 to 3 days after we first talk, and most sites go live in about a week. The biggest factor is how quickly we can confirm your hours, services and photos."
         ]
       ],
       "local": "Lakeland sits along I-40 east of Bartlett. A business based here often serves customers in several towns along the interstate, so the site has to say clearly where you work and make it one tap to call.",
@@ -284,11 +322,29 @@
         "arlington"
       ],
       "example": {
-        "demo": "summit",
+        "demo": "cedar",
         "kicker": "An example for Lakeland",
-        "title": "Websites for companies that drive to the customer",
-        "body": "A service-area business has to answer one question fast: do you come to me? The Summit Roofing demo, a made-up company, lists its service area up front and keeps a call button on screen. For a Lakeland business I'd also add a ZIP code check, so a customer learns right away whether you cover their address."
-      }
+        "title": "A restaurant drivers can find from the interstate",
+        "body": "Cedar &amp; Hickory BBQ is a made-up restaurant I built as a demo. It shows whether the kitchen is open right now, lists the full menu with prices, and has a catering request form. A Lakeland restaurant or shop near Canada Road would get the same quick answers.",
+        "also": [
+          "summit-roofing",
+          "Drive to your customers? Try the Summit Roofing demo"
+        ]
+      },
+      "areas": [
+        [
+          "Canada Road and I-40",
+          "Drivers near the exit decide in a minute, so hours, the menu and directions come first."
+        ],
+        [
+          "Highway 70",
+          "Opening in one of the new developments? Your site can be live before your doors open."
+        ],
+        [
+          "Highway 64",
+          "Crews that run between Lakeland, Arlington and Bartlett get a list of the towns they cover, with a call button beside it."
+        ]
+      ]
     }
   }
 }
