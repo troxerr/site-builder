@@ -6,19 +6,26 @@ const P = site.pricing;
 const esc = (s) => s.replace(/&(?!(?:[a-z]+|#\d+|#x[0-9a-f]+);)/gi, "&amp;").replace(/"/g, "&quot;");
 const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`;
 const area = (name) => ({ "@type": "City", name: `${name}, TN` });
-const provider = { "@type": "ProfessionalService", name: site.name, url: `${SITE_URL}/`, telephone: site.phone.e164 };
+const areasServed = () => areas.map(([, n]) => area(n));
+// The business is described once, on the homepage. Every other page points at it by this @id.
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const provider = { "@type": "ProfessionalService", "@id": BUSINESS_ID, name: site.name, url: `${SITE_URL}/`, telephone: site.phone.e164 };
 const address = { "@type": "PostalAddress", addressLocality: "Bartlett", addressRegion: "TN", addressCountry: "US" };
 const offer = (name, price, description) => ({ "@type": "Offer", name, price: String(price), priceCurrency: "USD", ...(description ? { description } : {}) });
+
+/** A price charged every month (unitCode MON), and a one-time price beside it. */
+const monthly = (price, name = "Monthly price") => ({ "@type": "UnitPriceSpecification", name, price: String(price), priceCurrency: "USD", unitCode: "MON" });
+const oneTime = (price, name = "One-time setup") => ({ "@type": "UnitPriceSpecification", name, price: String(price), priceCurrency: "USD" });
 
 export const structuredData = {
   home: () => [
     {
-      "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: `${SITE_URL}/`,
+      "@context": "https://schema.org", "@type": "ProfessionalService", "@id": BUSINESS_ID, name: site.name, url: `${SITE_URL}/`,
       logo: `${SITE_URL}/assets/logo-mark-512.png`, image: `${SITE_URL}/assets/og-image.png`,
       telephone: site.phone.e164, email: site.email,
       description: "Website design and missed-call text-back for small businesses and contractors in Bartlett, Memphis and the Mid-South. See a free draft before you pay.",
       founder: { "@type": "Person", name: "Austin" }, priceRange: `${money(P.care)}–${money(P.businessPro)}`,
-      areaServed: areas.map(([, n]) => `${n}, TN`),
+      areaServed: areasServed(),
       address,
       makesOffer: [
         offer("Starter website", starterPrice(), "One-page website, paid once after you approve your draft. Hosting included, no monthly fee."), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro), offer("Care plan", P.care, `Optional, ${careRange()} per month depending on site and update needs`),
@@ -31,24 +38,29 @@ export const structuredData = {
     faqJsonLd(homeFaqEntries()),
   ],
   faq: () => [faqJsonLd(faqEntries())],
-  dental: () => [{
+  dental: (faqs) => [{
     "@context": "https://schema.org", "@type": "Service", name: "Missed-call booking agent for dental offices",
     serviceType: "Missed-call text-back and appointment booking", url: `${SITE_URL}/dental/`, provider,
-    areaServed: areas.map(([, n]) => `${n}, TN`), audience: { "@type": "BusinessAudience", name: "Dental offices" },
-    offers: offer("Missed-call booking agent", P.agent.setup, `One-time setup, then ${money(P.agent.monthly)} per month. No long-term contract.`),
+    areaServed: areasServed(), audience: { "@type": "BusinessAudience", name: "Dental offices" },
+    offers: { "@type": "Offer", name: "Missed-call booking agent", priceSpecification: [oneTime(P.agent.setup), monthly(P.agent.monthly)], description: `${money(P.agent.setup)} one-time setup, then ${money(P.agent.monthly)} per month. No long-term contract.` },
+  }, faqJsonLd(faqs)],
+  textBack: () => [{
+    "@context": "https://schema.org", "@type": "Service", name: "Missed-call text-back for local businesses",
+    serviceType: "Missed-call text-back", url: `${SITE_URL}/text-back/`, provider, areaServed: areasServed(),
+    offers: { "@type": "Offer", name: "Missed-call text-back", priceSpecification: [oneTime(P.textbackSetup), monthly(P.textback)], description: `${money(P.textbackSetup)} one-time setup, then ${money(P.textback)} per month. Month to month.` },
   }],
   intake: (faqs) => [{
     "@context": "https://schema.org", "@type": "Service", name: "After-hours call intake assistant for bail bond offices",
     serviceType: "AI call answering and lead intake", url: `${SITE_URL}/bail-bonds/`, provider,
-    areaServed: areas.map(([, n]) => `${n}, TN`), audience: { "@type": "BusinessAudience", name: "Bail bond offices" },
-    offers: { "@type": "Offer", price: String(intake.price()), priceCurrency: "USD", description: `Per month after a ${intake.trialDays}-day free trial. No contract.` },
+    areaServed: areasServed(), audience: { "@type": "BusinessAudience", name: "Bail bond offices" },
+    offers: { "@type": "Offer", priceSpecification: monthly(intake.price()), description: `Per month after a ${intake.trialDays}-day free trial. No contract.` },
   }, faqJsonLd(faqs)],
   city: (slug, city, faqs) => [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: `Website design in ${city.name}`, item: `${SITE_URL}/${slug}/` }] },
-    { "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: `${SITE_URL}/`, telephone: site.phone.e164, email: site.email,
-      priceRange: `${money(P.care)}–${money(P.businessPro)}`, address, areaServed: area(city.name) },
+    { "@context": "https://schema.org", "@type": "Service", name: `Website design in ${city.name}, TN`, serviceType: "Website design",
+      url: `${SITE_URL}/${slug}/`, provider, areaServed: area(city.name) },
     faqJsonLd(faqs),
   ],
 };

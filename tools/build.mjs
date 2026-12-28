@@ -18,7 +18,7 @@ const src = (...p) => join(ROOT, "src", ...p);
 const ui = await import(pathToFileURL(src("lib/ui.mjs")));
 const { head, structuredData, SITE_URL } = await import(pathToFileURL(src("lib/head.mjs")));
 const { default: home } = await import(pathToFileURL(src("pages/home.mjs")));
-const { default: dental } = await import(pathToFileURL(src("pages/dental.mjs")));
+const { default: dental, dentalFaqs } = await import(pathToFileURL(src("pages/dental.mjs")));
 const { default: bailBonds, intakeFaqs, homeCard: intakeCard } = await import(pathToFileURL(src("pages/bail-bonds.mjs")));
 const { default: city, cityFaqs } = await import(pathToFileURL(src("pages/city.mjs")));
 const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")));
@@ -79,7 +79,7 @@ const defs = [
     description: `Your dental office misses a call. The caller gets a text within a minute and can book an open time. ${money(site.pricing.agent.setup)} setup, then ${money(site.pricing.agent.monthly)} a month.`,
     ogTitle: "Missed calls, booked · for dental offices",
     ogDescription: "Missed calls get a text back within a minute and are booked into your schedule. Anything urgent goes straight to your team.",
-    ogImage: "/assets/og-dental.png", ld: structuredData.dental() },
+    ogImage: "/assets/og-dental.png", ld: structuredData.dental(dentalFaqs()) },
   { path: "/bail-bonds/", out: "bail-bonds/index.html", js: "bail-bonds", barFile: "bail-bonds-mobile-bar.html", indexable: true, render: bailBonds,
     title: "Answering Service for Bail Bond Offices | 14-Day Free Trial",
     description: `An AI assistant answers after-hours calls for Memphis-area bail bond offices and texts you the lead. Free for ${ui.intake.trialDays} days, then ${money(ui.intake.price())} a month.`,
@@ -89,7 +89,7 @@ const defs = [
   { path: "/demos/", out: "demos/index.html", js: "demos", indexable: true, render: demosPage,
     title: "Live Website Demos to Try | Bartlett Website Design",
     description: "Try sample websites for a roofer, a salon, a restaurant and a dental office. Like what you see? Get a free working draft of yours before you pay." },
-  { path: "/text-back/", out: "text-back/index.html", js: "text-back", indexable: true, render: textBack,
+  { path: "/text-back/", out: "text-back/index.html", js: "text-back", indexable: true, render: textBack, ld: structuredData.textBack(),
     title: "Missed-Call Text-Back | Bartlett Website Design",
     description: `When you can't answer, your caller gets a text and their reply goes to your team. ${money(site.pricing.textbackSetup)} setup, then ${money(site.pricing.textback)}/month, month to month.`,
     ogTitle: "Missed-call text-back · Bartlett Website Design", ogDescription: "Missed callers get a text back and their replies reach your team. Month to month, no long-term contract." },

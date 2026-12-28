@@ -1,6 +1,7 @@
 [
   {
     "id": "summit-roofing",
+    "linkText": "Roofing website demo",
     "href": "summit-roofing/",
     "thumb": "demo-summit-roofing",
     "alt": "Summit Roofing demo homepage with an orange Get Free Estimate button beside a house photo",
@@ -32,6 +33,7 @@
   },
   {
     "id": "linen-and-lark-salon",
+    "linkText": "Hair salon website demo",
     "href": "linen-and-lark-salon/",
     "thumb": "demo-linen-and-lark-salon",
     "alt": "Linen &amp; Lark sample salon homepage with an open or closed badge, Request an appointment button and price callout",
@@ -63,6 +65,7 @@
   },
   {
     "id": "cedar-and-hickory-bbq",
+    "linkText": "Restaurant website demo",
     "href": "cedar-and-hickory-bbq/",
     "thumb": "demo-cedar-and-hickory-bbq",
     "alt": "Cedar &amp; Hickory BBQ sample restaurant homepage",
@@ -94,6 +97,7 @@
   },
   {
     "id": "missed-call-booking-agent",
+    "linkText": "Dental booking agent demo",
     "href": "missed-call-booking-agent/",
     "thumb": "demo-missed-call-booking-agent",
     "alt": "Missed-call booking agent demo: a text conversation on a phone, a seven-step behind-the-scenes checklist and a calendar with Thursday 8 AM booked",
@@ -125,6 +129,7 @@
   },
   {
     "id": "castle-above-clouds",
+    "linkText": "Interactive 3D website demo",
     "href": "castle-above-clouds/",
     "thumb": "demo-castle-above-clouds",
     "alt": "Castle Above Clouds interactive 3D scene of a castle on a floating island",

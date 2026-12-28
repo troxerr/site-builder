@@ -24,7 +24,7 @@ function simple(c, { pill = "", h1, lede, steps = [], buttons, after = "" }) {
 export const notFound = (c) => simple(c, {
   h1: '<span class="block font-display text-7xl text-blue-400 sm:text-8xl" aria-hidden="true">404</span>That page isn\'t here.',
   lede: "The link may be old or mistyped. Here's where most people are headed:",
-  buttons: `<a class="btn btn-primary" href="/#contact">Get my free draft${ic("arrow")}</a><a class="btn btn-dark" href="/demos/">See live demos</a><a class="btn btn-dark" href="/">Home</a>`,
+  buttons: `<a class="btn btn-primary" href="/#contact">Get my free draft${ic("arrow")}</a><a class="btn btn-dark" href="/demos/">See website demos</a><a class="btn btn-dark" href="/">Home</a>`,
   after: `<p class="mt-6 text-sm text-slate-400">Or call or text <a class="link" href="${TEL}">${PHONE}</a>.</p>`,
 });
 
@@ -33,7 +33,7 @@ export const thanks = (c) => simple(c, {
   steps: [[`I reply ${site.replyTime}`, "By text or email, with a couple of quick questions about your business."],
     ["You get a link to your draft in 2&ndash;3 days", "A real, working site you can open on your phone and share."],
     ["You decide", "Love it, and we agree on a price before you pay. If not, you owe nothing."]],
-  buttons: `<a class="btn btn-primary" href="${TEL}">${ic("phone")}Call or text ${PHONE}</a><a class="btn btn-dark" href="/demos/">Browse live demos</a>`,
+  buttons: `<a class="btn btn-primary" href="${TEL}">${ic("phone")}Call or text ${PHONE}</a><a class="btn btn-dark" href="/demos/">Browse website demos</a>`,
 });
 
 export const thanksAgent = (c) => simple(c, {

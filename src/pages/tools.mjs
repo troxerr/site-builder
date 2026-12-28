@@ -80,7 +80,7 @@ ${CHECKLIST.map(([title, text], i) => `          <label class="flex cursor-point
         </div>
       </form>`,
 next("See what a new site could look like", `I'll build a free working draft for your business before you pay. I reply ${site.replyTime}.`,
-  '<a class="btn btn-primary" href="/#contact">Get my free draft</a><a class="btn btn-dark" href="/demos/">See demo sites</a>'));
+  '<a class="btn btn-primary" href="/#contact">Get my free draft</a><a class="btn btn-dark" href="/demos/">See website demos</a>'));
 
 const select = (id, name, { label, options }) => `<label class="field" for="${id}">${label}<select id="${id}" name="${name}">${options.map(([v, text]) => `<option value="${v}">${text}</option>`).join("")}</select></label>`;
 const tradeForm = ([key, t], i) => `          <form class="space-y-7" data-trade="${key}" aria-label="${t.label} estimate"${i ? " hidden" : ""}>
