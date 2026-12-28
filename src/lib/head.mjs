@@ -43,6 +43,16 @@ export const structuredData = {
     areaServed: areas.map(([, n]) => `${n}, TN`), audience: { "@type": "BusinessAudience", name: "Bail bond offices" },
     offers: { "@type": "Offer", price: String(intake.price()), priceCurrency: "USD", description: `Per month after a ${intake.trialDays}-day free trial. No contract.` },
   }, faqJsonLd(faqs)],
+  roofing: (faqs) => [
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Roofing companies", item: `${SITE_URL}/roofing/` }] },
+    { "@context": "https://schema.org", "@type": "Service", name: "Website design for roofing companies",
+      serviceType: "Website design", url: `${SITE_URL}/roofing/`, provider,
+      areaServed: areas.map(([, n]) => `${n}, TN`), audience: { "@type": "BusinessAudience", name: "Roofing companies" },
+      offers: [offer("Starter website", starterPrice(), "One-page website, paid once after you approve your draft. Hosting included, no monthly fee."), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro)] },
+    faqJsonLd(faqs),
+  ],
   city: (slug, city, faqs) => [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },

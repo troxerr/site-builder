@@ -159,6 +159,7 @@ ${DEMO_CATEGORIES.filter(([k]) => demos.some((d) => d.category === k)).map(([k, 
       <p id="demo-count" class="sr-only" role="status" aria-live="polite"></p>
       <ul class="demo-list grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 ${demos.map(demoPageCard).join("")}      </ul>
+      <p class="mt-8 text-slate-300">Run a roofing company? <a class="link font-semibold" href="/roofing/">See what I build for roofers</a>.</p>
       <div class="mt-14 flex flex-col gap-6 rounded-3xl border border-blue-900/50 bg-gradient-to-r from-blue-950/50 via-slate-900 to-slate-900 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
         <div><h2 class="font-display text-2xl font-extrabold sm:text-3xl">Want a free working draft of yours?</h2><p class="mt-2 text-slate-300">Tell me about your business and I'll build a free working draft. You only pay if you love it.</p>${c.foundingNote("mt-4")}</div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row"><a class="btn btn-primary" href="/#contact">Get my free draft</a><a class="btn btn-dark" href="${TEL}">${ic("phone")}${PHONE}</a></div>
