@@ -1,4 +1,4 @@
-import { site, careRange, attr, money, agentPlan, intake, intakeActive } from "../lib/ui.mjs";
+import { site, careRange, attr, money, agentPlan, chatbotPlan, intake, intakeActive } from "../lib/ui.mjs";
 
 export const textBackPlan = `Missed-call text-back (${money(site.pricing.textback)}/mo + ${money(site.pricing.textbackSetup)} setup)`;
 export const textBackTerms = "Setup is due before I start, and refunded if carrier registration can't be approved. First 7 days free once texting is live.";
@@ -98,7 +98,7 @@ ${c.demoPool}
       <div class="mx-auto max-w-3xl text-center">
         <p class="kicker">Pricing</p>
         <h2 id="pricing-title" class="h2">Clear prices. No long-term contracts.</h2>
-        <p class="mt-4 text-lg text-slate-400">Pick a website. Add missed-call text-back if you want it.</p>
+        <p class="mt-4 text-lg text-slate-400">Pick a website. Add missed-call text-back or a chatbot if you want it.</p>
       </div>
 
 ${c.founding.banner}
@@ -133,10 +133,15 @@ ${c.founding.banner}
 
       <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300"><strong class="text-white">Which costs less?</strong> The one-page site is ${money(site.pricing.starter)} plus ${money(site.pricing.starterMonthly)} a month, about <strong class="text-white">${money(site.pricing.starter + site.pricing.starterMonthly * 23)} over two years</strong> (first month free). Business is <strong class="text-white">${money(site.pricing.business)} once</strong>, with hosting free and only the domain to renew (about $10 to $12 a year). If you expect to want more pages, start with Business.</p>
 
-      <h3 class="mt-14 font-display text-xl font-extrabold">Add-on <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">Works with any site, month to month, cancel any time</span></h3>
+      <h3 class="mt-14 font-display text-xl font-extrabold">Add-ons <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">Optional extras for your business</span></h3>
       <div class="mt-5 flex flex-col gap-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-7 lg:flex-row lg:items-center lg:justify-between">
-        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Missed-call text-back</p><p class="mt-1 font-display text-xl font-extrabold">Follow up on the calls you can't answer.</p><p class="mt-2 text-sm text-slate-400">Eligible missed callers get a text, and their replies go straight to your team. ${textBackTerms} <a class="link" href="/text-back/">How it works</a></p></div>
+        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Missed-call text-back</p><p class="mt-1 font-display text-xl font-extrabold">Follow up on the calls you can't answer.</p><p class="mt-2 text-sm text-slate-400">Eligible missed callers get a text, and their replies go straight to your team. Works with any site, month to month, cancel any time. ${textBackTerms} <a class="link" href="/text-back/">How it works</a></p></div>
         <div class="shrink-0 lg:text-right"><p class="font-display text-4xl font-extrabold text-white">${money(site.pricing.textback)}<span class="ml-1 font-sans text-base font-normal text-slate-400">/ month</span></p><p class="mt-1 text-sm font-semibold text-blue-300">+ ${money(site.pricing.textbackSetup)} one-time setup</p><a class="btn btn-dark mt-4" href="#contact" data-plan="${attr(textBackPlan)}">Request a text-back demo</a></div>
+      </div>
+
+      <div id="chatbot" class="mt-6 flex flex-col gap-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-7 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Installed chatbot package</p><p class="mt-1 font-display text-xl font-extrabold">Answer common questions on your website.</p><p class="mt-2 text-sm text-slate-400">A chatbot that answers common questions using your business details. I set it up and install it for you. We agree on the scope and any running costs in writing before work starts.</p></div>
+        <div class="shrink-0 lg:text-right"><p class="font-display text-4xl font-extrabold text-white">${money(site.pricing.chatbot)}<span class="ml-1 font-sans text-base font-normal text-slate-400">installed</span></p><a class="btn btn-dark mt-4" href="#contact" data-plan="${attr(chatbotPlan)}">Ask about the chatbot</a></div>
       </div>
 
       <p class="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-slate-400">You pay a website <strong class="text-white">after</strong> you approve your draft. I confirm every price in writing before anything starts.</p>
@@ -194,6 +199,11 @@ ${c.faqItems}
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">1</span><span><b class="block text-white">I reply ${site.replyTime}</b>By text or email, with a couple of quick questions.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">2</span><span><b class="block text-white">You get a link to your draft in 2&ndash;3 days</b>A real, working site you can open on your phone and share.</span></li>
           <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue-600 font-display text-xs font-extrabold">3</span><span><b class="block text-white">You decide</b>Love it, and we agree on a price before you pay. If not, you owe nothing.</span></li>
+        </ol>
+        <ol id="contact-chatbot-steps" class="mt-4 list-decimal space-y-3 pl-5 text-sm text-slate-300" hidden>
+          <li>I reply ${site.replyTime} to learn about your website and what customers ask.</li>
+          <li>You get the scope and any running costs in writing before deciding.</li>
+          <li>I set up the chatbot and install it on your website.</li>
         </ol>
         <ol id="contact-textback-steps" class="mt-4 list-decimal space-y-3 pl-5 text-sm text-slate-300" hidden>
           <li>I reply ${site.replyTime} to learn how your calls are handled.</li>

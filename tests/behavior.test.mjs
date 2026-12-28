@@ -96,6 +96,21 @@ test("homepage form: the text-back plan is labelled in the email subject", async
   await page.context().close();
 });
 
+test("homepage form: the chatbot plan gets its own wording and email subject", async () => {
+  const { page, sent } = await pageWithForm();
+  await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  await page.locator('a[data-plan^="Installed chatbot"]').click();
+  assert.equal(await page.locator("#contact-form-title").textContent(), "Ask about the chatbot");
+  assert.equal(await page.locator("#contact-website-steps").isVisible(), false);
+  assert.equal(await page.locator("#contact-textback-steps").isVisible(), false);
+  assert.equal(await page.locator("#contact-chatbot-steps").isVisible(), true);
+  await fillAndSend(page);
+  await page.waitForURL(/\/thanks\/$/);
+  assert.match(sent[0].subject, /^Chatbot inquiry: Test Shop/);
+  assert.match(sent[0].plan, /\$229/);
+  await page.context().close();
+});
+
 test("homepage text-back preview switches industries on mobile", async () => {
   const { page, sent } = await pageWithForm({ width: 375 });
   await page.goto(env.site.url + "/text-back/", { waitUntil: "networkidle" });

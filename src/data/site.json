@@ -33,6 +33,7 @@
     "care": 59,
     "textback": 97,
     "textbackSetup": 497,
+    "chatbot": 229,
     "agent": {
       "setup": 1500,
       "monthly": 1000

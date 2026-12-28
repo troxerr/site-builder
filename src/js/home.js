@@ -12,20 +12,23 @@ const contactKicker = document.getElementById("contact-kicker");
 const contactIntro = document.getElementById("contact-intro");
 const websiteSteps = document.getElementById("contact-website-steps");
 const textbackSteps = document.getElementById("contact-textback-steps");
+const chatbotSteps = document.getElementById("contact-chatbot-steps");
 const submit = plan.form.querySelector('button[type="submit"]');
 const websiteIntro = contactIntro.textContent;
 
 function updateInquiry() {
   const textback = plan.value.startsWith("Missed-call text-back");
   const booking = plan.value.startsWith("Missed-call booking agent");
+  const chatbot = plan.value.startsWith("Installed chatbot");
   const phoneService = textback || booking;
   const service = booking ? "booking agent" : "text-back";
-  contactKicker.textContent = phoneService ? "Phone workflow" : "Website design";
-  contactTitle.textContent = phoneService ? `See how ${service} would work for you.` : "Get your free working draft.";
-  contactIntro.textContent = phoneService ? "Tell me how your business handles calls today. I’ll show you a realistic example and check what would work with your setup." : websiteIntro;
-  formTitle.textContent = phoneService ? `Request a ${service} demo` : "Request my free draft";
-  if (!submit.disabled) submit.textContent = phoneService ? `Request my ${service} demo` : "Get my free draft";
-  websiteSteps.hidden = phoneService;
+  contactKicker.textContent = chatbot ? "Website chatbot" : phoneService ? "Phone workflow" : "Website design";
+  contactTitle.textContent = chatbot ? "Get a chatbot installed on your website." : phoneService ? `See how ${service} would work for you.` : "Get your free working draft.";
+  contactIntro.textContent = chatbot ? "Tell me about your website and the questions customers ask most. I’ll confirm what the chatbot will cover before you commit." : phoneService ? "Tell me how your business handles calls today. I’ll show you a realistic example and check what would work with your setup." : websiteIntro;
+  formTitle.textContent = chatbot ? "Ask about the chatbot" : phoneService ? `Request a ${service} demo` : "Request my free draft";
+  if (!submit.disabled) submit.textContent = chatbot ? "Ask about the chatbot" : phoneService ? `Request my ${service} demo` : "Get my free draft";
+  websiteSteps.hidden = phoneService || chatbot;
+  chatbotSteps.hidden = !chatbot;
   textbackSteps.hidden = !phoneService;
 }
 
@@ -81,7 +84,7 @@ leadForm({
   success: "Got it, thanks! I'll reply " + __REPLY__ + " with a couple of quick questions. Nothing to pay unless you love your draft.",
   subject: (f) => {
     const p = f.plan.value;
-    return (p.startsWith("Missed-call booking agent") ? "Booking agent inquiry: " : p.includes("text-back") ? "Text-back inquiry: " : "Free draft request: ") + f.business.value + " (" + p + ")";
+    return (p.startsWith("Missed-call booking agent") ? "Booking agent inquiry: " : p.includes("text-back") ? "Text-back inquiry: " : p.startsWith("Installed chatbot") ? "Chatbot inquiry: " : "Free draft request: ") + f.business.value + " (" + p + ")";
   },
   redirect: (f) => (f.plan.value.startsWith("Missed-call booking agent") ? "/thanks/booking-agent/" : "/thanks/"),
 });
