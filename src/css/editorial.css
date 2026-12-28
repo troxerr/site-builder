@@ -34,6 +34,11 @@
 .studio-site .hero-copy .btn-dark:hover{background:#e3e8e8}
 .studio-site .hero-copy>p:last-child{font-size:12px;color:#526575;max-width:510px;line-height:1.8}
 .studio-site .hero-copy .link{color:#20384c}
+.studio-site .hero-offer{display:flex;align-items:center;gap:18px;max-width:580px;margin-top:22px;padding:14px 18px;border:1px solid #aab8c1;border-left:3px solid #315fd1;border-radius:5px;background:#fff;color:#4d5f6f;font-size:14px;line-height:1.5;text-align:left;transition:background-color .15s}
+.studio-site .hero-offer:hover{background:#e3e8e8}
+.studio-site .hero-offer b{display:block;color:#142536;font-size:15px;font-weight:600}
+.studio-site .hero-offer u{color:#20384c;font-weight:600;white-space:nowrap}
+.studio-site .hero-offer-price{color:#2451b1;font-size:28px;font-weight:600;letter-spacing:-.04em}
 .studio-site .hero-aside{border-top:3px solid #234d9e;align-self:center}
 .studio-site .draft-panel{margin-top:0;border:none;border-radius:0;padding:24px 0;background:none;display:block}
 .studio-site .draft-panel>span{display:none}
