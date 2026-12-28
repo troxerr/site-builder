@@ -101,7 +101,8 @@ ${c.demoPool}
     <div class="mx-auto max-w-6xl">
       <div class="mx-auto max-w-3xl text-center">
         <p class="kicker">Pricing</p>
-        <h2 id="pricing-title" class="h2">Small business website prices. No long-term contracts.</h2>
+        <h2 id="pricing-title" class="h2">How much does a small business website cost in Bartlett, TN?</h2>
+        <p class="mt-4 text-lg leading-relaxed text-slate-300">At Bartlett Website Design, a one-page Starter website is ${money(site.pricing.starter)} and a five-page Business website is ${money(site.pricing.business)}, both paid once with hosting included. ${foundingActive() ? `The first ${site.founding.of} clients pay ${money(starterPrice())} for Starter or ${money(site.pricing.business - site.founding.discount)} for Business. ` : ""}You see a free working draft in 2–3 days and pay only after you approve it.</p>
         <p class="mt-4 text-lg text-slate-400">Pick a website. Add missed-call text-back or a chatbot if you want it.</p>
       </div>
 

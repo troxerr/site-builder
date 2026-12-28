@@ -20,7 +20,7 @@ for (const spots of [3, 1]) {
     assert.ok(pages["/"].includes("<option>Business ($1,395 founding price)</option>"));
     assert.ok(pages["/"].includes("from $200,") && pages["/"].includes('"price":"200"') && pages["/memphis/"].includes("from $200."), "Starter founding price in the search text and data");
     assert.ok(pages["/demos/"].includes("Founding-client deal"));
-    for (const c of CITY) { assert.ok(pages[c].includes(label), c); assert.ok(pages[c].includes("<s class="), `${c} shows the struck-through regular price`); }
+    for (const c of CITY) { assert.ok(pages[c].includes(label), c); assert.ok(pages[c].includes("<s class=") || pages[c].includes("$750 ($200 for the first 3 clients)"), `${c} shows the regular price, struck through or in words`); }
   });
 }
 

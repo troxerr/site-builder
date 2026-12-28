@@ -7,6 +7,15 @@ const price = (name, amt, unit, what) => `<li class="rounded-2xl border border-s
 /** The FAQ entries for a city page, with the founding deal mentioned wherever a price is quoted. */
 export const cityFaqs = (city) => city.faqs.map(([q, a0]) => { const a = a0.replaceAll("{{REPLY}}", site.replyTime[0].toUpperCase() + site.replyTime.slice(1)); return { q, a: foundingActive() ? a.replace("$1,495 one-time, with free hosting.", `$1,495 one-time, with free hosting. My first ${site.founding.of} clients get ${money(site.founding.discount)} off the Business site instead.`) : a }; });
 
+/** Direct answer under a question-style price heading (cities.json draftAnswer). Prices follow the founding deal. */
+const draftAnswer = (city) => {
+  const deal = foundingActive();
+  const starter = money(P.starter) + (deal ? ` (${money(site.founding.starterPrice)} for the first ${site.founding.of} clients)` : "");
+  const business = money(P.business) + (deal ? ` (${money(P.business - site.founding.discount)} for founding clients)` : "");
+  return `
+      <p class="mt-4 text-lg leading-relaxed text-slate-300">Yes. Bartlett Website Design builds ${city.name} small businesses a free, clickable draft in 2–3 days, with no card needed. If you love it, a one-page site is ${starter} and a five-page site is ${business}. If you don't, you owe nothing.</p>`;
+};
+
 export default (c, slug, city) => {
   const h1 = city.h1.replace('<span class="hl">', HL);
   const points = city.points.map(([t, d]) => `<li class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5"><p class="flex gap-2 font-display font-extrabold text-white">${CHECK}<span>${t}</span></p><p class="mt-1 pl-6 text-sm text-slate-400">${d}</p></li>`).join("");
@@ -62,9 +71,9 @@ ${card}      </ul>
 
   <section class="border-t border-slate-900 px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="price-title">
     <div class="mx-auto max-w-3xl">
-      <h2 id="price-title" class="h2">${city.priceTitle ?? "What it costs"}</h2>
+      <h2 id="price-title" class="h2">${city.priceTitle ?? "What it costs"}</h2>${city.draftAnswer ? draftAnswer(city) : ""}
       ${founding.cityNote("mt-6")}
-      <p class="mt-4 text-lg leading-relaxed text-slate-300">${founding.cityPrice("starter")} for a one-page site, ${founding.cityPrice("business")} for five pages, paid once, after you approve your draft. No monthly fee: hosting is free, and your domain is about $10 to $12 a year, paid to the registrar. Missed-call text-back is an optional add-on. <a class="link font-semibold" href="/#pricing">See every plan</a> or <a class="link font-semibold" href="/faq/">read the FAQ</a>.</p>
+      <p class="mt-4 text-lg leading-relaxed text-slate-300">${city.draftAnswer ? "You pay once" : `${founding.cityPrice("starter")} for a one-page site, ${founding.cityPrice("business")} for five pages, paid once`}, after you approve your draft. No monthly fee: hosting is free, and your domain is about $10 to $12 a year, paid to the registrar. Missed-call text-back is an optional add-on. <a class="link font-semibold" href="/#pricing">See every plan</a> or <a class="link font-semibold" href="/faq/">read the FAQ</a>.</p>
     </div>
   </section>
 
