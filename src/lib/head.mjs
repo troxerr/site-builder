@@ -1,5 +1,5 @@
 // <head> and structured data (JSON-LD). Everything here is derived from src/data so it can't drift from the page text.
-import { site, areas, faqEntries, homeFaqEntries, faqJsonLd, money, careRange, intake } from "./ui.mjs";
+import { site, areas, faqEntries, homeFaqEntries, faqJsonLd, money, careRange, intake, starterPrice } from "./ui.mjs";
 
 export const SITE_URL = site.url;
 const P = site.pricing;
@@ -21,7 +21,7 @@ export const structuredData = {
       areaServed: areas.map(([, n]) => `${n}, TN`),
       address,
       makesOffer: [
-        offer("Starter website", P.starter, "One-page website, paid once after you approve your draft. Hosting included, no monthly fee."), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro), offer("Care plan", P.care, `Optional, ${careRange()} per month depending on site and update needs`),
+        offer("Starter website", starterPrice(), "One-page website, paid once after you approve your draft. Hosting included, no monthly fee."), offer("Business website — 5 pages", P.business), offer("Business Pro website — 8–10 pages", P.businessPro), offer("Care plan", P.care, `Optional, ${careRange()} per month depending on site and update needs`),
         offer("Missed-call text-back", P.textback, `Per month, plus ${money(P.textbackSetup)} one-time setup due before work starts. No long-term contract.`),
         offer("Installed chatbot package", P.chatbot, `One-time setup and installation, then ${money(P.chatbotMonthly)} per month for hosting, chat use up to a monthly limit and up to 2 answer updates a month. No long-term contract.`),
         offer("Missed-call booking agent", P.agent.setup, `One-time setup, then ${money(P.agent.monthly)} per month. No long-term contract.`),

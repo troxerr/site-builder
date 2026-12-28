@@ -1,4 +1,4 @@
-import { site, careRange, attr, money, agentPlan, chatbotPlan, intake, intakeActive } from "../lib/ui.mjs";
+import { site, careRange, attr, money, agentPlan, chatbotPlan, intake, intakeActive, foundingActive, starterPrice } from "../lib/ui.mjs";
 
 export const textBackPlan = `Missed-call text-back (${money(site.pricing.textback)}/mo + ${money(site.pricing.textbackSetup)} setup)`;
 export const textBackTerms = "Setup is due before I start, and refunded if carrier registration can't be approved. First 7 days free once texting is live.";
@@ -135,7 +135,7 @@ ${c.founding.banner}
         <a class="btn btn-dark mt-5" href="#contact" data-plan="${attr(`Care plan (${careRange()}/mo)`)}">Ask about maintenance</a>
       </div>
 
-      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300"><strong class="text-white">Which one do I need?</strong> Starter is <strong class="text-white">${money(site.pricing.starter)} once</strong> for one page. It suits a business that needs its services, hours, photos and phone number in one place. Business is <strong class="text-white">${money(site.pricing.business)} once</strong> for five pages, and adds a custom logo, online booking or a price list, Google Business Profile setup and matching email. Hosting is free on both, and your domain is about $10 to $12 a year, paid to the registrar.</p>
+      <p class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300"><strong class="text-white">Which one do I need?</strong> Starter is one page for <strong class="text-white">${money(starterPrice())} once</strong>${foundingActive() ? ` (${money(site.pricing.starter)} after my first ${site.founding.of} clients)` : ""}. It suits a business that needs its services, hours, photos and phone number in one place. Business is <strong class="text-white">${money(site.pricing.business)} once</strong> for five pages, and adds a custom logo, online booking or a price list, Google Business Profile setup and matching email. Hosting is free on both, and your domain is about $10 to $12 a year, paid to the registrar.</p>
 
       <h3 class="mt-14 font-display text-xl font-extrabold">Add-ons <span class="mt-1 block text-sm font-sans font-normal text-slate-400 sm:ml-2 sm:mt-0 sm:inline sm:align-middle">Optional extras for your business</span></h3>
       <div class="mt-5 flex flex-col gap-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-7 lg:flex-row lg:items-center lg:justify-between">

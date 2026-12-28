@@ -6,12 +6,12 @@
   },
   {
     "q": "Which website package do I need?",
-    "a": "Starter is a 1-page website for $200. Business is a 5-page website for $1,495. Business Pro includes 8–10 pages for $2,495. All three are paid once, and hosting is free. I confirm your page list and scope before paid work starts. If you start with the one-page site and upgrade to Business within {{UPGRADE_MONTHS}} months, what you've paid counts toward the Business price.",
+    "a": "Starter is a 1-page website for {{STARTER_TEXT}}. Business is a 5-page website for $1,495. Business Pro includes 8–10 pages for $2,495. All three are paid once, and hosting is free. I confirm your page list and scope before paid work starts. If you start with the one-page site and upgrade to Business within {{UPGRADE_MONTHS}} months, what you've paid counts toward the Business price.",
     "home": true
   },
   {
     "q": "What's the founding-client deal?",
-    "a": "My first 3 website clients get $100 off a Business or Business Pro site: Business is $1,395 instead of $1,495, and Business Pro is $2,395 instead of $2,495. You still see a free draft first and only pay if you love it. In return I ask for your honest feedback and permission to show your site as my work. Once the 3 spots are taken, the deal ends.",
+    "a": "My first 3 website clients get a founding price. The one-page Starter site is $200 instead of $750. Or take $100 off a bigger site: Business is $1,395 instead of $1,495, and Business Pro is $2,395 instead of $2,495. You still see a free draft first and only pay if you love it. In return I ask for your honest feedback and permission to show your site as my work. Once the 3 spots are taken, the deal ends.",
     "founding": true,
     "home": true
   },

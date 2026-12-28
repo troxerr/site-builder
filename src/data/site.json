@@ -20,6 +20,7 @@
     "of": 3,
     "showSpotsLeft": false,
     "discount": 100,
+    "starterPrice": 200,
     "intake": {
       "spotsLeft": 3,
       "of": 3
@@ -27,7 +28,7 @@
   },
   "chat": { "origin": "https://chat.bartlettwebsitedesign.online", "client": "bartlett" },
   "pricing": {
-    "starter": 200,
+    "starter": 750,
     "business": 1495,
     "care": 59,
     "textback": 97,

@@ -29,7 +29,7 @@
     "bartlett": {
       "name": "Bartlett",
       "title": "Website Design in Bartlett, TN | Bartlett Website Design",
-      "desc": "Website design for Bartlett, TN small businesses, from $200. A local designer you can call or text, and a free working draft before you pay.",
+      "desc": "Website design for Bartlett, TN small businesses, from {{STARTER_NOW}}. A local designer you can call or text, and a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Bartlett</span> small businesses.",
       "lede": "I'm Austin, and Bartlett is home. I've lived here for over 15 years, and I build fast, mobile-friendly websites that help Bartlett shops, salons, groomers and contractors get found on Google and get the call.",
       "points": [
@@ -61,7 +61,7 @@
         ],
         [
           "What does a website cost?",
-          "A one-page Starter site is $200 one-time, with free hosting. The 5-page Business site is $1,495 one-time, with free hosting. The domain is about $10 to $12 a year."
+          "A one-page Starter site is a one-time {{STARTER_TEXT}}, with free hosting. The 5-page Business site is $1,495 one-time, with free hosting. The domain is about $10 to $12 a year."
         ]
       ],
       "local": "Bartlett is where I live and work. If your shop or office is near Stage Road or anywhere else in town, I can stop by to photograph the storefront, check your sign and make sure the address on your site matches the one customers drive to.",
@@ -80,7 +80,7 @@
     "memphis": {
       "name": "Memphis",
       "title": "Website Design in Memphis, TN | Bartlett Website Design",
-      "desc": "Fast websites for Memphis small businesses from $200: name the neighborhoods you serve, tap-to-call pages, and a free working draft before you pay.",
+      "desc": "Fast websites for Memphis small businesses from {{STARTER_NOW}}: name the neighborhoods you serve, tap-to-call pages, and a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Memphis</span> small businesses.",
       "lede": "People searching for a Memphis business often add a neighborhood: Midtown, East Memphis, Raleigh, Whitehaven. I build fast websites that name the parts of the city you serve, so the right customers find you and call, from a one-person studio in Bartlett.",
       "points": [
@@ -131,7 +131,7 @@
     "germantown": {
       "name": "Germantown",
       "title": "Website Design in Germantown, TN | Bartlett Website Design",
-      "desc": "Polished, fast websites for Germantown small businesses, from $200. A local designer you can call or text, with a free working draft before you pay.",
+      "desc": "Polished, fast websites for Germantown small businesses, from {{STARTER_NOW}}. A local designer you can call or text, with a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Germantown</span> small businesses.",
       "lede": "A Germantown customer comparing two clinics or salons often decides on the website. I build clean, quick sites for Germantown businesses that look as careful as your work, and you see the draft before you spend a dime.",
       "points": [
@@ -185,7 +185,7 @@
     "cordova": {
       "name": "Cordova",
       "title": "Website Design in Cordova, TN | Bartlett Website Design",
-      "desc": "Websites that bring in calls and bookings for Cordova small businesses, from $200. Call or text a local designer, and see a free draft before you pay.",
+      "desc": "Websites that bring in calls and bookings for Cordova small businesses, from {{STARTER_NOW}}. Call or text a local designer, and see a free draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Cordova</span> small businesses.",
       "lede": "Cordova businesses compete with all of east Memphis for the same searches. I build fast, mobile-friendly websites that make it easy to pick you: clear prices, live hours, and one tap to call or book.",
       "points": [
@@ -236,7 +236,7 @@
     "arlington": {
       "name": "Arlington",
       "title": "Website Design in Arlington, TN | Bartlett Website Design",
-      "desc": "Website design for Arlington, TN small businesses, from $200. A designer just down the road in Bartlett, and a free working draft before you pay.",
+      "desc": "Website design for Arlington, TN small businesses, from {{STARTER_NOW}}. A designer just down the road in Bartlett, and a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Arlington</span> small businesses.",
       "lede": "Arlington is growing fast, and new neighbors look up local businesses on their phones before they call. I build fast, mobile-friendly websites for Arlington shops, groomers, contractors and service businesses, from a studio just down the road in Bartlett.",
       "points": [
@@ -286,7 +286,7 @@
     "lakeland": {
       "name": "Lakeland",
       "title": "Website Design in Lakeland, TN | Bartlett Website Design",
-      "desc": "Fast, mobile-friendly websites for Lakeland, TN small businesses, from $200. A local designer you can call or text, with a free working draft before you pay.",
+      "desc": "Fast, mobile-friendly websites for Lakeland, TN small businesses, from {{STARTER_NOW}}. A local designer you can call or text, with a free working draft before you pay.",
       "h1": "Website design for <span class=\"hl\">Lakeland</span> small businesses.",
       "lede": "Lakeland customers search for services from home, often on their phones. I build fast websites that show up for those searches and make it easy to call, book or request a quote, from a one-person studio in nearby Bartlett.",
       "points": [
