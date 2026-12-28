@@ -10,6 +10,7 @@ export const CITIES = ["bartlett", "memphis", "germantown", "cordova", "arlingto
 /** Pages built and maintained as part of the main site (not the demos). */
 export const FIRST_PARTY = [
   "/", "/dental/", "/bail-bonds/", "/demos/", "/text-back/", "/about/", "/faq/",
+  "/missed-call-calculator/", "/website-grader/", "/quote-generator/",
   ...CITIES.map((c) => `/${c}/`),
   "/privacy/", "/terms/", "/thanks/", "/thanks/booking-agent/", "/404.html",
 ];

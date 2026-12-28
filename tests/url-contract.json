@@ -47,11 +47,14 @@
     "/germantown/",
     "/lakeland/",
     "/memphis/",
+    "/missed-call-calculator/",
     "/privacy/",
+    "/quote-generator/",
     "/terms/",
     "/text-back/",
     "/thanks/",
-    "/thanks/booking-agent/"
+    "/thanks/booking-agent/",
+    "/website-grader/"
   ],
   "images_and_files": [
     "/assets/og/demo-aa-bail-bonds.jpg",

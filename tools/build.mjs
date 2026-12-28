@@ -25,6 +25,7 @@ const { default: demosPage } = await import(pathToFileURL(src("pages/demos.mjs")
 const { default: textBack } = await import(pathToFileURL(src("pages/text-back.mjs")));
 const { default: about } = await import(pathToFileURL(src("pages/about.mjs")));
 const { default: faqPage } = await import(pathToFileURL(src("pages/faq.mjs")));
+const { missedCallCalculator, websiteGrader, quoteGenerator } = await import(pathToFileURL(src("pages/tools.mjs")));
 const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/simple.mjs")));
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
 const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, homeFaqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
@@ -98,6 +99,15 @@ const defs = [
   { path: "/faq/", out: "faq/index.html", indexable: true, render: faqPage, ld: structuredData.faq(),
     title: "Website Design FAQ | Bartlett Website Design",
     description: "Answers to common questions about free drafts, pricing, domain ownership, hosting, changes after launch and missed-call text-back." },
+  { path: "/missed-call-calculator/", out: "missed-call-calculator/index.html", js: "missed-call-calculator", indexable: true, render: missedCallCalculator,
+    title: "Missed-Call Cost Calculator | Bartlett Website Design",
+    description: "Free calculator for contractors and local businesses: enter your job value, missed calls and close rate to see what missed calls could be worth." },
+  { path: "/website-grader/", out: "website-grader/index.html", js: "website-grader", indexable: true, render: websiteGrader,
+    title: "Free Website Checklist | Bartlett Website Design",
+    description: "Score your local business website against eight basics, from tap-to-call and reviews to photos of your own work. Free, with nothing to sign up for." },
+  { path: "/quote-generator/", out: "quote-generator/index.html", js: "quote-generator", indexable: true, render: quoteGenerator,
+    title: "Quote Estimator Demo for Contractors | Bartlett Website Design",
+    description: "Try a sample online quote estimator for fencing, roofing and HVAC, and see how one could work on your contractor website with your own prices." },
   ...Object.entries(cities).map(([slug, ct]) => ({
     path: `/${slug}/`, out: `${slug}/index.html`, indexable: true, title: ct.title, description: ct.desc,
     render: (c) => city(c, slug, ct), ld: structuredData.city(slug, ct, cityFaqs(ct)),
@@ -136,7 +146,8 @@ function buildCss(pages) {
 async function buildJs() {
   const contact = { phone: site.phone.display, tel: site.phone.tel, email: site.email };
   const res = await esbuild.build({
-    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds", "text-back"].map((n) => [n, src("js", `${n}.js`)])),
+    entryPoints: Object.fromEntries(["site", "home", "dental", "demos", "bail-bonds", "text-back", "missed-call-calculator", "website-grader", "quote-generator"].map((n) => [n, src("js", `${n}.js`)])),
+    tsconfigRaw: {}, // ignore any tsconfig.json in a parent folder, so every machine builds the same files as CI
     bundle: true, minify: true, format: "iife", target: "es2019", write: false, outdir: "out", legalComments: "none",
     define: { __CONTACT__: JSON.stringify(contact), __REPLY__: JSON.stringify(site.replyTime) },
   });
