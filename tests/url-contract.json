@@ -6,7 +6,6 @@
     "/about/",
     "/arlington/",
     "/bail-bonds/",
-    "/bartlett/",
     "/cordova/",
     "/demos/",
     "/demos/aa-bail-bonds/",
@@ -56,6 +55,10 @@
     "/thanks/booking-agent/",
     "/website-grader/"
   ],
+  "redirects": {
+    "/bartlett/": "/",
+    "/bartlett": "/"
+  },
   "images_and_files": [
     "/assets/og/demo-aa-bail-bonds.jpg",
     "/assets/og/demo-ace-bonding.jpg",

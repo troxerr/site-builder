@@ -8,7 +8,7 @@ import { join } from "node:path";
 const rules = parseHeadersFile(readFileSync(join(ROOT, "_headers"), "utf8"));
 const at = (path) => headersFor(rules, path);
 
-for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/demos/jim-fields-plumbing/", "/assets/og-image.png", "/thanks/"]) {
+for (const path of ["/", "/dental/", "/demos/", "/memphis/", "/demos/jim-fields-plumbing/", "/assets/og-image.png", "/thanks/"]) {
   test(`baseline security headers on ${path}`, () => {
     const h = at(path);
     assert.equal(h["x-content-type-options"], "nosniff");
@@ -20,7 +20,7 @@ for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/demos/jim-fields
 }
 
 test("first-party pages get the strict CSP; demos (self-contained sites) do not", () => {
-  for (const path of ["/", "/dental/", "/demos/", "/bartlett/", "/text-back/", "/about/", "/faq/", "/privacy/", "/terms/", "/bail-bonds/", "/thanks/", "/thanks/booking-agent/", "/404.html"]) {
+  for (const path of ["/", "/dental/", "/demos/", "/memphis/", "/text-back/", "/about/", "/faq/", "/privacy/", "/terms/", "/bail-bonds/", "/thanks/", "/thanks/booking-agent/", "/404.html"]) {
     const csp = at(path)["content-security-policy"];
     assert.ok(csp, `${path} has a CSP`);
     for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"]) assert.ok(csp.includes(d), `${path}: ${d}`);

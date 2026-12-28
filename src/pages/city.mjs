@@ -1,5 +1,5 @@
 // A city landing page ("Website design in Bartlett"). Data: src/data/cities.json
-import { ic, HL, CHECK, plain, founding, foundingActive, publicDemos as demos, demoCityCard, faqDetails, promise, areas, money, careRange, site } from "../lib/ui.mjs";
+import { ic, HL, CHECK, plain, founding, foundingActive, publicDemos as demos, demoCityCard, faqDetails, promise, areas, areaPath, money, careRange, site } from "../lib/ui.mjs";
 
 const P = site.pricing, TEL = `tel:${site.phone.tel}`, PHONE = site.phone.display;
 const price = (name, amt, unit, what) => `<li class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6"><p class="text-xs font-semibold uppercase tracking-wider text-blue-400">${name}</p><p class="mt-1 font-display text-3xl font-extrabold">${amt}<span class="ml-1 font-sans text-sm font-normal text-slate-400">${unit}</span></p><p class="mt-2 text-sm text-slate-400">${what}</p></li>`;
@@ -11,8 +11,8 @@ export default (c, slug, city) => {
   const h1 = city.h1.replace('<span class="hl">', HL);
   const points = city.points.map(([t, d]) => `<li class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5"><p class="flex gap-2 font-display font-extrabold text-white">${CHECK}<span>${t}</span></p><p class="mt-1 pl-6 text-sm text-slate-400">${d}</p></li>`).join("");
   const card = demoCityCard(demos.find((d) => d.city?.key === city.example.demo));
-  const nearby = city.neighbors.map((k) => areas.find(([s]) => s === k)).map(([sl, n]) => `<a class="link font-semibold" href="/${sl}/">${n}</a>`).join(", ");
-  const areaLinks = areas.map(([s, n]) => `<li><a class="inline-block rounded-full border px-4 py-2 text-sm font-semibold transition ${s === slug ? "border-blue-500 bg-blue-600 text-white" : "border-slate-700 text-slate-200 hover:border-blue-500 hover:text-white"}" href="/${s}/"${s === slug ? ' aria-current="page"' : ""}>${n}</a></li>`).join("");
+  const nearby = city.neighbors.map((k) => areas.find(([s]) => s === k)).map(([sl, n]) => `<a class="link font-semibold" href="${areaPath(sl)}">${n}</a>`).join(", ");
+  const areaLinks = areas.map(([s, n]) => `<li><a class="inline-block rounded-full border px-4 py-2 text-sm font-semibold transition ${s === slug ? "border-blue-500 bg-blue-600 text-white" : "border-slate-700 text-slate-200 hover:border-blue-500 hover:text-white"}" href="${areaPath(s)}"${s === slug ? ' aria-current="page"' : ""}>${n}</a></li>`).join("");
   return c.shell(`
 <main id="main">
   <section class="relative overflow-hidden bg-gradient-to-b from-brand/25 via-slate-950 to-slate-950 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20" aria-labelledby="hero-title">

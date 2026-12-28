@@ -26,57 +26,6 @@
     ]
   ],
   "cities": {
-    "bartlett": {
-      "name": "Bartlett",
-      "title": "Website Design in Bartlett, TN | Bartlett Website Design",
-      "desc": "Website design for Bartlett, TN small businesses, from {{STARTER_NOW}}. A local designer you can call or text, and a free working draft before you pay.",
-      "h1": "Website design for <span class=\"hl\">Bartlett</span> small businesses.",
-      "lede": "I'm Austin, and Bartlett is home. I've lived here for over 15 years, and I build fast, mobile-friendly websites that help Bartlett shops, salons, groomers and contractors get found on Google and get the call.",
-      "points": [
-        [
-          "Local and easy to meet",
-          "I'm in Bartlett, so a coffee or a visit to your shop is easy to set up."
-        ],
-        [
-          "You see it before you pay",
-          "A real draft of your site arrives first. If you don't love it, you owe nothing."
-        ],
-        [
-          "Yours to keep",
-          "Your domain and every file stay in your name. No long-term contract."
-        ]
-      ],
-      "faqs": [
-        [
-          "Can we meet in person?",
-          "Yes. I'm based in Bartlett, so meeting at your shop or over coffee is easy. Plenty of owners prefer to just call or text, and that works too."
-        ],
-        [
-          "Do you only work with Bartlett businesses?",
-          "No. I also work with businesses in Memphis, Cordova, Germantown, Arlington and Lakeland. Bartlett is just home base."
-        ],
-        [
-          "How fast will I hear back?",
-          "{{REPLY}}. Call or text (901) 321-0023 and you reach me directly, not a call center."
-        ],
-        [
-          "What does a website cost?",
-          "A one-page Starter site is a one-time {{STARTER_TEXT}}, with free hosting. The 5-page Business site is $1,495 one-time, with free hosting. The domain is about $10 to $12 a year."
-        ]
-      ],
-      "local": "Bartlett is where I live and work. If your shop or office is near Stage Road or anywhere else in town, I can stop by to photograph the storefront, check your sign and make sure the address on your site matches the one customers drive to.",
-      "neighbors": [
-        "cordova",
-        "lakeland",
-        "arlington"
-      ],
-      "example": {
-        "demo": "linen",
-        "kicker": "An example for Bartlett",
-        "title": "A salon or groomer that books by appointment",
-        "body": "Linen &amp; Lark is a made-up salon I designed as a demo. Services and prices are listed plainly, the Book online button goes to the booking tool a real salon already uses, and the photos open fast on a phone. A Bartlett salon, groomer or barber would get the same layout with your own services, prices and photos."
-      }
-    },
     "memphis": {
       "name": "Memphis",
       "title": "Memphis Web Design | Free Working Draft Before You Pay",

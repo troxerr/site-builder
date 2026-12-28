@@ -2,6 +2,7 @@
 // Local static server that behaves like the production host (Cloudflare Workers static assets):
 //   - a folder URL serves its index.html, `/demos` redirects to `/demos/`
 //   - unknown paths get 404.html with a 404 status
+//   - redirects come from `_redirects` (exact paths only) and win over files
 //   - response headers come from `_headers`, with the same rules (see parseHeadersFile)
 //   - files listed in `.assetsignore` are not served, so a test can't pass on a file that wouldn't ship
 //
@@ -53,6 +54,12 @@ export function headersFor(rules, pathname) {
   return Object.fromEntries(out);
 }
 
+/** Parses the exact-path rules in Cloudflare's `_redirects` format: "from to [status]" (status defaults to 302). */
+export function parseRedirectsFile(text) {
+  return new Map(text.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+    .map((l) => l.split(/\s+/)).map(([from, to, status]) => [from, { to, status: Number(status || 302) }]));
+}
+
 /** Files that would be uploaded: everything not matched by .assetsignore (gitignore syntax). */
 export function deployFilter(root = ROOT) {
   const f = join(root, ".assetsignore");
@@ -62,6 +69,7 @@ export function deployFilter(root = ROOT) {
 
 export async function createSite({ port = 0, root = ROOT } = {}) {
   const headerRules = existsSync(join(root, "_headers")) ? parseHeadersFile(readFileSync(join(root, "_headers"), "utf8")) : [];
+  const redirects = existsSync(join(root, "_redirects")) ? parseRedirectsFile(readFileSync(join(root, "_redirects"), "utf8")) : new Map();
   const shipped = deployFilter(root);
 
   async function resolveFile(pathname) {
@@ -83,6 +91,8 @@ export async function createSite({ port = 0, root = ROOT } = {}) {
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
+    const moved = redirects.get(url.pathname);
+    if (moved) { res.writeHead(moved.status, { Location: moved.to + url.search }); return res.end(); }
     const hit = await resolveFile(url.pathname);
     if (hit?.redirect) { res.writeHead(301, { Location: hit.redirect + url.search }); return res.end(); }
     const status = hit ? 200 : 404;

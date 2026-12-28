@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the site. Run from the repo root: `npm run build`.
-//   src/pages/*.mjs + src/data/*.json + src/partials/*  →  index.html, dental/, demos/, six city pages, thanks pages, 404.html
+//   src/pages/*.mjs + src/data/*.json + src/partials/*  →  index.html, dental/, demos/, five city pages, thanks pages, 404.html
 //   src/css  →  ONE stylesheet for every first-party page, content-hashed: assets/css/site.<hash>.css
 //   src/js   →  small bundles, content-hashed: assets/js/<name>.<hash>.js
 //   sitemap.xml is generated from the pages marked `indexable`; a page's <lastmod> moves only when its content changes.

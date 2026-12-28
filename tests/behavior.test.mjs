@@ -183,7 +183,7 @@ test("dental form and calculator", async () => {
 
 test("phone menu opens, closes on a link tap, and reports its state", async () => {
   const { page } = await pageWithForm({ width: 375 });
-  for (const path of ["/", "/dental/", "/bartlett/", "/demos/"]) {
+  for (const path of ["/", "/dental/", "/memphis/", "/demos/"]) {
     await page.goto(env.site.url + path, { waitUntil: "networkidle" });
     const toggle = page.locator("#menu-toggle");
     assert.equal(await toggle.getAttribute("aria-expanded"), "false");

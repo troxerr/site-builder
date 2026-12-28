@@ -9,7 +9,7 @@ function render(spots, intake = spots, showSpots = true) {
   return JSON.parse(execFileSync("node", ["--input-type=module", "-e", code], { cwd: ROOT, env: { ...process.env, FOUNDING_SPOTS: String(spots), SHOW_SPOTS: showSpots ? "1" : "0", FOUNDING_INTAKE_SPOTS: String(intake) }, maxBuffer: 64 * 1024 * 1024 }));
 }
 const count = (s, re) => (s.match(re) || []).length;
-const CITY = ["/bartlett/", "/memphis/", "/germantown/", "/cordova/", "/arlington/", "/lakeland/"];
+const CITY = ["/memphis/", "/germantown/", "/cordova/", "/arlington/", "/lakeland/"];
 
 for (const spots of [3, 1]) {
   test(`${spots} spots left: shown on the homepage and demos page, founding prices and plan names everywhere`, () => {
@@ -18,7 +18,7 @@ for (const spots of [3, 1]) {
     assert.ok(pages["/"].includes('id="founding"'));
     assert.ok(pages["/"].includes('data-plan="Starter ($200 founding price)"'));
     assert.ok(pages["/"].includes("<option>Business ($1,395 founding price)</option>"));
-    assert.ok(pages["/"].includes("from $200,") && pages["/"].includes('"price":"200"') && pages["/bartlett/"].includes("from $200."), "Starter founding price in the search text and data");
+    assert.ok(pages["/"].includes("from $200,") && pages["/"].includes('"price":"200"') && pages["/memphis/"].includes("from $200."), "Starter founding price in the search text and data");
     assert.ok(pages["/demos/"].includes("Founding-client deal"));
     for (const c of CITY) { assert.ok(pages[c].includes(label), c); assert.ok(pages[c].includes("<s class="), `${c} shows the struck-through regular price`); }
   });
@@ -67,7 +67,7 @@ test("the spots-left counter is hidden by default, but the founding terms stay",
   const pages = render(3, 3, false);
   for (const [path, html] of Object.entries(pages)) assert.ok(!/spots left/i.test(html), `${path} shows a spots-left counter`);
   assert.ok(pages["/"].includes('id="founding"') && pages["/"].includes("Founding-client deal"), "home keeps the founding terms");
-  assert.ok(pages["/"].includes("$100 off") && pages["/bartlett/"].includes("Founding-client deal"));
+  assert.ok(pages["/"].includes("$100 off") && pages["/memphis/"].includes("Founding-client deal"));
   assert.ok(pages["/bail-bonds/"].includes("$147"), "bail-bond founding price stays");
   assert.ok(JSON.parse(execFileSync("cat", ["src/data/site.json"], { cwd: ROOT, encoding: "utf8" })).founding.showSpotsLeft === false, "site.json ships with the counter off");
 });

@@ -5,7 +5,7 @@ import { ROOT } from "../serve.mjs";
 
 export const SITE_URL = "https://bartlettwebsitedesign.online";
 
-export const CITIES = ["bartlett", "memphis", "germantown", "cordova", "arlington", "lakeland"];
+export const CITIES = ["memphis", "germantown", "cordova", "arlington", "lakeland"];
 
 /** Pages built and maintained as part of the main site (not the demos). */
 export const FIRST_PARTY = [

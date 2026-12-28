@@ -16,6 +16,8 @@ const fillStarter = (data) => JSON.parse(JSON.stringify(data)
   .replaceAll("{{STARTER_TEXT}}", starterDeal() ? `${usd(site.founding.starterPrice)} for my first ${site.founding.of} clients (regularly ${usd(site.pricing.starter)})` : usd(site.pricing.starter)));
 export const faq = fillStarter(dataFile("faq")).map((f) => ({ ...f, a: f.a.replaceAll("{{UPGRADE_MONTHS}}", String(site.pricing.upgradeCreditMonths)) }));
 export const { areas, cities } = fillStarter(dataFile("cities"));
+/** Where a service area links to: its own page, or the homepage for Bartlett (see _redirects). */
+export const areaPath = (slug) => (cities[slug] ? `/${slug}/` : "/");
 export const testimonialData = dataFile("testimonials");
 export const clientExampleData = dataFile("client-examples");
 

@@ -19,6 +19,11 @@ await Promise.all([...contract.pages, ...contract.images_and_files].map(async (p
 }));
 console.log(`checked ${contract.pages.length + contract.images_and_files.length} URLs`);
 
+for (const [from, to] of Object.entries(contract.redirects)) {
+  const res = await fetch(base + from, { redirect: "manual" });
+  if (res.status !== 301 || new URL(res.headers.get("location"), base).pathname !== to) fail(`${from} should redirect to ${to}`);
+}
+
 // 2. unknown URL is a branded 404; dev files are not public
 const nf = await fetch(base + "/no-such-page-" + Date.now());
 if (nf.status !== 404 || !/That page isn.t here/.test(await nf.text())) fail("unknown URL should be the branded 404");

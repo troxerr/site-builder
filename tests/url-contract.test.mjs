@@ -17,6 +17,15 @@ for (const path of [...contract.pages, ...contract.images_and_files]) {
   });
 }
 
+for (const [from, to] of Object.entries(contract.redirects)) {
+  test(`301 ${from} -> ${to}`, async () => {
+    const res = await fetch(site.url + from, { redirect: "manual" });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), to);
+    assert.equal((await fetch(site.url + from)).status, 200, "the target page loads");
+  });
+}
+
 test("folder URL without a trailing slash redirects to the slash", async () => {
   const res = await fetch(site.url + "/demos", { redirect: "manual" });
   assert.equal(res.status, 301);
