@@ -6,7 +6,7 @@
   },
   {
     "q": "Which website package do I need?",
-    "a": "Starter is a 1-page website for $750: $375 to start and $375 at launch, then $50 a month for hosting and up to 2 small edits a month, first month free. Business is a 5-page website for $1,495. Business Pro includes 8–10 pages for $2,495. Business and Business Pro are paid once. I confirm your page list and scope before paid work starts. If you start with the one-page site and upgrade to Business within {{UPGRADE_MONTHS}} months, what you've paid counts toward the Business price.",
+    "a": "Starter is a 1-page website for $200. Business is a 5-page website for $1,495. Business Pro includes 8–10 pages for $2,495. All three are paid once, and hosting is free. I confirm your page list and scope before paid work starts. If you start with the one-page site and upgrade to Business within {{UPGRADE_MONTHS}} months, what you've paid counts toward the Business price.",
     "home": true
   },
   {
@@ -30,7 +30,7 @@
   },
   {
     "q": "Are there monthly fees or contracts?",
-    "a": "No long-term contracts on anything. A one-page website is $750 plus $50 a month for hosting and up to 2 small edits a month, first month free, and you can cancel that with 30 days' notice. Business and Business Pro websites are paid once: hosting is free, and the domain is about $10 to $12 a year, paid straight to the registrar. Maintenance for those is optional at $59–$99/month, depending on your site and update needs. The monthly services are month to month and you can cancel any time: missed-call text-back is $97/month after a $497 setup, the website chatbot is $29/month after a $229 installation, and the booking agent is $1,500 to set up and $1,000 a month. I confirm any monthly price in writing before work starts.",
+    "a": "No long-term contracts on anything. Every website is paid once and has no required monthly fee: hosting is free, and the domain is about $10 to $12 a year, paid straight to the registrar. Changes to a one-page site after launch are quoted before I start. Maintenance for Business and Business Pro sites is optional at $59–$99/month, depending on your site and update needs. The monthly services are month to month and you can cancel any time: missed-call text-back is $97/month after a $497 setup, the website chatbot is $29/month after a $229 installation, and the booking agent is $1,500 to set up and $1,000 a month. I confirm any monthly price in writing before work starts.",
     "home": true
   },
   {
@@ -56,7 +56,7 @@
   },
   {
     "q": "What happens if I need changes after the site is live?",
-    "a": "Text me what you need. On the one-page plan (up to 2 a month), the care plan and the monthly plans, small updates like hours, prices and photos are included. Otherwise, I'll tell you the price before I do any work, so there are no surprise bills. And since you have every file, you're free to have anyone make changes."
+    "a": "Text me what you need. On the care plan and the monthly plans, small updates like hours, prices and photos are included. Otherwise, I'll tell you the price before I do any work, so there are no surprise bills. And since you have every file, you're free to have anyone make changes."
   },
   {
     "q": "I already take bookings on Square, MoeGo or Vagaro. Will that change?",

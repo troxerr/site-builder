@@ -27,9 +27,7 @@
   },
   "chat": { "origin": "https://chat.bartlettwebsitedesign.online", "client": "bartlett" },
   "pricing": {
-    "starter": 750,
-    "starterDeposit": 375,
-    "starterMonthly": 50,
+    "starter": 200,
     "business": 1495,
     "care": 59,
     "textback": 97,
