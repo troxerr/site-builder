@@ -99,6 +99,10 @@ test("homepage form: the text-back plan is labelled in the email subject", async
 test("homepage form: the chatbot plan gets its own wording and email subject", async () => {
   const { page, sent } = await pageWithForm();
   await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  const offer = page.locator("a.hero-offer");
+  assert.match(await offer.textContent(), /\$229/);
+  await offer.click();
+  await page.waitForFunction(() => { const r = document.getElementById("chatbot").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
   await page.locator('a[data-plan^="Installed chatbot"]').click();
   assert.equal(await page.locator("#contact-form-title").textContent(), "Ask about the chatbot");
   assert.equal(await page.locator("#contact-website-steps").isVisible(), false);

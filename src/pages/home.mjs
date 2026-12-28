@@ -25,6 +25,10 @@ ${c.top}
         <a class="btn btn-primary btn-lg w-full sm:w-auto" href="#contact">Get my free draft<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-dark btn-lg w-full sm:w-auto" href="/text-back/">See how text-back works</a>
       </div>
+      <a class="hero-offer" href="#chatbot">
+        <span class="hero-offer-price">${money(site.pricing.chatbot)}</span>
+        <span><b>Installed chatbot package</b>A chatbot that answers common questions on your website, set up for you. <u>See the offer</u></span>
+      </a>
       <p class="mt-4 text-sm text-slate-400">Or call or text <a class="link font-semibold text-white" href="tel:+19013210023">(901) 321-0023</a>. It reaches me directly, and I reply ${site.replyTime}.</p>
       </div>
       <div class="hero-aside">
