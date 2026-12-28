@@ -5,7 +5,7 @@
 2. **Upgrade credit window.** I used 12 months ("what you've paid counts toward Business"). Change `pricing.upgradeCreditMonths` in `site.json` if you want a different number. Check that you can honor it.
 3. **Reply time.** The site now says "within 1 business day." Change `replyTime` in `site.json` if that's wrong.
 4. **Phone number on privacy and SMS-terms pages.** I changed (901) 403-7582 to (901) 321-0023. **Check your Twilio / carrier (A2P 10DLC) registration before deploying**: if the submitted policy pages listed 403-7582, a mismatch could matter.
-5. **Cloudflare "JavaScript detections".** With `unsafe-inline` gone, the browser blocks the one inline script Cloudflare injects on each page. Turn off JavaScript detections (Cloudflare dashboard, Security, Bots) or you'll see one console error per page and Cloudflare gets less bot signal.
+5. **Cloudflare "JavaScript detections".** With `unsafe-inline` gone, the browser blocks the one inline script Cloudflare injects on each page. That logs one console error per page, which visitors don't see. **Decided 28 Dec 2026: leave it, nothing to do.** Cloudflare won't turn JavaScript detections off while Bot Fight Mode is on, and Bot Fight Mode is worth keeping.
 6. **Service terms.** Answer the `[AUSTIN: ...]` items in `docs/website-service-terms-DRAFT.md`, then give it to a Tennessee attorney.
 
 ## Content I need (nothing is invented; each slot stays hidden until filled)
