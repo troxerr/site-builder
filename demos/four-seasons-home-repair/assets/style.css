@@ -66,7 +66,7 @@ section[id]{scroll-margin-top:102px}
 .hero::before{content:"";position:absolute;left:-10rem;bottom:-15rem;width:30rem;height:30rem;border-radius:50%;background:radial-gradient(circle,rgba(138,169,134,.24),transparent 68%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(2.2rem,5vw,5rem);align-items:center;padding-block:clamp(3.2rem,5.5vw,5rem) clamp(4.2rem,6vw,5.8rem)}
 .hero-copy{max-width:39rem}
-.hero h1{font-size:clamp(4.1rem,8.2vw,7.5rem);line-height:.91;color:var(--pine);margin-bottom:1.5rem;letter-spacing:-.04em}
+.hero h1{font-size:clamp(3.4rem,6.2vw,5.6rem);line-height:.95;color:var(--pine);margin-bottom:1.5rem;letter-spacing:-.04em}
 .hero h1 em{display:block;color:var(--rust);font-weight:500;padding-left:.1em}
 .lede{font-size:clamp(1.02rem,1.32vw,1.14rem);line-height:1.68;color:var(--ink);max-width:34rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
@@ -181,8 +181,8 @@ h2 em{color:var(--rust)}
 .rating-box>div{display:flex;flex-direction:column;gap:.14rem}
 .rating-box .stars{color:#996a13;font-size:.83rem;letter-spacing:.04em}
 .rating-box>div>span:last-child{font-size:.74rem;font-weight:700;color:var(--ink)}
-.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.review-card{display:flex;flex-direction:column;background:var(--paper);border-radius:17px;padding:1.45rem 1.35rem 1.3rem;min-height:280px;box-shadow:0 6px 0 rgba(23,60,53,.16)}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.review-card{display:flex;flex-direction:column;background:var(--paper);border-radius:17px;padding:1.45rem 1.35rem 1.3rem;min-height:220px;box-shadow:0 6px 0 rgba(23,60,53,.16)}
 .review-card.featured{background:var(--rust-deep);color:var(--cream);box-shadow:0 6px 0 #6d2716}
 .quote-mark{font:500 3.6rem/.65 var(--serif);color:var(--rust);height:1.85rem}
 .featured .quote-mark{color:var(--gold)}
@@ -235,7 +235,7 @@ h2 em{color:var(--rust)}
   .top-mid{display:none}
   .hero-grid{grid-template-columns:1fr;gap:2.6rem}
   .hero-copy{max-width:44rem}
-  .hero h1{font-size:clamp(4.3rem,13vw,7rem)}
+  .hero h1{font-size:clamp(3.4rem,10vw,5.6rem)}
   .hero-art{justify-self:center;max-width:530px;margin-right:1.5rem}
   .section-head,.drift-grid,.contact-grid{grid-template-columns:1fr;gap:2.2rem}
   .section-intro{justify-self:start}
@@ -282,7 +282,7 @@ h2 em{color:var(--rust)}
   .brand-mark{width:38px;height:38px}
   .brand-text strong{font-size:1.2rem}
   .brand-text small{font-size:.44rem;letter-spacing:.06em}
-  .hero h1{font-size:4rem}
+  .hero h1{font-size:3.2rem}
   .section{padding-block:3.8rem}
   h2{font-size:2.8rem}
   .btn{width:100%;text-align:center}
