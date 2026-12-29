@@ -1,0 +1,43 @@
+/* Effects adapted from Magic UI components listed on 21st.dev (Marquee, Magic Card, Border Beam, Shiny Button, Blur Fade).
+   Copyright (c) Magic UI, MIT License: https://github.com/magicuidesign/magicui/blob/main/LICENSE.md
+   Rewritten without React or Tailwind. Edit effects-21st/, then run `node effects-21st/apply.mjs`. */
+@property --fx-turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* Blur Fade: the script adds this class, so content always shows without JavaScript */
+.fx-wait{opacity:0!important}
+
+/* Marquee */
+.fx-strip{position:relative;overflow:hidden}
+.fx-strip>.fx-row{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;width:max-content!important;min-width:0!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;overflow:visible!important;animation:fx-marquee var(--fx-time,40s) linear infinite}
+.fx-row>*{flex:none!important;white-space:nowrap}
+.fx-strip:hover>.fx-row,.fx-strip.fx-paused>.fx-row{animation-play-state:paused}
+@keyframes fx-marquee{from{transform:translateX(calc(var(--fx-period)*-1))}to{transform:translateX(calc(var(--fx-period)*-2))}}
+.fx-pause{position:absolute;z-index:2;right:0;top:0;bottom:0;width:44px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:0;background:var(--fx-strip-bg);color:inherit;cursor:pointer}
+.fx-pause:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.fx-pause svg{width:12px;height:12px;fill:currentColor}
+.fx-pause .fx-play,.fx-paused .fx-pause .fx-stop{display:none}
+.fx-paused .fx-pause .fx-play{display:block}
+
+/* Magic Card: a soft light and a bright edge follow the mouse */
+.fx-card{background-image:radial-gradient(260px circle at var(--fx-x,-300px) var(--fx-y,-300px),color-mix(in srgb,currentColor 9%,transparent),transparent)}
+.fx-edge-after::after,.fx-edge-before::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--fx-x,-300px) var(--fx-y,-300px),currentColor,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx-edge-after:hover::after,.fx-edge-before:hover::before{opacity:.75}
+
+/* Border Beam: two laps when the card comes into view, then it stops */
+.fx-beam-after::after,.fx-beam-before::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;background:conic-gradient(from var(--fx-turn),transparent 0 72%,var(--fx-beam,currentColor) 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx-beam-run.fx-beam-after::after,.fx-beam-run.fx-beam-before::before{animation:fx-turn 2.3s linear 2,fx-beam-show 4.6s linear}
+@keyframes fx-turn{to{--fx-turn:360deg}}
+@keyframes fx-beam-show{0%,100%{opacity:0}8%,88%{opacity:1}}
+
+/* Shiny Button: one sweep on arrival, another on hover */
+.fx-shine{background-image:linear-gradient(110deg,transparent 42%,var(--fx-sheen) 50%,transparent 58%)!important;background-size:260% 100%!important;background-repeat:no-repeat!important;background-position:130% 0}
+.fx-shine.fx-shine-run,.fx-shine:hover{animation:fx-shine .95s ease-out}
+.fx-shine.fx-shine-run:hover{animation-name:fx-shine-again}
+@keyframes fx-shine{from{background-position:130% 0}to{background-position:-60% 0}}
+@keyframes fx-shine-again{from{background-position:130% 0}to{background-position:-60% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-wait{opacity:1!important}
+  .fx-shine,.fx-shine:hover,.fx-beam-run::after,.fx-beam-run::before,.fx-strip>.fx-row{animation:none!important}
+}
+@media print{.fx-wait{opacity:1!important}.fx-pause{display:none}}
