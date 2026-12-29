@@ -1,5 +1,155 @@
 [
   {
+    "id": "divine-beauty-bar",
+    "href": "divine-beauty-bar/",
+    "thumb": "demo-divine-beauty-bar",
+    "alt": "Divine Beauty Bar demo homepage",
+    "name": "Divine Beauty Bar",
+    "type": "Brows, lashes & nails · Memphis",
+    "what": "A beauty-bar site with a pick-your-focus lineup builder and a clear look at brows, lashes and nails before you book.",
+    "chips": [
+      "Glam-lineup builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "four-seasons-home-repair",
+    "href": "four-seasons-home-repair/",
+    "thumb": "demo-four-seasons-home-repair",
+    "alt": "Four Seasons Home Repair & Improvements demo homepage",
+    "name": "Four Seasons Home Repair &amp; Improvements",
+    "type": "HVAC & insulation · Memphis",
+    "what": "An HVAC and insulation site with a four-season homeowner guide and a clear look at what a comfort call can cover.",
+    "chips": [
+      "Seasonal comfort guide",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "memphis-magnificent-concrete",
+    "href": "memphis-magnificent-concrete/",
+    "thumb": "demo-memphis-magnificent-concrete",
+    "alt": "Memphis Magnificent Concrete Driveways & Patios demo homepage",
+    "name": "Memphis Magnificent Concrete Driveways &amp; Patios",
+    "type": "Concrete driveways & patios · Memphis",
+    "what": "A concrete site with a pour-brief planner that turns the surface you want into the questions worth asking before the pour.",
+    "chips": [
+      "Pour-brief planner",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "diegos-tree-service",
+    "href": "diegos-tree-service/",
+    "thumb": "demo-diegos-tree-service",
+    "alt": "Diego's Tree Service demo homepage",
+    "name": "Diego's Tree Service",
+    "type": "Tree removal · Memphis",
+    "what": "A tree-removal site with a call-ready note builder, clear safety guidance and a close look at what reviewers describe.",
+    "chips": [
+      "Tree-note builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "alliance-roofing-remodeling",
+    "href": "alliance-roofing-remodeling/",
+    "thumb": "demo-alliance-roofing-remodeling",
+    "alt": "Alliance Roofing and Remodeling demo homepage",
+    "name": "Alliance Roofing and Remodeling",
+    "type": "Roofing & remodeling · Bartlett",
+    "what": "A roofing-and-remodeling site with a call-list planner, review themes and a clear path from the roof to the room.",
+    "chips": [
+      "Call-list planner",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "ace-nails-spa",
+    "href": "ace-nails-spa/",
+    "thumb": "demo-ace-nails-spa",
+    "alt": "Ace Nails & Spa demo homepage",
+    "name": "Ace Nails &amp; Spa",
+    "type": "Nail salon · Memphis",
+    "what": "A nail salon site where visitors try polish colors, nail shapes and services, then build a visit list for the call.",
+    "chips": [
+      "Polish and shape picker",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "ambient-ac-heating",
+    "href": "ambient-ac-heating/",
+    "thumb": "demo-ambient-ac-heating",
+    "alt": "Ambient A/C Heating & Refrigeration demo homepage",
+    "name": "Ambient A/C Heating &amp; Refrigeration",
+    "type": "Heating & cooling · Memphis",
+    "what": "An HVAC site with a cutaway house that shows what's safe to check first and what to tell the technician.",
+    "chips": [
+      "Tap-a-part house guide",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "torres-nunez-concrete",
+    "href": "torres-nunez-concrete/",
+    "thumb": "demo-torres-nunez-concrete",
+    "alt": "Torres & Nuñez Concrete Remodeling demo homepage",
+    "name": "Torres &amp; Nuñez Concrete Remodeling",
+    "type": "Concrete remodeling · Memphis",
+    "what": "A concrete site with a name stamped in the slab and a sketch tool that works out square feet, cubic yards and bags.",
+    "chips": [
+      "Slab calculator",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "johnson-sons-tree",
+    "href": "johnson-sons-tree/",
+    "thumb": "demo-johnson-sons-tree",
+    "alt": "Johnson & Sons Tree Service demo homepage",
+    "name": "Johnson &amp; Sons Tree Service",
+    "type": "Tree service · Memphis",
+    "what": "A storm-ready tree service site with a 24-hour call path, safety steps and a slider that takes down a tree between two houses.",
+    "chips": [
+      "Tree takedown slider",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "homefocus-roofing",
+    "href": "homefocus-roofing/",
+    "thumb": "demo-homefocus-roofing",
+    "alt": "HomeFocus Roofing and Construction demo homepage",
+    "name": "HomeFocus Roofing and Construction",
+    "type": "Roofing & exteriors · Memphis",
+    "what": "A roofing site with a house photo that focuses on the part you pick, plus a checklist for comparing roof quotes.",
+    "chips": [
+      "Quote checklist",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
     "id": "automax-collision-center",
     "href": "automax-collision-center/",
     "thumb": "demo-automax-collision-center",

@@ -1,0 +1,113 @@
+@font-face{font-family:"Young Serif";src:url(young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--crete:#b1afa8;--pine:#e6b465;--pine-dark:#c08a3a;--ink:#2b2a27;--chalk:#164f9c;--soft:#57554f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.08rem/1.6 "DM Sans",Arial,sans-serif}
+h1,h2,h3,p,ul,blockquote,fieldset{margin:0;padding:0;border:0;min-width:0}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-99rem;background:#fff;padding:.7rem 1rem;z-index:9}.skip:focus{left:1rem;top:1rem}
+
+/* Hero: the contractor's stamp pressed into a finished slab */
+.hero{background:var(--crete) url(concrete.webp) 50%/cover;padding-bottom:clamp(3.5rem,8vw,7rem)}
+.hero nav{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;padding-block:1.3rem;font-weight:600}
+.hero nav a{text-decoration:none}.hero nav a:hover{text-decoration:underline}
+.stamp{width:min(1120px,100% - 2.5rem);margin:clamp(2.5rem,6vw,5rem) auto 0;padding:clamp(2.2rem,5.5vw,4.8rem) 1rem clamp(2rem,4.6vw,4rem);text-align:center;border-radius:50%/50%;
+  box-shadow:inset 0 5px 7px #0000006b,inset 0 -2px 3px #ffffff73,0 3px 2px #ffffff8c,0 -1px 2px #00000026,inset 0 0 0 clamp(7px,1.1vw,13px) #8b89822e;background:#88867d38}
+.stamp h1,.stamp p{color:#46443d;text-shadow:0 -2px 1px #0000008c,0 2px 1px #ffffff9e}
+.stamp h1{font-size:clamp(2.1rem,8.8vw,7.2rem);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stamp p{font-family:"Young Serif",Georgia,serif;font-size:clamp(1.2rem,3.4vw,2.7rem);line-height:1.2;color:#34322d;text-shadow:0 -1px 1px #0000006b,0 1.5px 1px #ffffff9e}
+.stamp .town{font-size:clamp(1.05rem,2vw,1.6rem);margin-top:.5rem}
+.form-board{background:repeating-linear-gradient(1deg,#0000 0 9px,#a8702a29 10px 11px,#0000 12px 23px),var(--pine);border-top:7px solid var(--pine-dark);box-shadow:0 -9px 14px -4px #00000073;position:relative}
+.form-board .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 3rem;padding-block:1.7rem}
+.form-board p{font-size:1.3rem;line-height:1.4;font-weight:600;max-width:40rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:3px;padding:.95rem 1.4rem;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--chalk)}
+
+h2{font-size:clamp(2.2rem,4.8vw,3.9rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.sketch{padding-block:5.5rem}
+.sketch-head{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;align-items:end;margin-bottom:2.6rem}
+.sketch-head p{font-size:1.15rem}
+.sketch-grid{display:grid;grid-template-columns:21rem 1fr;gap:3rem;align-items:start}
+#slab{display:grid;gap:1.6rem}
+legend,.slide label{font-weight:700;padding:0;margin-bottom:.5rem}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.opts label{position:relative}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:block;border:2px solid #a5a299;border-radius:3px;padding:.45rem .8rem;pointer-events:none}
+.opts input:checked+span{background:var(--chalk);border-color:var(--chalk);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--chalk);outline-offset:3px}
+.slide[hidden]{display:none}
+.slide:not([hidden]){display:grid;grid-template-columns:1fr auto}
+.slide output{font-weight:700;color:var(--chalk)}
+.slide input{grid-column:1/-1;width:100%;height:2rem;margin:0;accent-color:var(--chalk);cursor:pointer}
+.plan svg{display:block;width:100%;border-radius:3px}
+.plan text{font:700 24px "DM Sans",Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:#46532c;stroke-width:6px;stroke-linejoin:round}
+.sums{display:flex;flex-wrap:wrap;gap:.6rem 2.6rem;margin-top:1.2rem;align-items:baseline}
+.sums b{font-size:2.5rem;line-height:1.1;letter-spacing:-.03em;color:var(--chalk);font-variant-numeric:tabular-nums}
+.fine{font-size:.96rem;color:var(--soft);margin:.7rem 0 1.3rem;max-width:44rem}
+
+.patio{background:var(--chalk);color:#fff;padding-block:4.8rem}
+.patio p{font-size:clamp(1.5rem,3.1vw,2.6rem);line-height:1.25;font-weight:500;letter-spacing:-.02em;max-width:62rem}
+cite{display:block;font-style:normal;margin-top:1rem}
+
+/* Services sit on slabs separated by control joints */
+.work{padding-top:5.5rem}
+.slabs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2.6rem;background:var(--crete) url(concrete.webp) 50%/1600px}
+.slabs article{padding:2.4rem max(1.5rem,2vw) 3.4rem;box-shadow:inset 3px 0 2px -1px #0000005c,inset -2px 0 1px -1px #ffffffa6,inset 0 3px 2px -1px #0000005c}
+.s1,.s2{grid-column:span 3}.s3,.s4,.s5{grid-column:span 2}
+.slabs article:is(.s1,.s3){padding-left:max(1.25rem,50vw - 600px)}
+h3{font-size:1.65rem;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-bottom:.5rem}
+.slabs p{max-width:27rem;font-weight:500}
+.s2{background:repeating-linear-gradient(0deg,#0000 0 4px,#3b393324 5px 6px)}
+.s5{background:repeating-linear-gradient(0deg,#0000 0 58px,#46443d57 59px 61px),repeating-linear-gradient(90deg,#0000 0 118px,#46443d57 119px 121px)}
+.s5 p,.s5 h3{background:#bcbab3;box-shadow:0 0 0 .5rem #bcbab3}
+
+.under{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:center;padding-block:6rem 4.5rem}
+.under p{margin-top:1.2rem}
+.under ul{padding-left:1.2rem;margin-top:1.2rem;font-weight:600}.under li{padding:.3rem 0}.under li::marker{color:var(--chalk)}
+.under svg{width:100%;font-family:"DM Sans",Arial,sans-serif}
+.more{display:grid;grid-template-columns:1.2fr 1fr auto;gap:2rem 3.5rem;padding-bottom:5.5rem;align-items:start}
+.more p{font-size:1.35rem;line-height:1.35;font-weight:500}.more cite{color:var(--soft);margin-top:.6rem}
+.more .score{font-weight:700;max-width:10rem}
+
+.contact{background:var(--pine);padding-block:5rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:4rem;align-items:start}
+.contact-grid>div p{margin-top:.9rem;max-width:26rem}
+.phone{display:inline-block;font-size:clamp(2.1rem,4vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1;text-decoration:none;margin-top:1.8rem;white-space:nowrap}
+#note{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;background:#fff;padding:2rem;border-radius:3px}
+#note label{display:block;font-weight:700;margin-bottom:.3rem}
+#note input,#note select{width:100%;padding:.75rem;border:2px solid #8d8a81;border-radius:3px;background:#fff}
+#note [aria-invalid=true]{border-color:#a51d0d}
+.full{grid-column:1/-1}
+.error{color:#a51d0d;font-weight:700}.error:empty{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:1rem 1.3rem;align-items:center}
+.plain{background:none;border:0;text-decoration:underline;padding:.5rem 0;cursor:pointer}
+.foot{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;padding-block:2.6rem;font-size:.95rem;color:var(--soft)}
+.callbar{display:none}
+
+@media(max-width:900px){
+  .hero nav{display:none}
+  .hero{padding-top:1rem}
+  .stamp{border-radius:1.2rem;padding-block:2.6rem 2.3rem;width:calc(100% - 2rem)}
+  .form-board .wrap{flex-direction:column;align-items:flex-start}
+  .sketch,.contact{padding-block:3.8rem}.work{padding-top:3.8rem}
+  .sketch-head,.sketch-grid,.under,.more,.contact-grid,.foot{grid-template-columns:1fr;gap:2rem}
+  .slabs{display:block}.slabs article:is(article){padding:1.8rem 1.25rem 2.2rem}
+  .under{padding-block:4rem 3rem}.more{padding-bottom:4rem}.more .score{max-width:none}
+  .callbar{display:flex;position:fixed;inset:auto 0 0;z-index:5}
+  .callbar a{flex:1;text-align:center;padding:1rem;background:var(--pine);font-weight:700;text-decoration:none}
+  .callbar a:first-child{background:var(--ink);color:#fff}
+  body{padding-bottom:3.6rem}
+}
+@media(max-width:560px){#note{grid-template-columns:1fr;padding:1.3rem}.plan svg{width:calc(100% + 2.5rem);margin-left:-1.25rem;border-radius:0}.sums{gap:.2rem 1.6rem}.sums b{font-size:2rem}}
+/* Phone tap targets: at least 44px tall */
+@media(max-width:900px){
+  .slide input[type=range]{height:44px}
+  .phone,.contact-grid>div p>a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
