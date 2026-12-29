@@ -1,5 +1,65 @@
 [
   {
+    "id": "arris-nail-coven",
+    "href": "arris-nail-coven/",
+    "thumb": "demo-arris-nail-coven",
+    "alt": "Arri's Nail Coven demo homepage",
+    "name": "Arri's Nail Coven",
+    "type": "Nail salon · Cordova",
+    "what": "A moody, editorial nail salon site with a nail-mood board and a chair-side visit guide.",
+    "chips": [
+      "Nail mood board",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "national-concrete-landscaping",
+    "href": "national-concrete-landscaping/",
+    "thumb": "demo-national-concrete-landscaping",
+    "alt": "National Concrete & Landscaping demo homepage",
+    "name": "National Concrete &amp; Landscaping",
+    "type": "Concrete contractor · Memphis",
+    "what": "A concrete contractor site with an estimate-question checklist and an honest look at what a 4.1 Google rating does and does not tell you.",
+    "chips": [
+      "Estimate checklist",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "tuckers-tree-pros",
+    "href": "tuckers-tree-pros/",
+    "thumb": "demo-tuckers-tree-pros",
+    "alt": "Tuckers Tree Pros demo homepage",
+    "name": "Tuckers Tree Pros",
+    "type": "Tree service · Memphis",
+    "what": "A Memphis tree crew site that turns what is near the tree into a practical call note and puts the reviews up front.",
+    "chips": [
+      "Tree note builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "memphis-roofing-construction",
+    "href": "memphis-roofing-construction/",
+    "thumb": "demo-memphis-roofing-construction",
+    "alt": "Memphis Roofing & Construction demo homepage",
+    "name": "Memphis Roofing &amp; Construction",
+    "type": "Roofing contractor · Memphis",
+    "what": "A no-nonsense roofing site with a roof reporter that turns what a homeowner is seeing into a clear call.",
+    "chips": [
+      "Roof reporter",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
     "id": "divine-beauty-bar",
     "href": "divine-beauty-bar/",
     "thumb": "demo-divine-beauty-bar",
