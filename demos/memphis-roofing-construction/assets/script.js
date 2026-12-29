@@ -30,36 +30,42 @@
       title: "Start with the leak.",
       summary: "A ceiling stain or drip is the clearest place to begin. Note exactly where it shows up and what was happening when you first noticed it.",
       bullet: "Ceiling stain or drip: where it appears, whether it is spreading and when it shows up",
+      points: ["Where the stain or drip appears, and whether it is growing", "When it shows up—after rain, wind or all the time", "Any photos taken safely from the ground or inside"],
       ask: "How will you trace the source before recommending a repair or replacement?"
     },
     shingles: {
       title: "A small gap can let a lot in.",
       summary: "Missing or lifted shingles expose the layers underneath. Tell the crew which side of the roof it is on and how long you have noticed it.",
       bullet: "Missing or lifted shingles: which side of the roof and when you first noticed them",
+      points: ["Which side of the roof, and roughly how many shingles", "When you first noticed them", "Any photos taken safely from the ground"],
       ask: "Is a section repair enough here, or should the whole roof be evaluated?"
     },
     storm: {
       title: "Storm damage deserves a careful look.",
       summary: "A recent storm can damage more than what is easy to see from the ground. Describe the storm date and anything you have already noticed inside.",
       bullet: "Storm damage or debris: the storm date, visible damage and any leaks or spots inside",
+      points: ["The date of the storm", "Any damage or debris you can see from the ground", "Any leaks or spots inside"],
       ask: "How do you document storm damage, and what should be done before repair work begins?"
     },
     age: {
       title: "Age is a clue, not a verdict.",
       summary: "A roof that is getting older does not always need replacing today. An inspection can separate what is working from what is nearing the end of its life.",
       bullet: "Age of the roof: approximate age, any past repairs and how it has performed in heavy rain",
+      points: ["The roof’s approximate age, if you know it", "Any past repairs or patches", "How it has performed in heavy rain"],
       ask: "What did you find that needs attention now, and what can be planned for later?"
     },
     sale: {
       title: "Get the roof facts before the closing table.",
       summary: "A pending sale or purchase calls for a clear, plain-language look at condition. Note who needs the information and your timeline.",
       bullet: "Buying or selling: your timeline and what the inspection, buyer or agent needs to know",
+      points: ["Your closing date or timeline", "What the inspection, buyer or agent needs to know", "Any known leaks or past repairs"],
       ask: "Can you provide a written summary of the roof’s condition for this transaction?"
     },
     unsure: {
       title: "No name for it yet? That is fine.",
       summary: "You do not need to diagnose anything before calling. Describe what changed, what you see and what worries you, and let an inspection fill in the rest.",
       bullet: "The concern in your own words: what changed, what you see and what worries you",
+      points: ["What changed, and when", "What you can see, inside or out", "What worries you most"],
       ask: "Can you take a look and explain what you find before recommending any work?"
     }
   };

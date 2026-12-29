@@ -24,7 +24,7 @@
       heading: 'A tree needs to come down.',
       intro: 'I have a tree that needs to come down',
       points: [
-        (place) => `How close is the tree to the ${place}, and what is underneath it?`,
+        (place) => place ? `How close is the tree to the ${place}, and what is underneath it?` : 'How much clear space is around the tree, and can equipment reach it?',
         () => 'Are there limbs already touching a structure or utility line?',
         () => 'How will the crew protect the yard and handle the debris?'
       ]
@@ -33,7 +33,7 @@
       heading: 'A limb needs a closer look.',
       intro: 'I have limbs that need trimming or pruning',
       points: [
-        (place) => `Which limbs are crowding the ${place}, and how long have they been growing?`,
+        (place) => place ? `Which limbs are crowding the ${place}, and how long have they been growing?` : 'Which limbs are the problem, and how long have they been growing?',
         () => 'How much will be pruned, and how will the cuts keep the tree healthy?',
         () => 'Will the clippings be cleaned up and removed?'
       ]
@@ -42,16 +42,16 @@
       heading: 'Storm damage needs attention.',
       intro: 'I have storm damage to a tree',
       points: [
-        (place) => `Is anything still touching the ${place}, and is anything hanging overhead?`,
+        (place) => place ? `Is anything still touching the ${place}, and is anything hanging overhead?` : 'Is anything still hanging overhead?',
         () => 'Is the tree down, cracked or still standing?',
         () => 'When did the storm pass, and is everyone clear of the area?'
       ]
     },
     stump: {
       heading: 'A stump or debris is still there.',
-      intro: 'I have a stump or tree debris that needs to go',
+      intro: 'I have a stump or tree debris to clear',
       points: [
-        (place) => `Is the stump near the ${place} and in the way of mowing or a project?`,
+        (place) => place ? `How close is the stump or debris to the ${place}?` : 'Is it in the way of mowing or a project?',
         () => 'How deep will the stump be ground, and what happens to the chips?',
         () => 'Is there old wood or storm debris that also needs hauling?'
       ]
@@ -69,10 +69,12 @@
     const brief = briefs[state.brief];
     if (!heading || !summary || !list) return;
     heading.textContent = brief.heading;
-    summary.textContent = `${brief.intro} near ${state.place}.`;
+    const openYard = state.place === 'an open yard';
+    const place = openYard ? '' : state.place.replace(/^an? /, '');
+    summary.textContent = `${brief.intro} ${openYard ? 'in' : 'near'} ${state.place}.`;
     list.replaceChildren(...brief.points.map((point) => {
       const item = document.createElement('li');
-      item.textContent = point(state.place);
+      item.textContent = point(place);
       return item;
     }));
     if (status) status.textContent = 'Nothing is sent from this page. Your note stays on your device.';
@@ -80,16 +82,18 @@
 
   document.querySelectorAll('[data-brief]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('[data-brief]').forEach((item) => item.classList.remove('is-active'));
+      document.querySelectorAll('[data-brief]').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('is-active');
+      button.setAttribute('aria-pressed', 'true');
       state.brief = button.dataset.brief;
       render();
     });
   });
   document.querySelectorAll('[data-place]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('[data-place]').forEach((item) => item.classList.remove('is-active'));
+      document.querySelectorAll('[data-place]').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('is-active');
+      button.setAttribute('aria-pressed', 'true');
       state.place = button.dataset.place;
       render();
     });

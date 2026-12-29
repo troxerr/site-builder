@@ -111,8 +111,9 @@
 
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((item) => item.classList.remove('is-active'));
+      document.querySelectorAll('.tab').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-pressed', 'false'); });
       tab.classList.add('is-active');
+      tab.setAttribute('aria-pressed', 'true');
       current = tab.dataset.project;
       render();
     });
