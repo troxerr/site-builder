@@ -104,7 +104,7 @@ ${c.demoPool}
         <p class="kicker">Pricing</p>
         <h2 id="pricing-title" class="h2">How much does a small business website cost in Bartlett, TN?</h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">At Bartlett Website Design, a one-page Starter website is ${money(site.pricing.starter)} and a five-page Business website is ${money(site.pricing.business)}, both paid once with hosting included. ${foundingActive() ? `The first ${site.founding.of} clients pay ${money(starterPrice())} for Starter or ${money(site.pricing.business - site.founding.discount)} for Business. ` : ""}You see a free working draft in 2–3 days and pay only after you approve it.</p>
-        <p class="mt-4 text-lg text-slate-400">Pick a website. Add missed-call text-back or a chatbot if you want it.</p>
+        <p class="mt-4 text-lg text-slate-400">Need a site for a shop or a service crew? See <a class="link font-semibold" href="/memphis/">Memphis small business website examples</a> or <a class="link font-semibold" href="/website-grader/">check your current site</a> before choosing a plan.</p>
       </div>
 
 ${c.founding.banner}

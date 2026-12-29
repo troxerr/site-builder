@@ -32,13 +32,13 @@
   "cities": {
     "memphis": {
       "name": "Memphis",
-      "title": "Small Business Web Design in Memphis | Bartlett, TN",
-      "desc": "Work with a Bartlett, TN designer on a Memphis small business website that makes it easy to request a quote. Get a free draft. Sites from {{STARTER_NOW}}.",
-      "localTitle": "A local web designer for all of Memphis",
+      "title": "Small Business Web Design in Memphis, TN | Free Draft",
+      "desc": "Get a free working draft for your Memphis business in 2–3 days. Work directly with Austin in Bartlett, TN on a mobile-friendly site from {{STARTER_NOW}}.",
+      "localTitle": "What should a Memphis customer see first?",
       "priceTitle": "Can I see a Memphis website design before I pay for it?",
       "draftAnswer": true,
-      "h1": "Memphis web design, with a free draft <span class=\"hl\">before you pay.</span>",
-      "lede": "People searching for a Memphis business often add a neighborhood: Midtown, East Memphis, Raleigh, Whitehaven. I build fast websites that name the parts of the city you serve, so the right customers find you and call, from a one-person studio in Bartlett.",
+      "h1": "Memphis web design for <span class=\"hl\">small businesses.</span>",
+      "lede": "Tell me what you do and where you work. I’ll build a free draft in 2–3 days so you can try it on your phone before you pay. A Midtown salon might need online booking. A plumber serving East Memphis might want a call button and a short quote form.",
       "points": [
         [
           "Name your neighborhoods",
@@ -59,6 +59,10 @@
           "Yes. The site lists the parts of Memphis you work in and can show them on a map. I ask which ones you want calls from first, and leave out the ones you don't serve."
         ],
         [
+          "What should I send for a Memphis website redesign?",
+          "Send your current web address, the services you want more calls for and a few photos of your work. Tell me which parts of Memphis you cover. I can use that to build the draft while your current site stays live."
+        ],
+        [
           "Can you meet in person?",
           "Yes. I'm in Bartlett and happy to stop by your business. Calling or texting works just as well."
         ],
@@ -67,7 +71,7 @@
           "Yes. I keep what's working, like your content, photos and web address, and build the free draft as a replacement. Your address doesn't change."
         ]
       ],
-      "local": "Memphis covers a lot of ground, from Frayser in the north to Whitehaven in the south, and a roofer or plumber may work in ten neighborhoods in a single week. Summer Avenue, Poplar and the rest of the city's main roads are full of businesses that customers compare on a phone. I'm about 20 minutes from most of Memphis and happy to stop by.",
+      "local": "If customers visit you, I put hours, directions and parking details close to the top. If you travel to them, I show where you work and how to get an estimate. For a crew based in Bartlett that also takes jobs in Memphis and Collierville, one clear service map can answer “Do you come to my address?” before the first call.",
       "neighbors": [
         "cordova",
         "germantown",

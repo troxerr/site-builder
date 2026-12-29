@@ -33,7 +33,7 @@ ${after}
 const START = { calls: 5, value: 1500, rate: 30 };
 export const missedCallCalculator = (c) => {
   const total = missedCalls(START);
-  return page(c, `${intro("Free calculator", "What are missed calls costing you?", "Enter your own numbers to see how much work might be going to voicemail. Nothing you enter is sent or saved.")}
+  return page(c, `${intro("Free calculator", "What are missed calls costing you?", "Use your call log from a typical week. Count first-time inquiries and skip repeat calls from the same person. Enter your average job value and the share of inquiries you usually book. Nothing you enter is sent or saved.")}
       <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <form class="space-y-7 ${PANEL}" id="missed-call-form" aria-label="Missed-call calculator">
           ${slider({ id: "job-value", label: "Average job value", out: money(START.value), min: 100, max: 15000, step: 100, value: START.value })}
@@ -48,7 +48,8 @@ export const missedCallCalculator = (c) => {
           <p class="font-display text-4xl font-extrabold text-white" id="year-total">${money(total.year)}</p>
           <p class="mt-6 text-sm text-slate-300">This is the most those calls could be worth at your numbers. Some callers leave a message or try again, so your real figure is likely lower.</p>
         </div>
-      </div>`,
+      </div>
+      <p class="mt-6 max-w-3xl text-slate-300">If you miss calls while you’re on a job, give customers a second way to reach you. See how a quote form works on a <a class="link font-semibold" href="/memphis/">Memphis contractor website</a> or compare <a class="link font-semibold" href="/#pricing">Bartlett Website Design’s website plans</a>.</p>`,
   next("Give missed callers a way to reply", `Missed-call text-back sends eligible callers a text when you can't answer. It is ${price(site.pricing.textbackSetup)} to set up, then ${price(site.pricing.textback)} a month.`,
     '<a class="btn btn-primary" href="/text-back/">See how text-back works</a><a class="btn btn-dark" href="/?plan=text-back#contact">Request a text-back demo</a>'));
 };

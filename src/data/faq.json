@@ -5,6 +5,11 @@
     "home": true
   },
   {
+    "q": "Can you help with local SEO for my Bartlett business?",
+    "a": "Yes. I start with what customers need to know. For a Bartlett shop, that might be hours, directions and a phone number. For a contractor, it might be the services you offer, the towns you cover and a way to request an estimate. The five-page Business package also includes Google Business Profile setup.",
+    "home": true
+  },
+  {
     "q": "Which website package do I need?",
     "a": "Starter is a 1-page website for {{STARTER_TEXT}}. Business is a 5-page website for $1,495. Business Pro includes 8–10 pages for $2,495. All three are paid once, and hosting is free. I confirm your page list and scope before paid work starts. If you start with the one-page site and upgrade to Business within {{UPGRADE_MONTHS}} months, what you've paid counts toward the Business price.",
     "home": true
