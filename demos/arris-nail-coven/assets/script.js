@@ -80,8 +80,9 @@
 
   document.querySelectorAll('.mood').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('.mood').forEach((item) => item.classList.remove('is-active'));
+      document.querySelectorAll('.mood').forEach((item) => { item.classList.remove('is-active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('is-active');
+      button.setAttribute('aria-pressed', 'true');
       state.key = button.dataset.mood;
       render();
     });
