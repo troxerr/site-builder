@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#b1afa8">
+  <title>Torres &amp; Nuñez Concrete Remodeling | Memphis, TN</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bartlettwebsitedesign.online/demos/torres-nunez-concrete/">
+<meta property="og:title" content="Sample website: Torres &amp; Nuñez Concrete Remodeling · Bartlett Website Design">
+<meta property="og:description" content="A concrete site with a name stamped in the slab and a sketch tool that works out square feet, cubic yards and bags.">
+<meta property="og:image" content="https://bartlettwebsitedesign.online/assets/og/demo-torres-nunez-concrete.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample website: Torres &amp; Nuñez Concrete Remodeling · Bartlett Website Design">
+<meta name="twitter:description" content="A concrete site with a name stamped in the slab and a sketch tool that works out square feet, cubic yards and bags.">
+<meta name="twitter:image" content="https://bartlettwebsitedesign.online/assets/og/demo-torres-nunez-concrete.jpg">
+  <meta name="description" content="Patios, slabs, paving, foundations and decorative concrete in Memphis. Sketch your slab, see how much concrete it takes, then call (901) 219-3564.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Torres &amp; Nuñez Concrete Remodeling | Memphis, TN">
+  <meta property="og:description" content="Patios, slabs, paving and foundations. Call (901) 219-3564, Monday to Saturday.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+<aside class="bwd-demo-bar" aria-label="About this demo" style="position:relative;z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;padding:8px 14px;background:#0b1b3a;color:#cfd9ec;font:500 13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center"><span><b style="color:#fff;font-weight:600">Demo site</b> built by <a href="/" style="color:#fff;text-decoration:underline">Bartlett Website Design</a>. Not the business's official website.</span><a href="/demos/" style="color:#9cc2ff;font-weight:600;text-decoration:none">&larr; All demos</a></aside>
+  <nav class="skip-nav" aria-label="Skip navigation">
+    <a class="skip" href="#main">Skip to main content</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <nav class="wrap" aria-label="Main navigation"><a href="#sketch">Sketch your slab</a><a href="#work">What we pour</a><a href="#under">Why slabs crack</a><a href="#contact">Contact</a></nav>
+      <div class="stamp">
+        <h1 id="hero-title">Torres &amp; Nuñez</h1>
+        <p>Concrete Remodeling</p>
+        <p class="town">Memphis, Tenn.</p>
+      </div>
+    </section>
+    <div class="form-board">
+      <div class="wrap">
+        <p>Old patios out, new ones in. Slabs, paving, foundations and decorative concrete by Angel Torres and his team.</p>
+        <a class="btn" href="tel:+19012193564">Call (901) 219-3564</a>
+      </div>
+    </div>
+
+    <section class="wrap sketch" id="sketch" aria-labelledby="sketch-title">
+      <div class="sketch-head">
+        <h2 id="sketch-title">Sketch your slab</h2>
+        <p>Rough numbers are fine. You’ll see how big it is and how much concrete it takes, which makes the first call a lot quicker.</p>
+      </div>
+      <div class="sketch-grid">
+        <form id="slab">
+          <fieldset><legend>Shape</legend><div class="opts">
+            <label><input type="radio" name="shape" value="half" checked><span>Half circle</span></label>
+            <label><input type="radio" name="shape" value="rect"><span>Rectangle</span></label>
+            <label><input type="radio" name="shape" value="ell"><span>L-shape</span></label>
+          </div></fieldset>
+          <div class="slide"><label for="w">Width along the house</label><output id="w-out" for="w">20 ft</output><input type="range" id="w" min="8" max="40" value="20"></div>
+          <div class="slide" id="d-row"><label for="d">Depth into the yard</label><output id="d-out" for="d">12 ft</output><input type="range" id="d" min="6" max="30" value="12"></div>
+          <fieldset><legend>Finish</legend><div class="opts">
+            <label><input type="radio" name="finish" value="Broom" checked><span>Broom</span></label>
+            <label><input type="radio" name="finish" value="Smooth"><span>Smooth</span></label>
+            <label><input type="radio" name="finish" value="Exposed stone"><span>Exposed stone</span></label>
+            <label><input type="radio" name="finish" value="Stamped"><span>Stamped</span></label>
+          </div></fieldset>
+          <fieldset><legend>Thickness</legend><div class="opts">
+            <label><input type="radio" name="thick" value="4" checked><span>4 in, for people</span></label>
+            <label><input type="radio" name="thick" value="6"><span>6 in, for vehicles</span></label>
+          </div></fieldset>
+        </form>
+        <div class="plan">
+          <svg viewBox="0 0 700 465" role="img" aria-labelledby="plan-label" id="plan">
+            <title id="plan-label">Plan of your slab</title>
+            <defs>
+              <pattern id="f-Broom" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 2H7M0 5.5H7" stroke="#77756e" stroke-width=".9" opacity=".6"/></pattern>
+              <pattern id="f-Smooth" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M-10 60Q40 20 90 50" stroke="#fff" stroke-width="5" opacity=".18" fill="none"/></pattern>
+              <pattern id="f-Exposed" width="34" height="34" patternUnits="userSpaceOnUse"><g opacity=".85"><circle cx="6" cy="7" r="4" fill="#8a6d50"/><circle cx="19" cy="5" r="3" fill="#ece5d6"/><circle cx="29" cy="12" r="4" fill="#6e6c67"/><circle cx="12" cy="19" r="4.5" fill="#d8c5a2"/><circle cx="24" cy="24" r="4" fill="#9b5b41"/><circle cx="5" cy="29" r="3.5" fill="#5e5c57"/><circle cx="16" cy="31" r="3" fill="#a59b87"/><circle cx="31" cy="31" r="2.6" fill="#ece5d6"/></g></pattern>
+              <pattern id="f-Stamped" width="76" height="60" patternUnits="userSpaceOnUse"><path d="M0 1H76M0 31H76M24 1V31M58 31V61M58 1V16H76M24 16H0" stroke="#5f5d57" stroke-width="2.4" fill="none" opacity=".7"/></pattern>
+            </defs>
+            <rect width="700" height="465" fill="#8fa06a"/>
+            <rect width="700" height="58" fill="#a34f38"/><path d="M0 20H700M0 39H700M35 0V20M105 0V20M175 0V20M245 0V20M315 0V20M385 0V20M455 0V20M525 0V20M595 0V20M665 0V20M70 20V39M140 20V39M210 20V39M280 20V39M350 20V39M420 20V39M490 20V39M560 20V39M630 20V39M35 39V58M105 39V58M175 39V58M245 39V58M315 39V58M385 39V58M455 39V58M525 39V58M595 39V58M665 39V58" stroke="#7c3625" stroke-width="2"/>
+            <path id="slab-form" fill="none" stroke="#e0a84f" stroke-width="13" stroke-linejoin="round"/>
+            <path id="slab-base" fill="#bdbab1"/>
+            <path id="slab-tex"/>
+            <path id="joints" stroke="#66645e" stroke-width="3" fill="none"/>
+            <g id="dims" stroke="#fff" stroke-width="3" fill="none"><path id="dim-w"/><path id="dim-d"/></g>
+            <text id="txt-w" text-anchor="middle"></text><text id="txt-d" dominant-baseline="middle"></text>
+          </svg>
+          <div class="sums" aria-live="polite">
+            <p><b id="area"></b> square feet</p>
+            <p><b id="yards"></b> cubic yards</p>
+            <p>or <b id="bags"></b> bags mixed by hand</p>
+          </div>
+          <p class="fine">Bags are 80 lb, about 0.6 cubic feet each. Real pours need extra for edges and waste, and thickness depends on your ground and use.</p>
+          <a class="btn dark" href="#contact" id="use">Use this in my message</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="patio">
+      <div class="wrap">
+        <blockquote><p>“Angel Torres and his team took up my concrete patio, which was uneven from root growth below, and pour a new, larger, semicircle patio! They did remarkable work.”</p><cite>Gretchen Hollingsworth, Google review</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="wrap" id="work-title">What we pour, and what we break out</h2>
+      <div class="slabs">
+        <article class="s1"><h3>Remove and replace</h3><p>Cracked, sunken or root-lifted concrete comes out. The ground gets fixed before the new pour goes in.</p></article>
+        <article class="s2"><h3>Patios and slabs</h3><p>Square, curved or somewhere in between, sloped so water runs away from the house.</p></article>
+        <article class="s3"><h3>Paving</h3><p>Hard, clean surfaces for getting around your property.</p></article>
+        <article class="s4"><h3>Foundations</h3><p>New foundation work for what you’re building or adding on.</p></article>
+        <article class="s5"><h3>Decorative surfaces</h3><p>Pattern, color or texture. Ask how each one wears and what upkeep it needs.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap under" id="under" aria-labelledby="under-title">
+      <div>
+        <h2 id="under-title">Most bad concrete is bad ground</h2>
+        <p>A slab only stays flat if what’s underneath does. When you get quotes from anyone, ask these before you ask the price.</p>
+        <ul>
+          <li>How deep do you dig, and what goes in as base?</li>
+          <li>What happens to the roots you find?</li>
+          <li>Where do the control joints go?</li>
+          <li>Which way will the water run?</li>
+          <li>How long before I can walk or park on it?</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 640 460" role="img" aria-label="Cutaway of the ground: on the left a tree root lifts and cracks an old slab, on the right a new slab sits level on gravel and packed soil">
+        <rect width="640" height="460" fill="#dfe7e6"/>
+        <path d="M0 210H640V460H0Z" fill="#80583b"/>
+        <path d="M322 200H640V262H322Z" fill="#cdbb99"/>
+        <g fill="#8c7a5c"><circle cx="345" cy="222" r="8"/><circle cx="376" cy="240" r="9"/><circle cx="402" cy="218" r="7"/><circle cx="432" cy="238" r="9"/><circle cx="462" cy="220" r="8"/><circle cx="494" cy="242" r="8"/><circle cx="520" cy="219" r="9"/><circle cx="553" cy="238" r="8"/><circle cx="584" cy="220" r="8"/><circle cx="614" cy="242" r="9"/></g>
+        <path d="M322 154H640V202H322Z" fill="#bdbab1"/><path d="M480 154V176" stroke="#66645e" stroke-width="4"/>
+        <path d="M-10 330C70 330 90 226 160 218S270 260 300 300" fill="none" stroke="#3f2917" stroke-width="30" stroke-linecap="round"/>
+        <path d="M0 200 0 246 168 206 158 154Z" fill="#a3a097"/><path d="M174 150 184 204 312 246V200Z" fill="#a3a097"/>
+        <path d="M80 178 96 226M240 176 226 220" stroke="#66645e" stroke-width="3"/>
+        <g font-size="21" font-weight="700" fill="#2e2b26"><text x="18" y="130">Root pushes up, slab cracks</text><text x="344" y="130">New slab, control joint cut</text></g>
+        <g font-size="21" font-weight="700" fill="#fff"><text x="344" y="300">Gravel base</text><text x="344" y="390">Packed soil, roots gone</text></g>
+      </svg>
+    </section>
+
+    <section class="wrap more" aria-label="More reviews">
+      <blockquote><p>“Angel and his team worked quickly and did a great job for a fair price.”</p><cite>William Dickens, Google review</cite></blockquote>
+      <blockquote><p>“I recommend Angel and his team are very professional.”</p><cite>Maria Ramirez, Google review</cite></blockquote>
+      <p class="score">4.6 stars from 20 Google reviews</p>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Tell Angel what you’ve got</h2>
+          <a class="phone" href="tel:+19012193564">(901) 219-3564</a>
+          <p>Monday to Saturday, 8 AM–6 PM. Closed Sunday.</p>
+          <p><a href="mailto:torreslavi1987@gmail.com">torreslavi1987@gmail.com</a></p>
+          <p>We come to you around Memphis. Give your address when you call so we can confirm it’s in range.</p>
+        </div>
+        <form id="note" novalidate>
+          <div><label for="job">What’s the job?</label><select id="job"><option>Replace an old patio or slab</option><option>New patio or slab</option><option>Paving</option><option>Foundation</option><option>Decorative finish</option><option>Something else</option></select></div>
+          <div><label for="now">What’s there now?</label><select id="now"><option>Cracked or uneven concrete</option><option>Concrete with roots under it</option><option>Grass or bare ground</option><option>Something else</option></select></div>
+          <div class="full"><label for="size">Size and finish</label><input id="size" placeholder="About 12 by 14 feet, broom finish"></div>
+          <div><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+          <div><label for="reach">Phone number</label><input id="reach" type="tel" autocomplete="tel" required></div>
+          <p class="error full" id="error" role="alert"></p>
+          <div class="full acts"><button class="btn dark" type="submit">Open as an email</button><button type="button" class="plain" id="copy">Copy the text instead</button></div>
+          <p class="full" id="status" role="status">Nothing is sent until you press send in your email app. Photos help, so attach a few.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong>Concept website</strong> built by Bartlett Website Design for the owner to review. It is not the official website of Torres &amp; Nuñez Concrete Remodeling.</p>
+    <p>Phone, hours, services, rating and review excerpts come from the business’s public Google listing, checked December 28, 2026. The email comes from a separate public contact record. Slab figures are estimates, not a quote. Drawings are illustrations, not finished jobs.</p>
+  </footer>
+  <nav class="callbar" aria-label="Quick actions"><a href="tel:+19012193564">Call Angel</a><a href="#sketch">Sketch a slab</a></nav>
+</body>
+</html>
