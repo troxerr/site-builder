@@ -28,6 +28,7 @@
 .studio-site .hero-copy>p:first-child>span{display:none}
 .studio-site .studio-hero #hero-title{font-size:clamp(2.5rem,4.8vw,4.25rem);font-weight:600;letter-spacing:-.055em;line-height:1.07;max-width:740px}
 .studio-site .studio-hero #hero-title [class*="bg-clip-text"]{color:#2451b1}
+.studio-site .hero-copy>p:nth-of-type(3){color:#4d5f6f;max-width:580px}
 .studio-site .hero-copy>p:nth-of-type(2){font-size:17px;line-height:1.75;margin-left:0;max-width:580px;color:#4d5f6f}
 .studio-site .hero-copy>div{justify-content:flex-start;margin-top:30px;gap:12px}
 .studio-site .hero-copy .btn-dark{color:#20384c;border-color:#aab8c1;background:transparent}

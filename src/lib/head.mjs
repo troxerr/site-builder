@@ -23,7 +23,7 @@ export const structuredData = {
       "@context": "https://schema.org", "@type": "ProfessionalService", "@id": BUSINESS_ID, name: site.name, url: `${SITE_URL}/`,
       logo: `${SITE_URL}/assets/logo-mark-512.png`, image: `${SITE_URL}/assets/og-image.png`,
       telephone: site.phone.e164, email: site.email,
-      description: "Website design and missed-call text-back for small businesses and contractors in Bartlett, Memphis and the Mid-South. See a free draft before you pay.",
+      description: "Website design and missed-call text-back for small businesses and contractors in Bartlett, TN and the greater Memphis metro area. See a free draft before you pay.",
       founder: { "@type": "Person", name: "Austin" }, priceRange: `${money(P.care)}–${money(P.businessPro)}`,
       areaServed: areasServed(),
       address,

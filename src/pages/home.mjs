@@ -20,11 +20,12 @@ ${c.top}
       <div class="hero-copy">
       <p class="mb-4 hidden items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 sm:mb-6 sm:inline-flex text-xs font-semibold uppercase tracking-wider text-blue-300"><span class="h-2 w-2 rounded-full bg-blue-400 motion-safe:animate-pulse" aria-hidden="true"></span>Free draft before you pay &bull; No long-term contracts</p>
       <h1 id="hero-title" class="font-display text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.4rem] tracking-tight sm:text-6xl lg:text-7xl">Bartlett web design. See your site <span class="bg-gradient-to-r from-blue-400 via-sky-300 to-white bg-clip-text text-transparent"><span class="whitespace-nowrap">before you pay.</span></span></h1>
-      <p class="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-slate-300 sm:mt-6 sm:text-xl">I build you a free, working draft of your website first. Love it, and you pay. I\'m Austin, your web designer here in Bartlett, and you work directly with me from draft to launch.</p>
+      <p class="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-slate-300 sm:mt-6 sm:text-xl">I’m Austin. I build mobile-friendly websites for small businesses in Bartlett, TN and Memphis.</p>
       <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">
         <a class="btn btn-primary btn-lg w-full sm:w-auto" href="#contact">Get my free draft<svg class="icon w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-dark btn-lg w-full sm:w-auto" href="/text-back/">See how text-back works</a>
       </div>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">At Bartlett Website Design, you work directly with me and get a free working draft before you pay. Your customers can see which neighborhoods you serve, call from their phones or request a quote while you’re out on a job. I build sites for roofers, plumbers and other local trades.</p>
       <a class="hero-offer" href="#chatbot">
         <span class="hero-offer-price">${money(site.pricing.chatbot)}</span>
         <span><b>Installed chatbot package</b>A chatbot that answers common questions on your website, set up for you. Then ${money(site.pricing.chatbotMonthly)} a month. <u>See the offer</u></span>
