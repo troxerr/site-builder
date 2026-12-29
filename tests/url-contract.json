@@ -114,7 +114,9 @@
   ],
   "redirects": {
     "/bartlett/": "/",
-    "/bartlett": "/"
+    "/bartlett": "/",
+    "/collierville/": "/memphis/",
+    "/collierville": "/memphis/"
   },
   "images_and_files": [
     "/assets/og/demo-901-discount-tire.jpg",

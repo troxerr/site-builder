@@ -1,3 +1,7 @@
 # Bartlett searches belong to the homepage, so the old Bartlett city page points there.
 /bartlett/ / 301
 /bartlett / 301
+
+# The former Collierville page is now covered by the Memphis service area.
+/collierville/ /memphis/ 301
+/collierville /memphis/ 301
