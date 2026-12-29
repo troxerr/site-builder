@@ -1,5 +1,80 @@
 [
   {
+    "id": "nail-lounge",
+    "href": "nail-lounge/",
+    "thumb": "demo-nail-lounge",
+    "alt": "Nail Lounge demo homepage",
+    "name": "Nail Lounge",
+    "type": "Nail salon · Memphis",
+    "what": "A calm, botanical nail-studio site focused on healthy nail care, with a booking-note builder and clear by-appointment expectations.",
+    "chips": [
+      "Booking-note builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "memphis-hvac-contractor",
+    "href": "memphis-hvac-contractor/",
+    "thumb": "demo-memphis-hvac-contractor",
+    "alt": "Memphis HVAC Contractor demo homepage",
+    "name": "Memphis HVAC Contractor",
+    "type": "HVAC contractor · Memphis",
+    "what": "An around-the-clock HVAC contractor site that turns what the house is doing into a concise call note.",
+    "chips": [
+      "HVAC call-note builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "facuna-concrete-services",
+    "href": "facuna-concrete-services/",
+    "thumb": "demo-facuna-concrete-services",
+    "alt": "F.Acuna Concrete Services demo homepage",
+    "name": "F.Acuna Concrete Services",
+    "type": "Concrete contractor · Memphis",
+    "what": "A bold concrete site with a pour-brief builder that helps homeowners explain the project and what matters most.",
+    "chips": [
+      "Pour brief builder",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
+    "id": "venegas-tree-service",
+    "href": "venegas-tree-service/",
+    "thumb": "demo-venegas-tree-service",
+    "alt": "Tree Service Venegas demo homepage",
+    "name": "Tree Service Venegas",
+    "type": "Tree service · Memphis",
+    "what": "A warm, editorial tree-care site with a yard planner for describing the work and what is nearby before calling.",
+    "chips": [
+      "Tree note builder",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "mhm-roofing",
+    "href": "mhm-roofing/",
+    "thumb": "demo-mhm-roofing",
+    "alt": "MHM Roofing demo homepage",
+    "name": "MHM Roofing",
+    "type": "Roofing contractor · Memphis",
+    "what": "A family-owned roofing site with roof call notes that turn what a homeowner is seeing into a practical conversation starter.",
+    "chips": [
+      "Roof call notes",
+      "Unlisted preview"
+    ],
+    "category": "building",
+    "public": false
+  },
+  {
     "id": "arris-nail-coven",
     "href": "arris-nail-coven/",
     "thumb": "demo-arris-nail-coven",
@@ -9,6 +84,21 @@
     "what": "A moody, editorial nail salon site with a nail-mood board and a chair-side visit guide.",
     "chips": [
       "Nail mood board",
+      "Unlisted preview"
+    ],
+    "category": "services",
+    "public": false
+  },
+  {
+    "id": "memphis-heating-air-conditioning",
+    "href": "memphis-heating-air-conditioning/",
+    "thumb": "demo-memphis-heating-air-conditioning",
+    "alt": "Memphis Heating & Air Conditioning Services Co., LLC. demo homepage",
+    "name": "Memphis Heating &amp; Air Conditioning Services Co., LLC.",
+    "type": "HVAC contractor · Memphis",
+    "what": "An around-the-clock HVAC site that turns what the house is doing into a short call note before a homeowner dials.",
+    "chips": [
+      "Call-note builder",
       "Unlisted preview"
     ],
     "category": "services",
