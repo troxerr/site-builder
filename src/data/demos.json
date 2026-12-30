@@ -1,20 +1,5 @@
 [
   {
-    "id": "bologna-consultants-llc",
-    "href": "bologna-consultants-llc/",
-    "thumb": "demo-bologna-consultants-llc",
-    "alt": "Bologna Consultants LLC demo homepage",
-    "name": "Bologna Consultants LLC",
-    "type": "Construction consultant · Memphis",
-    "what": "A one-page consultant site with a project-brief form, address and phone number.",
-    "chips": [
-      "Project brief form",
-      "Unlisted preview"
-    ],
-    "category": "building",
-    "public": false
-  },
-  {
     "id": "byrd-realty-services-llc",
     "href": "byrd-realty-services-llc/",
     "thumb": "demo-byrd-realty-services-llc",
@@ -192,21 +177,6 @@
       "Unlisted preview"
     ],
     "category": "property",
-    "public": false
-  },
-  {
-    "id": "two-pillars-yoga-studio",
-    "href": "two-pillars-yoga-studio/",
-    "thumb": "demo-two-pillars-yoga-studio",
-    "alt": "Two Pillars Yoga Studio demo homepage",
-    "name": "Two Pillars Yoga Studio",
-    "type": "Yoga studio · Memphis",
-    "what": "A one-page yoga studio site that helps new students choose a first class.",
-    "chips": [
-      "Class picker form",
-      "Unlisted preview"
-    ],
-    "category": "health",
     "public": false
   },
   {
