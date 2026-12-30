@@ -20,7 +20,7 @@ for (const path of ["/", "/dental/", "/demos/", "/memphis/", "/demos/jim-fields-
 }
 
 test("first-party pages get the strict CSP; demos (self-contained sites) do not", () => {
-  for (const path of ["/", "/dental/", "/demos/", "/memphis/", "/text-back/", "/about/", "/faq/", "/privacy/", "/terms/", "/bail-bonds/", "/roofing/", "/thanks/", "/thanks/booking-agent/", "/404.html"]) {
+  for (const path of ["/", "/dental/", "/demos/", "/memphis/", "/text-back/", "/about/", "/faq/", "/privacy/", "/terms/", "/bail-bonds/", "/roofing/", "/thanks/", "/thanks/booking-agent/", "/thanks/website-check/", "/404.html"]) {
     const csp = at(path)["content-security-policy"];
     assert.ok(csp, `${path} has a CSP`);
     for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"]) assert.ok(csp.includes(d), `${path}: ${d}`);

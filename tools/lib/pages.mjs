@@ -12,7 +12,7 @@ export const FIRST_PARTY = [
   "/", "/dental/", "/bail-bonds/", "/roofing/", "/demos/", "/text-back/", "/about/", "/faq/",
   "/missed-call-calculator/", "/website-grader/", "/quote-generator/",
   ...CITIES.map((c) => `/${c}/`),
-  "/privacy/", "/terms/", "/thanks/", "/thanks/booking-agent/", "/404.html",
+  "/privacy/", "/terms/", "/thanks/", "/thanks/booking-agent/", "/thanks/website-check/", "/404.html",
 ];
 
 /** First-party pages that Google should index (the rest are noindex). */

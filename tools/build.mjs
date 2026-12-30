@@ -27,7 +27,7 @@ const { default: textBack } = await import(pathToFileURL(src("pages/text-back.mj
 const { default: about } = await import(pathToFileURL(src("pages/about.mjs")));
 const { default: faqPage } = await import(pathToFileURL(src("pages/faq.mjs")));
 const { missedCallCalculator, websiteGrader, quoteGenerator } = await import(pathToFileURL(src("pages/tools.mjs")));
-const { notFound, thanks, thanksAgent } = await import(pathToFileURL(src("pages/simple.mjs")));
+const { notFound, thanks, thanksAgent, thanksCheck } = await import(pathToFileURL(src("pages/simple.mjs")));
 const { privacy, smsTerms } = await import(pathToFileURL(src("pages/policies.mjs")));
 const { site, cities, areas, demos, publicDemos, testimonials, clientExamples, aboutPhoto, faqEntries, homeFaqEntries, faqDetails, founding, planOptions, attr, demoHomeCard } = ui;
 
@@ -116,6 +116,7 @@ const defs = [
     title: "SMS Terms | Bartlett Website Design in Bartlett, TN", description: "Review text messaging terms for Bartlett Website Design in Bartlett, TN. Learn how to stop messages, request help or contact us about your subscription." },
   { path: "/thanks/", out: "thanks/index.html", robots: "noindex", bar: false, render: thanks, title: "Thanks | Bartlett Website Design", description: "Your free draft request was sent." },
   { path: "/thanks/booking-agent/", out: "thanks/booking-agent/index.html", robots: "noindex", bar: false, render: thanksAgent, title: "Thanks | Bartlett Website Design", description: "Your booking agent request was sent." },
+  { path: "/thanks/website-check/", out: "thanks/website-check/index.html", robots: "noindex", bar: false, render: thanksCheck, title: "Thanks | Bartlett Website Design", description: "Your website check request was sent." },
   { path: "/404.html", out: "404.html", robots: "noindex", render: notFound, title: "Page not found | Bartlett Website Design", description: "That page doesn't exist. See live website demos or get a free draft of your site." },
 ];
 

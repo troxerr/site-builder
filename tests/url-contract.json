@@ -110,6 +110,7 @@
     "/text-back/",
     "/thanks/",
     "/thanks/booking-agent/",
+    "/thanks/website-check/",
     "/website-grader/"
   ],
   "redirects": {

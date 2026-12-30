@@ -65,7 +65,35 @@ const CHECKLIST = [
   ["Photos of your own work", "Real jobs, people or premises instead of stock photos."],
 ];
 if (CHECKLIST.length !== CHECKS) throw new Error("CHECKS in src/js/estimates.js must match the checklist");
-export const websiteGrader = (c) => page(c, `${intro("Free checklist", "How does your website score?", "Open your website on your phone and tick each thing it already has. Nothing you tick is sent or saved.")}
+const websiteCheck = `  <section id="website-check" class="border-t border-slate-900 px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="check-title">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="kicker">Free website check</p>
+        <h2 id="check-title" class="h2">Want me to check it for you?</h2>
+        <p class="mt-4 text-lg text-slate-300">I'll open your site on my phone, go through these five things, and email you the one thing I'd fix first. It's free, and I reply ${site.replyTime}.</p>
+        <ol class="mt-6 list-decimal space-y-2 pl-5 text-slate-300">
+          <li>Does it load without a security warning?</li>
+          <li>Does the Website button on your Google listing work?</li>
+          <li>Can a customer call you with one tap?</li>
+          <li>Are your trade and towns clear without scrolling?</li>
+          <li>Is there an easy way to ask for a quote?</li>
+        </ol>
+        <p class="mt-6 text-slate-300">No website yet? <a class="link" href="/#contact">Ask for a free draft instead</a>.</p>
+      </div>
+      <form id="contact-form" class="grid grid-cols-1 gap-4 self-start ${PANEL}" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="check-form-title">
+        <h3 id="check-form-title" class="font-display text-xl font-extrabold text-white">Check my website</h3>
+        <input type="hidden" name="access_key" value="${site.formKey}">
+        <input type="hidden" name="from_name" value="bartlettwebsitedesign.online">
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="field">Your website or Google listing<input name="website" required maxlength="300" autocapitalize="none" spellcheck="false" placeholder="e.g. taylorroofing.com"></label>
+        <label class="field">Your email<input name="email" type="email" autocomplete="email" required placeholder="Where I should send it"></label>
+        <button class="btn btn-primary btn-lg" type="submit">Check my website</button>
+        <p id="form-status" role="status" class="text-sm"></p>
+        <p class="text-sm text-slate-400">I'll use your email to send the check and answer your replies. It won't go on a mailing list. <a class="link" href="/privacy/">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>`;
+export const websiteGrader = (c) => page(c, `${intro("Free checklist", "How does your website score?", "Open your website on your phone and tick each thing it already has. Your ticks stay on this page: they aren't sent or saved.")}
       <form class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3" id="grader" aria-label="Website checklist">
         <fieldset class="lg:col-span-2">
           <legend class="sr-only">What your website has</legend>
@@ -80,7 +108,7 @@ ${CHECKLIST.map(([title, text], i) => `          <label class="flex cursor-point
           <p class="mt-5 text-sm text-slate-300">This is a self-check of common basics. It does not scan your site or predict sales.</p>
         </div>
       </form>`,
-next("See what a new site could look like", `I'll build a free working draft for your business before you pay. I reply ${site.replyTime}.`,
+websiteCheck + "\n" + next("See what a new site could look like", `I'll build a free working draft for your business before you pay. I reply ${site.replyTime}.`,
   '<a class="btn btn-primary" href="/#contact">Get my free draft</a><a class="btn btn-dark" href="/demos/">See website demos</a>'));
 
 const select = (id, name, { label, options }) => `<label class="field" for="${id}">${label}<select id="${id}" name="${name}">${options.map(([v, text]) => `<option value="${v}">${text}</option>`).join("")}</select></label>`;

@@ -69,7 +69,7 @@
       <div class="max-w-3xl">
         <p class="kicker">Free checklist</p>
         <h1 class="h2">How does your website score?</h1>
-        <p class="mt-4 text-lg text-slate-300">Open your website on your phone and tick each thing it already has. Nothing you tick is sent or saved.</p>
+        <p class="mt-4 text-lg text-slate-300">Open your website on your phone and tick each thing it already has. Your ticks stay on this page: they aren't sent or saved.</p>
       </div>
       <form class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3" id="grader" aria-label="Website checklist">
         <fieldset class="lg:col-span-2">
@@ -91,6 +91,34 @@
           <p class="mt-3 text-slate-300" id="grade-note">8 items missing. Start with the phone and quote items.</p>
           <p class="mt-5 text-sm text-slate-300">This is a self-check of common basics. It does not scan your site or predict sales.</p>
         </div>
+      </form>
+    </div>
+  </section>
+  <section id="website-check" class="border-t border-slate-900 px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="check-title">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="kicker">Free website check</p>
+        <h2 id="check-title" class="h2">Want me to check it for you?</h2>
+        <p class="mt-4 text-lg text-slate-300">I'll open your site on my phone, go through these five things, and email you the one thing I'd fix first. It's free, and I reply within 1 business day.</p>
+        <ol class="mt-6 list-decimal space-y-2 pl-5 text-slate-300">
+          <li>Does it load without a security warning?</li>
+          <li>Does the Website button on your Google listing work?</li>
+          <li>Can a customer call you with one tap?</li>
+          <li>Are your trade and towns clear without scrolling?</li>
+          <li>Is there an easy way to ask for a quote?</li>
+        </ol>
+        <p class="mt-6 text-slate-300">No website yet? <a class="link" href="/#contact">Ask for a free draft instead</a>.</p>
+      </div>
+      <form id="contact-form" class="grid grid-cols-1 gap-4 self-start rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="check-form-title">
+        <h3 id="check-form-title" class="font-display text-xl font-extrabold text-white">Check my website</h3>
+        <input type="hidden" name="access_key" value="20844a35-5000-46b3-997a-be5114bb4edf">
+        <input type="hidden" name="from_name" value="bartlettwebsitedesign.online">
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="field">Your website or Google listing<input name="website" required maxlength="300" autocapitalize="none" spellcheck="false" placeholder="e.g. taylorroofing.com"></label>
+        <label class="field">Your email<input name="email" type="email" autocomplete="email" required placeholder="Where I should send it"></label>
+        <button class="btn btn-primary btn-lg" type="submit">Check my website</button>
+        <p id="form-status" role="status" class="text-sm"></p>
+        <p class="text-sm text-slate-400">I'll use your email to send the check and answer your replies. It won't go on a mailing list. <a class="link" href="/privacy/">Privacy policy</a></p>
       </form>
     </div>
   </section>
@@ -124,7 +152,7 @@
 </nav>
 
 <script defer src="/assets/js/site.42f8f5ec6e.js"></script>
-<script defer src="/assets/js/website-grader.7a1536cbaf.js"></script>
+<script defer src="/assets/js/website-grader.329f4f6321.js"></script>
 <!-- Cloudflare Web Analytics: cookieless page views -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "095c357022034ae5ae42a67299fbf029"}'></script>
 </body>

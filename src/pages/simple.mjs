@@ -44,3 +44,11 @@ export const thanksAgent = (c) => simple(c, {
   buttons: `<a class="btn btn-primary" href="${TEL}">${ic("phone")}Call or text ${PHONE}</a><a class="btn btn-dark" href="/demos/missed-call-booking-agent/">Watch the demo again</a>`,
 });
 
+export const thanksCheck = (c) => simple(c, {
+  pill: "Sent &middot; your website check", h1: "Got it, thanks!", lede: "Here's what happens next:",
+  steps: [["I check your site myself", "On my phone, the way a customer would see it."],
+    [`I email you ${site.replyTime}`, "You'll get the one thing I'd fix first, and anything else worth knowing. If your site is in good shape, I'll say so."],
+    ["You decide", "Fix it yourself, pass it to whoever runs your site, or ask me. There's nothing to pay for the check."]],
+  buttons: `<a class="btn btn-primary" href="/demos/">See website demos${ic("arrow")}</a><a class="btn btn-dark" href="/">Back to the homepage</a>`,
+  after: `<p class="mt-6 text-sm text-slate-400">Don't see my email? Check your spam folder, or write to <a class="link" href="mailto:${site.email}">${site.email}</a>.</p>`,
+});
