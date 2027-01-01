@@ -227,7 +227,7 @@ ${c.faqItems}
         <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field">Your name<input name="name" autocomplete="name" required placeholder="e.g. Mike Taylor"></label>
         <label class="field">Business name<input name="business" autocomplete="organization" required placeholder="e.g. Taylor Roofing"></label>
-        <label class="field sm:col-span-2">Phone or email<input name="reach" required placeholder="Best number to text, or your email"></label>
+        <label class="field sm:col-span-2">Phone or email<input name="reach" required placeholder="Phone number or email address"></label>
         <label class="field">Where are you online now?
           <select name="current"><option>Nowhere yet</option><option>Facebook or Instagram only</option><option>A booking page or Linktree</option><option>An old website</option></select>
         </label>
