@@ -312,3 +312,34 @@ test("bail-bonds form sends the lead and lands on the booking-agent thanks page"
   await page.context().close();
 });
 
+
+test("marketing consent stays separate from missed-call permission", async () => {
+  const { page, sent } = await pageWithForm();
+  await page.goto(env.site.url + "/", { waitUntil: "networkidle" });
+  const marketing = page.locator("#sms-marketing");
+  assert.equal(await marketing.isChecked(), false);
+  await marketing.check();
+  const mobile = page.locator("#sms-mobile");
+  assert.equal(await mobile.evaluate(el => el.validity.valueMissing), true);
+  await mobile.fill("9015550123");
+  const record = () => page.locator("#contact-form").evaluate(form => Object.fromEntries(new FormData(form)));
+  const care = page.locator("#sms-consent");
+  await care.check();
+  const both = await record();
+  assert.equal(both.sms_mobile, "+19015550123");
+  assert.equal(both.sms_marketing_mobile, both.sms_mobile);
+  await care.uncheck();
+  await marketing.uncheck();
+  assert.equal((await record()).sms_marketing_mobile, undefined);
+  assert.equal((await record()).sms_mobile, undefined);
+  await marketing.check();
+  await fillAndSend(page);
+  await page.waitForURL(/\/thanks\/$/);
+  assert.equal(sent[0].sms_consent, "no");
+  assert.equal(sent[0].sms_mobile, undefined);
+  assert.equal(sent[0].sms_marketing_consent, "yes");
+  assert.equal(sent[0].sms_marketing_mobile, "+19015550123");
+  assert.match(sent[0].sms_marketing_disclosure, /marketing texts/);
+  assert.ok(Number.isFinite(Date.parse(sent[0].sms_marketing_consent_at)));
+  await page.context().close();
+});

@@ -236,12 +236,16 @@ ${c.faqItems}
         </label>
         <label class="field sm:col-span-2"><span>Anything else? <span class="font-normal text-slate-400">(optional)</span></span><textarea name="message" rows="4" placeholder="Your trade, your website or Facebook page if you have one, and what customers should be able to do"></textarea></label>
         <fieldset class="min-w-0 space-y-3 rounded-2xl border border-slate-700 p-4 text-sm text-slate-300 sm:col-span-2">
-          <legend class="px-2 font-semibold text-white">Optional text follow-up</legend>
+          <legend class="px-2 font-semibold text-white">Optional text messages</legend>
           <label class="field" for="sms-mobile">Mobile number for SMS<input id="sms-mobile" name="sms_mobile" type="tel" autocomplete="tel" placeholder="e.g. (901) 555-0123" aria-describedby="sms-help"></label>
-          <p id="sms-help">Enter a mobile number you own if you opt in. You can submit your inquiry without SMS.</p>
+          <p id="sms-help">Choose either option, both or neither. Enter your own mobile number if you opt in. You can request a draft without texts.</p>
           <label class="flex items-start gap-3">
             <input id="sms-consent" class="mt-1 h-6 w-6 shrink-0" type="checkbox" name="sms_consent" value="yes" disabled>
             <span>${smsDisclosure}</span>
+          </label>
+          <label class="flex items-start gap-3">
+            <input id="sms-marketing" class="mt-1 h-6 w-6 shrink-0" type="checkbox" name="sms_marketing_consent" value="yes" disabled>
+            <span id="sms-marketing-copy">I agree to receive recurring automated marketing texts from Bartlett Website Design at the number I provide about website previews, proposals and web design offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is optional and is not a condition of purchase.</span>
           </label>
           <p class="flex flex-wrap items-center gap-x-3"><a class="tap link" href="/privacy/">Privacy Policy</a> <span aria-hidden="true">·</span> <a class="tap link" href="/terms/">SMS Terms</a></p>
           <input type="hidden" name="sms_disclosure_version" value="bwd-website-care-2026-11-15">

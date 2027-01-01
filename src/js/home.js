@@ -46,6 +46,7 @@ if (new URLSearchParams(location.search).get("plan") === "text-back") {
 updateInquiry();
 
 const consent = document.getElementById("sms-consent");
+const marketing = document.getElementById("sms-marketing");
 const mobile = document.getElementById("sms-mobile");
 
 function mobileE164(value) {
@@ -55,19 +56,22 @@ function mobileE164(value) {
 }
 
 function validateSms() {
-  mobile.required = consent.checked;
-  const invalid = consent.checked && mobile.value.trim() && !mobileE164(mobile.value);
-  mobile.setCustomValidity(invalid ? "Enter a valid US mobile number, or uncheck SMS consent." : "");
+  mobile.required = consent.checked || marketing.checked;
+  const invalid = mobile.required && mobile.value.trim() && !mobileE164(mobile.value);
+  mobile.setCustomValidity(invalid ? "Enter a valid US mobile number, or clear both SMS choices." : "");
 }
 
 consent.addEventListener("change", validateSms);
+marketing.addEventListener("change", validateSms);
 mobile.addEventListener("input", validateSms);
 window.addEventListener("pageshow", validateSms);
 consent.form.addEventListener("reset", () => queueMicrotask(validateSms));
 consent.form.addEventListener("formdata", ({ formData }) => {
-  if (consent.checked) {
-    formData.set("sms_mobile", mobileE164(mobile.value));
-    formData.set("sms_consent_at", new Date().toISOString());
+  const at = new Date().toISOString();
+  const phone = mobileE164(mobile.value);
+  if (consent.checked && phone) {
+    formData.set("sms_mobile", phone);
+    formData.set("sms_consent_at", at);
   } else {
     formData.set("sms_consent", "no");
     formData.delete("sms_mobile");
@@ -75,7 +79,17 @@ consent.form.addEventListener("formdata", ({ formData }) => {
     formData.delete("sms_disclosure_version");
     formData.delete("sms_source");
   }
+  if (marketing.checked && phone) {
+    formData.set("sms_marketing_mobile", phone);
+    formData.set("sms_marketing_consent_at", at);
+    formData.set("sms_marketing_disclosure", document.getElementById("sms-marketing-copy").textContent);
+    formData.set("sms_marketing_disclosure_version", "bwd-marketing-2027-01-01");
+    formData.set("sms_marketing_source", location.origin + "/#contact");
+  } else {
+    formData.set("sms_marketing_consent", "no");
+  }
 });
+marketing.disabled = false;
 consent.disabled = false;
 validateSms();
 
